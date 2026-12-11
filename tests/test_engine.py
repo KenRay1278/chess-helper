@@ -140,3 +140,10 @@ def test_local_path_relative_to_repo_root(monkeypatch):
 def test_local_engine_missing_binary_raises():
     with pytest.raises(EngineError, match="local Stockfish failed"):
         engine._local_best_move(chess.Board(), {**CFG, "local_path": "does/not/exist.exe"})
+
+
+def test_api_odd_mate_value_raises_engine_error(monkeypatch):
+    _mock_get(monkeypatch, FakeResponse(
+        {"success": True, "evaluation": None, "mate": "M3", "bestmove": "bestmove e2e4", "continuation": "e2e4"}))
+    with pytest.raises(EngineError):
+        get_best_move(chess.STARTING_FEN, CFG)

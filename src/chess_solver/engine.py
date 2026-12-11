@@ -19,8 +19,9 @@ from chess_solver.position import game_over_reason
 class EngineResult:
     uci: str
     san: str
-    eval_cp: int | None  # centipawns, White's view; None when a mate is found
-    mate: int | None  # moves to mate (API sign convention), None if no forced mate
+    # local: White's view (+ = good for White). api: as sent; that sign convention is not yet confirmed.
+    eval_cp: int | None  # centipawns; None when a mate is found
+    mate: int | None  # moves to mate, None if no forced mate
     source: str  # "api" | "local"
     seconds: float
 
@@ -64,11 +65,16 @@ def _api_best_move(board: chess.Board, cfg: dict) -> EngineResult:
         raise EngineError("the online engine sent no best move") from e
     move = _checked_move(board, uci)
     ev, mate = data.get("evaluation"), data.get("mate")
+    try:
+        eval_cp = None if ev is None or mate is not None else int(round(float(ev) * 100))
+        mate = None if mate is None else int(mate)
+    except (TypeError, ValueError) as e:
+        raise EngineError(f"the online engine sent an unreadable score ({ev!r}, mate {mate!r})") from e
     return EngineResult(
         uci=move.uci(),
         san=board.san(move),
-        eval_cp=None if ev is None or mate is not None else int(round(float(ev) * 100)),
-        mate=None if mate is None else int(mate),
+        eval_cp=eval_cp,
+        mate=mate,
         source="api",
         seconds=time.perf_counter() - t0,
     )

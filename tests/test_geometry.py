@@ -80,3 +80,12 @@ def test_rectify_board_white_at_bottom():
     img[y - 40 : y + 40, x - 40 : x + 40] = (255, 0, 0)
     out = g.rectify_board(img, corners, square_px=80, margin=0.5)
     assert tuple(out[720 - 80, 80]) == (255, 0, 0)  # centre of a1 cell: (0.5+0.5)*80 from left/bottom
+
+
+def test_is_valid_quad():
+    good = np.array([[120, 80], [700, 150], [760, 690], [60, 620]], np.float32)
+    assert g.is_valid_quad(good)
+    assert g.is_valid_quad(good[[2, 0, 3, 1]])  # tap order doesn't matter
+    assert not g.is_valid_quad([[10, 10], [100, 100], [200, 200], [300, 300]])  # collinear
+    assert not g.is_valid_quad([[10, 10], [10, 10], [200, 20], [100, 200]])  # duplicate tap
+    assert not g.is_valid_quad([[0, 0], [100, 0], [100, 2], [0, 2]], min_area=500)  # sliver

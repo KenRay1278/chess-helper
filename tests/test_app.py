@@ -105,3 +105,56 @@ def test_orientation_step_renders_each_k(k):
     at.session_state["k"] = k
     at.run()
     assert not at.exception
+
+
+# ---- review fixes (P1 code review) ----
+def test_review_empty_fen_shows_error_not_crash():
+    at = _app_at("Review").run()
+    at.text_input(key="fen_text").set_value("   ").run()
+    assert not at.exception
+    assert any("not a valid fen" in e.value.lower() for e in at.error)
+
+
+def test_orientation_radio_keeps_every_change():
+    at = _app_at("Orientation").run()
+    for label, k in [("White on the right", 1), ("White at the top", 2), ("White on the left", 3),
+                     ("White at the bottom", 0)]:
+        at.radio(key="orient").set_value(label).run()
+        assert not at.exception
+        assert at.session_state["k"] == k
+
+
+def test_side_and_castling_survive_result_round_trip(monkeypatch):
+    fens = []
+    monkeypatch.setattr(engine, "get_best_move", lambda fen, cfg: fens.append(fen) or EngineResult(
+        uci="e7e5", san="e5", eval_cp=0, mate=None, source="local", seconds=0.1))
+    at = _app_at("Review").run()
+    at.radio(key="side").set_value("Black").run()
+    at.checkbox(key="castle_K").uncheck().run()
+    _button(at, "Analyse").click().run()
+    assert fens and fens[-1].split()[1:3] == ["b", "Qkq"]
+    _button(at, "Edit position").click().run()
+    assert not at.exception
+    assert at.radio(key="side").value == "Black"
+    assert at.checkbox(key="castle_K").value is False and at.checkbox(key="castle_Q").value is True
+
+
+def test_fen_error_cleared_when_position_changes_another_way():
+    at = _app_at("Review").run()
+    at.text_input(key="fen_text").set_value("not/a/fen").run()
+    _button(at, "Starting position").click().run()
+    assert not any("not a valid fen" in e.value.lower() for e in at.error)
+
+
+def test_corners_next_disabled_for_collinear_taps():
+    at = _app_at("Corners")
+    at.session_state["taps"] = [(10.0, 10.0), (100.0, 100.0), (200.0, 200.0), (300.0, 300.0)]
+    at.run()
+    assert not at.exception
+    assert _button(at, "Next").disabled is True
+
+
+def test_corners_next_enabled_for_good_quad():
+    at = _app_at("Corners").run()
+    assert not at.exception
+    assert _button(at, "Next").disabled is False

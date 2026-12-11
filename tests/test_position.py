@@ -65,3 +65,18 @@ def test_game_over_checkmate():
 
 def test_game_over_none():
     assert p.game_over_reason(chess.Board()) is None
+
+
+def test_fen_to_labels_empty_raises_value_error():
+    import pytest
+
+    with pytest.raises(ValueError):
+        p.fen_to_labels("   ")
+
+
+def test_validate_unknown_status_flag_still_reported():
+    class OddBoard:
+        def status(self):
+            return 1 << 40  # a flag this code has no message for
+
+    assert p.validate(OddBoard()) != []

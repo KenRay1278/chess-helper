@@ -44,8 +44,11 @@ def board_to_labels(board: chess.Board) -> np.ndarray:
 
 
 def fen_to_labels(fen: str) -> np.ndarray:
-    """FEN (full or placement only) -> labels (64,) int64."""
-    return board_to_labels(chess.Board(fen.split()[0] + " w - - 0 1"))
+    """FEN (full or placement only) -> labels (64,) int64. Raises ValueError for an empty or bad FEN."""
+    parts = fen.split()
+    if not parts:
+        raise ValueError("empty FEN")
+    return board_to_labels(chess.Board(parts[0] + " w - - 0 1"))
 
 
 def default_castling(labels: np.ndarray) -> str:
@@ -70,7 +73,10 @@ def build_board(labels: np.ndarray, white_to_move: bool = True, castling: str | 
 def validate(board: chess.Board) -> list[str]:
     """[] if the position is legal enough to analyse, else readable reasons."""
     status = board.status()
-    return [msg for flag, msg in _STATUS_MESSAGES if status & getattr(chess, flag, 0)]
+    msgs = [msg for flag, msg in _STATUS_MESSAGES if status & getattr(chess, flag, 0)]
+    if status != chess.STATUS_VALID and not msgs:  # a flag we have no wording for must still block analysis
+        msgs.append(f"The position is not legal (python-chess status {int(status)}).")
+    return msgs
 
 
 def game_over_reason(board: chess.Board) -> str | None:

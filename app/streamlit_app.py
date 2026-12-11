@@ -33,6 +33,11 @@ st.set_page_config(page_title="AR Chess Assistant", page_icon="♞", layout="cen
 cfg = load_config()
 ss = st.session_state
 ss.setdefault("step", "Scan")
+# Streamlit drops a widget's state on runs where the widget isn't drawn; re-assigning keeps the user's
+# side-to-move and castling choices alive while they visit other steps.
+for _key in ("side", "castle_K", "castle_Q", "castle_k", "castle_q"):
+    if _key in ss:
+        ss[_key] = ss[_key]
 
 
 # ---------- state helpers ----------
@@ -53,13 +58,13 @@ def set_labels(labels: np.ndarray) -> None:
     rights = default_castling(ss.labels)
     for r in "KQkq":
         ss[f"castle_{r}"] = r in rights
+    ss.fen_error = None
     ss.pop("result", None)
 
 
 def on_fen_edit() -> None:
     try:
         set_labels(fen_to_labels(ss.fen_text.strip()))
-        ss.fen_error = None
     except ValueError as e:
         ss.fen_error = f"Not a valid FEN placement: {e}"
 
@@ -127,14 +132,18 @@ elif ss.step == "Corners":
         ss.taps = []
         st.rerun()
     c3.button("New photo", on_click=reset, width="stretch")
-    c4.button("Next", type="primary", disabled=len(ss.taps) != 4, on_click=go, args=("Orientation",),
+    quad_ok = len(ss.taps) == 4 and geometry.is_valid_quad(np.array(ss.taps, np.float32))
+    c4.button("Next", type="primary", disabled=not quad_ok, on_click=go, args=("Orientation",),
               width="stretch")
+    if len(ss.taps) == 4 and not quad_ok:
+        st.warning("These 4 points don't form a board shape (taps too close or in a line). Undo and re-tap.")
 
 elif ss.step == "Orientation":
     st.write("Where is **White's side** of the board in the photo? Check that the red **a1** mark sits on "
              "White's left-hand corner.")
-    choice = st.radio("White's side", ORIENTATIONS, index=ss.get("k", 0), horizontal=True)
-    ss.k = ORIENTATIONS.index(choice)
+    if "orient" not in ss:  # stable widget key: an `index=` that changes every run would drop clicks
+        ss.orient = ORIENTATIONS[ss.get("k", 0)]
+    ss.k = ORIENTATIONS.index(st.radio("White's side", ORIENTATIONS, horizontal=True, key="orient"))
     corners = corners_full()
     st.image(overlay.draw_board_outline(ss.preview, corners / ss.scale), width="stretch")
     with st.expander("Top-down view (White at the bottom)"):
@@ -162,7 +171,8 @@ elif ss.step == "Review":
     c1.button("Empty board", on_click=set_labels, args=(np.zeros(64, np.int64),), width="stretch")
     c2.button("Starting position", on_click=set_labels, args=(fen_to_labels(chess.STARTING_FEN),),
               width="stretch")
-    st.text_input("FEN (piece placement)", key="fen_text", on_change=on_fen_edit)
+    st.text_input("FEN (piece placement)", key="fen_text", on_change=on_fen_edit,
+                  help="Only the piece placement is used; set side to move and castling below.")
     if ss.get("fen_error"):
         st.error(ss.fen_error)
     white_to_move = st.radio("Side to move", ["White", "Black"], horizontal=True, key="side") == "White"
@@ -197,8 +207,10 @@ elif ss.step == "Result":
     else:
         H = geometry.plane_to_image_homography(corners_full() / ss.scale)
         st.image(overlay.draw_move_arrow(ss.preview, H, res.uci), width="stretch")
-        score = f"mate in {abs(res.mate)}" if res.mate is not None else (
-            f"{res.eval_cp / 100:+.2f} (White's view)" if res.eval_cp is not None else "n/a")
+        # only the local engine's sign convention is known (White's view); don't claim one for the API
+        view = " (White's view)" if res.source == "local" else ""
+        score = f"forced mate in {abs(res.mate)}" if res.mate is not None else (
+            f"{res.eval_cp / 100:+.2f}{view}" if res.eval_cp is not None else "n/a")
         mover = "White" if chess.Board(ss.fen).turn == chess.WHITE else "Black"
         st.success(f"**{mover} plays {res.san}** ({res.uci})")
         st.caption(f"Evaluation: {score} · engine: {res.source} · {res.seconds:.1f} s")

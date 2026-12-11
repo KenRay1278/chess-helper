@@ -20,6 +20,19 @@ def order_corners(pts: np.ndarray) -> np.ndarray:
     return np.roll(pts, -start, axis=0)
 
 
+def is_valid_quad(pts: np.ndarray, min_area: float = 100.0, min_side: float = 5.0) -> bool:
+    """True if 4 points (any order) form a convex quad usable for a homography.
+
+    Rejects collinear or duplicate taps and slivers smaller than `min_area` px².
+    """
+    q = order_corners(pts)
+    sides = np.linalg.norm(q - np.roll(q, -1, axis=0), axis=1)
+    if sides.min() < min_side:
+        return False
+    contour = q.reshape(-1, 1, 2)
+    return bool(cv2.isContourConvex(contour)) and cv2.contourArea(contour) >= min_area
+
+
 def orient_corners(corners_tlbr: np.ndarray, k: int) -> np.ndarray:
     """TL, TR, BR, BL + orientation k -> a1, h1, h8, a8.
 
