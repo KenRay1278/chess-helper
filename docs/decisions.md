@@ -1,0 +1,72 @@
+# AR Chess Assistant — Decisions Log
+
+Running record of decisions made while planning. Newest decisions at the bottom of each section.
+Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gleneus Teneddy, Kenneth Raymond, Muhammad Sulthan Affan, Raffel Aditya Ramadhan.
+
+## Deliverables (confirmed 2026-12-10)
+- Graded deliverables: presentation, demo video, code (GitHub). No written report. No live demo.
+- The submitted proposal (Project ComVis Group.pdf) is final; no lecturer feedback was given.
+
+## Workflow
+- Planning happens in the claude.ai "Computer Vision" Project chat. Claude Code builds from the docs in this repo.
+- Code lives in `C:\Kenneth\BINUS\Semester 5\ComputerVision\AOL\chess-solver`, backed up to a GitHub repo.
+- Claude Code writes all code. Docs focus on building only.
+- If a phase needs a decision the docs don't cover, Claude Code stops and asks Ken instead of inventing one.
+
+## Hardware / environment
+- Training runs locally on Ken's laptop GPU: NVIDIA RTX 5050 (Blackwell). Needs a PyTorch build for CUDA 12.8 or newer.
+- OS: Windows.
+
+## App
+- Frontend: Streamlit, opened from a phone on the same Wi-Fi (http://<laptop-IP>:8501).
+- Photo input: upload widget (on phones it offers the native camera; works over plain HTTP). HTTPS tunnel (e.g. cloudflared) only if live camera preview is wanted later.
+- Flow:
+  1. Scan: take/upload photo -> automatic corner detection -> manual 4-corner tap fallback if detection is wrong.
+  2. Review: 2D board diagram of the recognised position; tap a square to correct it; confirm white's side, side to move, castling rights.
+  3. Result: original photo with best-move arrow on the real board, move text (SAN), engine evaluation, "Scan again".
+
+## Pipeline
+- Board detection: classical (Canny edges + Hough lines -> board corners), per the proposal. Manual corner fallback in the app.
+- Rectification: homography to a flat top-down board, cut into 64 patches with extra context above each square so tall pieces are not cut off.
+- Piece classification: 13 classes (6 white, 6 black, empty).
+  - Main model: pretrained ResNet-18 fine-tuned on square patches.
+  - Baseline: HOG + SVM on the same patches and splits.
+- Position -> FEN with user-confirmed game state; validated with python-chess.
+- Engine: StockfishOnline API behind a single `get_best_move(fen)` function; local Stockfish (python-chess) as fallback.
+- AR overlay: move's source/destination square centres mapped back through the inverse homography; arrow drawn on the original photo.
+
+## Data
+- ChessReD2K (subset of ChessReD with corner + bounding-box labels), official split by game: 1,442 train / 330 val / 306 test images. Full ChessReD without corners = future work only.
+- Dataset citation: Masouris, A. (2023). Chess Recognition Dataset (ChessReD) (Version 2) [Data set]. 4TU.ResearchData. https://doi.org/10.4121/99b5c721-280b-450b-b058-b2900b69a90f.v2
+- Licence: CC BY-NC-SA 4.0 (non-commercial, attribution, share-alike) — fine for coursework; images are not redistributed.
+- Download used: `annotations.json` (22 MB) + `chessred2k.zip` (4.7 GB) from 4TU version 2, into `data/chessred/`; the full `chessred.zip` (24.6 GB) is not needed.
+- Paper citation: Masouris, A., & van Gemert, J. (2024). End-to-end chess recognition. VISAPP 2024, pp. 393–403. https://doi.org/10.5220/0012370200003660
+- Own chess set (ordered): OPTION B chosen — collect photos for fine-tuning AND a held-out test set.
+  - Play out recorded games (PGN), photo after every move; piece labels come from the game record (FEN).
+  - Corners labelled with a small labelling tool.
+  - Split by game into fine-tune and test subsets; test set >= 50 unseen board configurations (proposal requirement), captured in separate sessions.
+  - Ken is fine with taking many photos.
+
+## Evaluation outputs
+- Per-square accuracy, macro-F1, complete-board accuracy, confusion matrices, processing time, arrow-placement accuracy, board-detection corner error.
+- Reported on ChessReD2K test and on the own-set test, before and after fine-tuning; recognition measured before manual correction.
+- Saved as figures and tables ready for slides.
+- Note: proposal success criteria (macro-F1 >= 0.85 vs complete-board >= 60%) are mutually inconsistent; report honest numbers and explain in the presentation.
+
+## Design doc (2026-12-11)
+- Full design: `docs/specs/2026-12-11-ar-chess-assistant-design.md`. Build order approved: working manual app first (P1), then replace manual parts (P2–P8).
+- No deadline constraint; all phases in scope. Report confirmed not required.
+- Calls made by Claude (Ken can override):
+  - ResNet-18 as main CNN; HOG+SVM baseline retrained on the same data for every comparison.
+  - Own-set fine-tuning mixes ChessReD2K train + own-set fine-tune split; checkpoint selected on own-set val macro-F1; ChessReD2K test re-reported after fine-tuning.
+  - Orientation: app guesses (most white pieces on ranks 1–2 side), user can rotate. Metrics: main numbers use GT-aligned orientation; orientation accuracy reported separately; strict full-system number also reported.
+  - Photo collection starts as soon as the chess set arrives, in parallel with P2–P5.
+  - Tap input via `streamlit-image-coordinates`; engine = StockfishOnline API with local Stockfish fallback.
+
+## Implementation plan (2026-12-11)
+- Plan files: `CLAUDE.md` (rules + conventions), `ROADMAP.md` (phases, global constraints, review focus), `docs/phases/P0–P8`.
+- Conventions: unoriented corners TL,TR,BR,BL; oriented corners a1,h1,h8,a8; orientation k=0 White at image bottom, k=1 right, k=2 top, k=3 left; square index = python-chess (a1=0…h8=63); classes ["empty","P","N","B","R","Q","K","p","n","b","r","q","k"].
+- Patches: cut from the original photo (square polygon + upward context = height_factor × polygon width), 64×128 px; height_factor chosen on val in P3 from {0.5, 1.0, 1.5, 2.0}.
+- CNN input 224×112, ImageNet-normalised; starting hyperparameters AdamW lr 3e-4, 10 epochs, batch 256 (tuned on val).
+- Own set: 8 historical games photographed after every ply (~30 plies each); games 1–4 finetune, game 5 val, games 6–8 test (separate days/lighting); test labels hashed and frozen before fine-tuning.
+- Test splits used only in P7 (`scripts/evaluate.py`).
