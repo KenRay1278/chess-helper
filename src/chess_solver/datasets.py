@@ -23,7 +23,7 @@ _NAME_TO_CLASS = {
 _CORNER_KEYS = ("bottom_left", "bottom_right", "top_right", "top_left")  # -> a1, h1, h8, a8
 
 
-@dataclass
+@dataclass(eq=False)  # holds arrays: compare by identity (field-wise == on arrays raises)
 class Sample:
     image_path: Path
     corners: np.ndarray  # (4, 2) float32, a1, h1, h8, a8 in full-res px

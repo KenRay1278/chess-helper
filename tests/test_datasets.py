@@ -53,3 +53,16 @@ def test_sample_patches_shape(splits):
 
     p = sample_patches(splits["val"][0], 64, 128, 1.0)
     assert p.shape == (64, 128, 64, 3) and p.dtype == np.uint8
+
+
+def test_first_image_of_each_game_is_start_position(splits):
+    # pins the name->class mapping (dataset orders rook before knight) and square parsing
+    import chess
+
+    from chess_solver.position import fen_to_labels
+
+    start = fen_to_labels(chess.STARTING_FEN)
+    firsts = [s for split in splits.values() for s in split if s.image_path.stem.endswith("_IMG000")]
+    assert len(firsts) >= 10
+    bad = [s.image_id for s in firsts if not np.array_equal(s.labels, start)]
+    assert not bad, bad
