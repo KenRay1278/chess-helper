@@ -1,4 +1,5 @@
 import chess
+import chess.engine
 import pytest
 import requests
 
@@ -97,3 +98,45 @@ def test_falls_back_to_local(monkeypatch):
     monkeypatch.setattr(engine, "_local_best_move", lambda board, cfg: fake)
     r = get_best_move(chess.STARTING_FEN, {**CFG, "local_path": "stockfish.exe"})
     assert r.source == "local" and r.uci == "e2e4"
+
+
+def test_api_429_message_is_readable(monkeypatch):
+    class TooMany(FakeResponse):
+        def raise_for_status(self):
+            raise requests.HTTPError("429 Client Error: ... for url: https://x?fen=...", response=self)
+
+    _mock_get(monkeypatch, TooMany({}, status=429))
+    with pytest.raises(EngineError) as e:
+        get_best_move(chess.STARTING_FEN, CFG)
+    assert "429" in str(e.value) and "too many requests" in str(e.value).lower()
+    assert "fen=" not in str(e.value)  # no raw URL in the user-facing message
+
+
+def test_local_path_relative_to_repo_root(monkeypatch):
+    from chess_solver.config import REPO_ROOT
+
+    seen = []
+
+    class FakeEngine:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def analyse(self, board, limit):
+            return {"pv": [chess.Move.from_uci("e2e4")], "score": chess.engine.PovScore(chess.engine.Cp(25), chess.WHITE)}
+
+    def fake_popen(path):
+        seen.append(path)
+        return FakeEngine()
+
+    monkeypatch.setattr(engine.chess.engine.SimpleEngine, "popen_uci", fake_popen)
+    r = engine._local_best_move(chess.Board(), {**CFG, "local_path": "tools/sf.exe"})
+    assert seen == [str(REPO_ROOT / "tools/sf.exe")]
+    assert (r.uci, r.eval_cp, r.source) == ("e2e4", 25, "local")
+
+
+def test_local_engine_missing_binary_raises():
+    with pytest.raises(EngineError, match="local Stockfish failed"):
+        engine._local_best_move(chess.Board(), {**CFG, "local_path": "does/not/exist.exe"})

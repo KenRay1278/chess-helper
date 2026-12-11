@@ -1,0 +1,107 @@
+"""Headless tests of the Streamlit app flow (streamlit.testing AppTest); no browser, no network."""
+from pathlib import Path
+
+import chess
+import numpy as np
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from chess_solver import engine
+from chess_solver.engine import EngineError, EngineResult
+from chess_solver.position import fen_to_labels
+
+APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
+
+
+def _app_at(step: str, fen: str = chess.STARTING_FEN) -> AppTest:
+    """App with a synthetic 400x400 photo, 4 corner taps (White at the bottom) and a position."""
+    at = AppTest.from_file(APP, default_timeout=30)
+    img = np.full((400, 400, 3), 128, np.uint8)
+    labels = fen_to_labels(fen)
+    at.session_state["step"] = step
+    at.session_state["image"] = img
+    at.session_state["preview"] = img
+    at.session_state["scale"] = 1.0
+    at.session_state["taps"] = [(20.0, 20.0), (380.0, 20.0), (380.0, 380.0), (20.0, 380.0)]
+    at.session_state["k"] = 0
+    at.session_state["labels"] = labels
+    at.session_state["fen_text"] = fen.split()[0]
+    for r in "KQkq":
+        at.session_state[f"castle_{r}"] = r in fen.split()[2] if len(fen.split()) > 2 else False
+    at.session_state["fen"] = fen
+    return at
+
+
+def _button(at: AppTest, label: str):
+    return next(b for b in at.button if b.label == label)
+
+
+def test_app_starts_on_scan_step():
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert not at.exception
+    assert at.title[0].value.endswith("AR Chess Assistant")
+    assert "**Scan**" in at.caption[0].value
+
+
+def test_review_valid_position_enables_analyse():
+    at = _app_at("Review").run()
+    assert not at.exception
+    assert not at.error
+    assert _button(at, "Analyse").disabled is False
+
+
+def test_review_invalid_position_disables_analyse():
+    at = _app_at("Review", "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQ1BNR w kq - 0 1").run()
+    assert not at.exception
+    assert any("white king" in e.value.lower() for e in at.error)
+    assert _button(at, "Analyse").disabled is True
+
+
+def test_review_fen_edit_updates_position_and_castling():
+    at = _app_at("Review").run()
+    at.text_input(key="fen_text").set_value("4k3/8/8/8/8/8/8/R3K3").run()
+    assert not at.exception
+    assert list(at.session_state["labels"]) == list(fen_to_labels("4k3/8/8/8/8/8/8/R3K3"))
+    assert at.checkbox(key="castle_Q").value is True and at.checkbox(key="castle_K").value is False
+
+
+def test_review_bad_fen_shows_error_keeps_position():
+    at = _app_at("Review").run()
+    at.text_input(key="fen_text").set_value("not/a/fen").run()
+    assert not at.exception
+    assert any("not a valid fen" in e.value.lower() for e in at.error)
+    assert list(at.session_state["labels"]) == list(fen_to_labels(chess.STARTING_FEN))
+
+
+def test_result_shows_best_move(monkeypatch):
+    calls = []
+
+    def fake(fen, cfg):
+        calls.append(fen)
+        return EngineResult(uci="e2e4", san="e4", eval_cp=31, mate=None, source="local", seconds=0.5)
+
+    monkeypatch.setattr(engine, "get_best_move", fake)
+    at = _app_at("Result").run()
+    assert not at.exception
+    assert "White plays e4" in at.success[0].value
+    at.run()  # a rerun must not call the engine again (API is rate-limited)
+    assert len(calls) == 1
+
+
+def test_result_engine_error_is_shown_not_raised(monkeypatch):
+    def fail(fen, cfg):
+        raise EngineError("Could not get a move: offline.")
+
+    monkeypatch.setattr(engine, "get_best_move", fail)
+    at = _app_at("Result").run()
+    assert not at.exception
+    assert "offline" in at.error[0].value
+    assert _button(at, "Retry").disabled is False
+
+
+@pytest.mark.parametrize("k", range(4))
+def test_orientation_step_renders_each_k(k):
+    at = _app_at("Orientation")
+    at.session_state["k"] = k
+    at.run()
+    assert not at.exception
