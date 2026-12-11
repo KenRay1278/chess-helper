@@ -31,12 +31,12 @@ Crop rule (pins the algorithm; Wölflein & Arandjelović 2021 idea that pieces e
 - `load_chessred2k(root: Path) -> dict[str, list[Sample]]` — keys `"train"`, `"val"`, `"test"`; official ChessReD2K split; only images with corner annotations. Parsing follows `docs/data.md`.
 - `sample_patches(sample: Sample, width: int, height: int, height_factor: float) -> np.ndarray` — loads the image with `load_image` and calls `extract_patches`.
 
-- [ ] **Step 1: Write failing tests** (all `@pytest.mark.data`)
+- [x] **Step 1: Write failing tests** (all `@pytest.mark.data`)
   - `test_split_counts`: 1442 / 330 / 306.
   - `test_labels_valid`: every sample has 64 labels in 0–12, exactly one `K` and one `k`, ≤ 32 non-empty.
   - `test_games_disjoint`: no `game_id` appears in two splits.
   - `test_corners_inside_image`: all corners lie within image bounds (± 5 px).
-- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
+- [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
 - [ ] **Step 5: Orientation check.** `scripts/check_chessred_orientation.py` saves 12 train images (mixed viewpoints) to `results/debug/orientation_check/` with `draw_board_outline` and each square's label letter drawn at its centre. Open the PNGs and confirm the letters sit on the real pieces and a1 is a dark square at White's left. If they don't match, fix the corner-name mapping in `datasets.py` and `docs/data.md`, rerun. Note the outcome in Results.
 - [ ] **Step 6:** Commit `feat: ChessReD2K loader with verified orientation`.
 
@@ -53,5 +53,7 @@ CLI: `python scripts/build_patches.py --height-factor 1.0 --splits train val tes
 - [ ] **Step 3:** Commit `feat: cached patch dataset builder`. (Full builds happen in P3 after the height factor is chosen.)
 
 ## Results
-- Orientation check:
+- Task 2.1: 7 patch tests pass (incl. orientation permutation for k=1,2,3 and image-edge padding).
+- Task 2.2: loader tests pass: splits 1442/330/306, labels valid (one K, one k each), games disjoint, corners inside images.
+- Orientation check: 12 train images, one per game (seed 42), in `results/debug/orientation_check/`. Claude checked 6 (White at the bottom/top/left/right): letters on the pieces, a1 a dark corner square at the printed a/1. **Awaiting Ken's sign-off.**
 - Patch sheet looks right:
