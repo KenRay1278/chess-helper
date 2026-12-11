@@ -80,3 +80,12 @@ def test_validate_unknown_status_flag_still_reported():
             return 1 << 40  # a flag this code has no message for
 
     assert p.validate(OddBoard()) != []
+
+
+def test_kept_castling_never_reticks_and_clears_impossible():
+    start = p.fen_to_labels(chess.STARTING_FEN)
+    assert p.kept_castling("Qkq", start) == "Qkq"  # user's untick of K survives, nothing re-ticked
+    no_h1_rook = p.fen_to_labels("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBN1")
+    assert p.kept_castling("KQkq", no_h1_rook) == "Qkq"  # rook left h1 -> K cleared
+    assert p.kept_castling("Qkq", start) == "Qkq"  # rook back on h1: K stays cleared
+    assert p.kept_castling("-", start) == "-"

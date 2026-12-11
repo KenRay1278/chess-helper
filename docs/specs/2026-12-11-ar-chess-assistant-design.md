@@ -79,7 +79,7 @@ The submitted proposal (`Project ComVis Group.pdf`) fixes: classical board detec
 | `hog_svm.py` | HOG feature extraction + SVM training/inference |
 | `cnn.py` | ResNet-18 model, training loop, inference |
 | `position.py` | 64 predictions → board array → FEN (with user-confirmed state), validation |
-| `engine.py` | `get_best_move(fen) -> (uci_move, san, evaluation)`; StockfishOnline API primary, local Stockfish fallback, timeout |
+| `engine.py` | `get_best_move(fen) -> (uci_move, san, evaluation)`; local Stockfish primary, StockfishOnline API fallback, timeout |
 | `overlay.py` | Draw best-move arrow on original photo via inverse homography |
 | `datasets.py` | ChessReD2K and own-set loading, split handling |
 
@@ -101,8 +101,8 @@ App lives in `app/streamlit_app.py`; scripts (training, evaluation, labelling to
 
 ### 5.5 Engine
 
-- Primary: StockfishOnline REST API (FEN + depth ≤ 15; returns best move, evaluation, mate, continuation). Fixed depth (e.g. 12–15) recorded in config. Timeout ~10 s.
-- Fallback: local Stockfish binary via `python-chess` (`chess.engine.SimpleEngine`) with a fixed time limit, path from config/env var. If neither is available, the app shows a clear error, not a crash.
+- Primary: local Stockfish binary via `python-chess` (`chess.engine.SimpleEngine`) with a fixed time limit, path from `config.yaml` (`engine.local_path`). Changed 2026-12-12 (Ken): the online API rate-limits too hard to be primary.
+- Fallback: StockfishOnline REST API (FEN + depth ≤ 15; returns best move, evaluation, mate, continuation). Fixed depth (e.g. 12–15) recorded in config. Timeout ~10 s. If neither engine answers, the app shows a clear error, not a crash.
 - Engine time is measured and reported separately from recognition time.
 
 ## 6. Data

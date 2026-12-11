@@ -18,7 +18,7 @@ from chess_solver import geometry, overlay  # noqa: E402
 from chess_solver.config import load_config  # noqa: E402
 from chess_solver.engine import EngineError, get_best_move  # noqa: E402
 from chess_solver.imageio import load_image  # noqa: E402
-from chess_solver.position import CLASSES, build_board, default_castling, fen_to_labels, validate  # noqa: E402
+from chess_solver.position import CLASSES, build_board, default_castling, fen_to_labels, kept_castling, validate  # noqa: E402
 
 PREVIEW_MAX = 1000  # longest side of the on-screen copy; all geometry is kept at full resolution
 DIAGRAM_PX = 480
@@ -51,11 +51,16 @@ def go(step: str) -> None:
     ss.step = step
 
 
-def set_labels(labels: np.ndarray) -> None:
-    """Change the position; keeps the FEN field and castling boxes in sync (call before those widgets render)."""
+def set_labels(labels: np.ndarray, reset_castling: bool = False) -> None:
+    """Change the position; keeps the FEN field and castling boxes in sync (call before those widgets render).
+
+    Castling boxes keep the user's choices and only lose rights that became impossible; `reset_castling`
+    (new photo, Empty board, Starting position) re-defaults them from the pieces instead.
+    """
     ss.labels = np.asarray(labels, np.int64).copy()
     ss.fen_text = build_board(ss.labels).board_fen()
-    rights = default_castling(ss.labels)
+    chosen = "".join(r for r in "KQkq" if ss.get(f"castle_{r}"))
+    rights = default_castling(ss.labels) if reset_castling else kept_castling(chosen, ss.labels)
     for r in "KQkq":
         ss[f"castle_{r}"] = r in rights
     ss.fen_error = None
@@ -102,7 +107,7 @@ if ss.step == "Scan":
             ss.preview = cv2.resize(img, (round(img.shape[1] / scale), round(img.shape[0] / scale)),
                                     interpolation=cv2.INTER_AREA)
             ss.taps = []
-            set_labels(fen_to_labels(chess.STARTING_FEN))
+            set_labels(fen_to_labels(chess.STARTING_FEN), reset_castling=True)
             go("Corners")
             st.rerun()
 
@@ -168,8 +173,8 @@ elif ss.step == "Review":
             set_labels(labels)
             st.rerun()
     c1, c2 = st.columns(2)
-    c1.button("Empty board", on_click=set_labels, args=(np.zeros(64, np.int64),), width="stretch")
-    c2.button("Starting position", on_click=set_labels, args=(fen_to_labels(chess.STARTING_FEN),),
+    c1.button("Empty board", on_click=set_labels, args=(np.zeros(64, np.int64), True), width="stretch")
+    c2.button("Starting position", on_click=set_labels, args=(fen_to_labels(chess.STARTING_FEN), True),
               width="stretch")
     st.text_input("FEN (piece placement)", key="fen_text", on_change=on_fen_edit,
                   help="Only the piece placement is used; set side to move and castling below.")

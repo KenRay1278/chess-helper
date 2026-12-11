@@ -158,3 +158,30 @@ def test_corners_next_enabled_for_good_quad():
     at = _app_at("Corners").run()
     assert not at.exception
     assert _button(at, "Next").disabled is False
+
+
+def test_castling_untick_survives_position_edit():
+    # same set_labels path as a diagram tap: the user's untick must not be re-ticked
+    at = _app_at("Review").run()
+    at.checkbox(key="castle_K").uncheck().run()
+    at.text_input(key="fen_text").set_value("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR").run()
+    assert not at.exception
+    assert [at.checkbox(key=f"castle_{r}").value for r in "KQkq"] == [False, True, True, True]
+
+
+def test_castling_cleared_when_rook_leaves_and_not_reticked():
+    at = _app_at("Review").run()
+    at.text_input(key="fen_text").set_value("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBN1").run()
+    assert at.checkbox(key="castle_K").value is False and at.checkbox(key="castle_Q").value is True
+    at.text_input(key="fen_text").set_value("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR").run()
+    assert at.checkbox(key="castle_K").value is False
+
+
+def test_starting_position_button_resets_castling():
+    at = _app_at("Review").run()
+    for r in "KQkq":
+        at.checkbox(key=f"castle_{r}").uncheck()
+    at.run()
+    _button(at, "Starting position").click().run()
+    assert not at.exception
+    assert all(at.checkbox(key=f"castle_{r}").value for r in "KQkq")

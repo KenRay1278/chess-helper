@@ -92,12 +92,33 @@ def test_game_over_no_network(monkeypatch):
     assert calls == []
 
 
-def test_falls_back_to_local(monkeypatch):
-    _mock_get(monkeypatch, requests.Timeout("slow"))
+def test_local_first_api_not_called(monkeypatch):
+    calls = _mock_get(monkeypatch, AssertionError("API must not be used when local works"))
     fake = EngineResult(uci="e2e4", san="e4", eval_cp=20, mate=None, source="local", seconds=0.1)
     monkeypatch.setattr(engine, "_local_best_move", lambda board, cfg: fake)
     r = get_best_move(chess.STARTING_FEN, {**CFG, "local_path": "stockfish.exe"})
     assert r.source == "local" and r.uci == "e2e4"
+    assert calls == []
+
+
+def _local_fails(board, cfg):
+    raise EngineError("local Stockfish failed (boom)")
+
+
+def test_local_fails_falls_back_to_api(monkeypatch):
+    _mock_get(monkeypatch, FakeResponse(
+        {"success": True, "evaluation": 0.3, "mate": None, "bestmove": "bestmove e2e4", "continuation": "e2e4"}))
+    monkeypatch.setattr(engine, "_local_best_move", _local_fails)
+    r = get_best_move(chess.STARTING_FEN, {**CFG, "local_path": "stockfish.exe"})
+    assert r.source == "api" and r.uci == "e2e4"
+
+
+def test_both_fail_message_has_both_reasons(monkeypatch):
+    _mock_get(monkeypatch, requests.Timeout("slow"))
+    monkeypatch.setattr(engine, "_local_best_move", _local_fails)
+    with pytest.raises(EngineError) as e:
+        get_best_move(chess.STARTING_FEN, {**CFG, "local_path": "stockfish.exe"})
+    assert "local Stockfish failed" in str(e.value) and "did not answer" in str(e.value)
 
 
 def test_api_429_message_is_readable(monkeypatch):

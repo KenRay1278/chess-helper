@@ -59,6 +59,12 @@ def default_castling(labels: np.ndarray) -> str:
     return rights or "-"
 
 
+def kept_castling(chosen: str, labels: np.ndarray) -> str:
+    """The user's chosen rights ("KQkq"/"-") minus those whose king or rook left its home square; never adds one."""
+    possible = default_castling(labels)
+    return "".join(r for r in "KQkq" if r in chosen and r in possible) or "-"
+
+
 def build_board(labels: np.ndarray, white_to_move: bool = True, castling: str | None = None) -> chess.Board:
     """labels (64,) + side to move + castling ("KQkq"/"-"; None -> default_castling) -> chess.Board."""
     board = chess.Board(None)

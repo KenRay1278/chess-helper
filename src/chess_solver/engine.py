@@ -1,7 +1,7 @@
-"""Best-move lookup: StockfishOnline REST API, with an optional local Stockfish fallback.
+"""Best-move lookup: local Stockfish first, StockfishOnline REST API as the fallback.
 
-`cfg` is `load_config()["engine"]`: api_url, depth, timeout_s, local_path (None = no fallback), local_time_s.
-Evaluations are reported from White's point of view (centipawns), as the API does.
+`cfg` is `load_config()["engine"]`: api_url, depth, timeout_s, local_path (None = API only), local_time_s.
+Local evaluations are from White's point of view (centipawns); the API's sign convention is unconfirmed.
 """
 import time
 from dataclasses import dataclass
@@ -110,15 +110,15 @@ def get_best_move(fen: str, cfg: dict) -> EngineResult:
     if reason:
         raise EngineError(f"The game is already over ({reason}); there is no move to suggest.")
     problems = []
-    try:
-        return _api_best_move(board, cfg)
-    except EngineError as e:
-        problems.append(str(e))
-    if cfg.get("local_path"):
+    if cfg.get("local_path"):  # local first (Ken, 2026-12-12): the API rate-limits hard
         try:
             return _local_best_move(board, cfg)
         except EngineError as e:
             problems.append(str(e))
     else:
         problems.append("no local Stockfish configured (engine.local_path)")
+    try:
+        return _api_best_move(board, cfg)
+    except EngineError as e:
+        problems.append(str(e))
     raise EngineError("Could not get a move: " + "; ".join(problems) + ".")

@@ -4,7 +4,7 @@
 
 **Goal:** A Streamlit app, opened on a phone, that turns a photo of a physical chessboard into a corrected position and draws the engine's best move as an arrow on the photo, plus an honest evaluation of a ResNet-18 vs HOG+SVM square classifier and a classical board detector.
 
-**Architecture:** Classical board detection (Canny + Hough → 4 corners) → homography → 64 square patches cut from the original photo with upward context → 13-class classifier → user review → FEN → StockfishOnline API (local Stockfish fallback) → arrow via inverse homography. Built "working app first": Phase 1 runs end-to-end with manual corners and manual pieces; later phases replace manual parts.
+**Architecture:** Classical board detection (Canny + Hough → 4 corners) → homography → 64 square patches cut from the original photo with upward context → 13-class classifier → user review → FEN → local Stockfish (StockfishOnline API fallback) → arrow via inverse homography. Built "working app first": Phase 1 runs end-to-end with manual corners and manual pieces; later phases replace manual parts.
 
 **Tech stack:** Python 3.11, OpenCV, NumPy, scikit-image, scikit-learn, PyTorch (CUDA 12.8 build) + torchvision ResNet-18, python-chess, Streamlit + streamlit-image-coordinates, requests, matplotlib, pytest.
 
@@ -16,7 +16,7 @@
 - Own set: split by game; test split ≥ 50 board configurations from separate sessions; frozen before any fine-tuning.
 - 13 classes: `["empty","P","N","B","R","Q","K","p","n","b","r","q","k"]`.
 - Main CNN: ImageNet-pretrained torchvision ResNet-18; baseline: HOG + SVM; both always trained and evaluated on identical patches and splits.
-- Engine: StockfishOnline REST API, depth ≤ 15, timeout ~10 s, behind `engine.get_best_move(fen)`; local Stockfish fallback via python-chess.
+- Engine: local Stockfish via python-chess first (path in `config.yaml`, fixed time limit), StockfishOnline REST API as the fallback (depth ≤ 15, timeout ~10 s), behind `engine.get_best_move(fen)` (decision 2026-12-12).
 - App served with `--server.address 0.0.0.0`, opened at `http://<laptop-IP>:8501`; photo input via `st.file_uploader` (no camera API over HTTP).
 - All recognition metrics computed before manual correction; test splits used only in Phase 7.
 - `data/`, `models/`, raw photos never committed.
@@ -27,7 +27,7 @@ Inputs the design implies but nothing obviously exercises; each has a test in th
 2. **Large photos (12 MP+)**: detection runs on a downscaled copy, corners scaled back exactly; patches cut from full resolution → `recognize` scaling test (P4, Task 4.3) and detection scaling test (P5, Task 5.1).
 3. **Board not found / partly out of frame / blank image**: detector returns `None`, app falls back to manual corners without crashing → P5, Task 5.1 and 5.3.
 4. **Invalid recognised position** (no king, two kings, pawn on rank 1/8, side not to move in check): validation lists readable reasons and the engine is not called → P1, Task 1.2.
-5. **Engine unavailable or game already over** (API timeout/HTTP error/bad JSON; checkmate or stalemate position): clear message, no crash, local fallback tried → P1, Task 1.3.
+5. **Engine unavailable or game already over** (API timeout/HTTP error/bad JSON; checkmate or stalemate position): clear message, no crash, the other engine tried → P1, Task 1.3.
 
 ## Phases
 
