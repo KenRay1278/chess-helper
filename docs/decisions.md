@@ -70,3 +70,7 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 - CNN input 224×112, ImageNet-normalised; starting hyperparameters AdamW lr 3e-4, 10 epochs, batch 256 (tuned on val).
 - Own set: 8 historical games photographed after every ply (~30 plies each); games 1–4 finetune, game 5 val, games 6–8 test (separate days/lighting); test labels hashed and frozen before fine-tuning.
 - Test splits used only in P7 (`scripts/evaluate.py`).
+
+## Implementation notes (P1, 2026-12-12)
+- P1 Task 1.1 `test_square_center_e4`: the phase file expected e4 ≈ (450, 350) on an 800×800 board with White at the bottom. Under the CLAUDE.md conventions (a1 at the image bottom-left, rank r centred at y = 800 − (r + 0.5)·100) e4 is at **(450, 450)**; (450, 350) is e5. The test uses (450, 450); no convention changed.
+- `geometry.rotate_labels(l, k)` = `np.rot90(l.reshape(8, 8), k)`, checked against the homographies for every k in `test_rotate_labels_matches_geometry`.
