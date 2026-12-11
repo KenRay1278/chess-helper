@@ -74,3 +74,8 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 ## Implementation notes (P1, 2026-12-12)
 - P1 Task 1.1 `test_square_center_e4`: the phase file expected e4 ≈ (450, 350) on an 800×800 board with White at the bottom. Under the CLAUDE.md conventions (a1 at the image bottom-left, rank r centred at y = 800 − (r + 0.5)·100) e4 is at **(450, 450)**; (450, 350) is e5. The test uses (450, 450); no convention changed.
 - `geometry.rotate_labels(l, k)` = `np.rot90(l.reshape(8, 8), k)`, checked against the homographies for every k in `test_rotate_labels_matches_geometry`.
+- StockfishOnline v2 API (`GET https://stockfish.online/api/s/v2.php?fen=...&depth=13`), observed 2026-12-12:
+  `{"success": true, "evaluation": 0.35, "mate": null, "bestmove": "bestmove e2e4 ponder e7e5", "continuation": "e2e4 e7e5 ..."}`.
+  `evaluation` is in **pawns** (engine converts to centipawns); with a forced mate, `evaluation` is null and `mate` is a **string** (`"1"`). Side of the evaluation sign (White's view vs side to move) not yet confirmed: a Black-to-move probe was rate-limited.
+- The API rate-limits hard: HTTP 429 on calls spaced 30–90 s apart, and then the whole site (docs page too) for several minutes. Consequences: the app caches the result per FEN (no repeat calls on reruns); a 429 shows "too many requests: wait a minute and retry"; a local Stockfish (`engine.local_path`) is needed for a reliable demo.
+- The docs page (stockfish.online/docs.php) could not be read (429).

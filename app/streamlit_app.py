@@ -1,0 +1,211 @@
+"""AR Chess Assistant (P1, manual flow): photo -> 4 corner taps -> orientation -> pieces -> engine -> arrow.
+
+Run: streamlit run app/streamlit_app.py --server.address 0.0.0.0
+"""
+import sys
+from pathlib import Path
+
+import chess
+import cv2
+import numpy as np
+import streamlit as st
+from streamlit_image_coordinates import streamlit_image_coordinates
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import board_diagram  # noqa: E402
+
+from chess_solver import geometry, overlay  # noqa: E402
+from chess_solver.config import load_config  # noqa: E402
+from chess_solver.engine import EngineError, get_best_move  # noqa: E402
+from chess_solver.imageio import load_image  # noqa: E402
+from chess_solver.position import CLASSES, build_board, default_castling, fen_to_labels, validate  # noqa: E402
+
+PREVIEW_MAX = 1000  # longest side of the on-screen copy; all geometry is kept at full resolution
+DIAGRAM_PX = 480
+ORIENTATIONS = ["White at the bottom", "White on the right", "White at the top", "White on the left"]
+PIECE_LABELS = {
+    "empty": "Empty", "P": "♙ P", "N": "♘ N", "B": "♗ B", "R": "♖ R", "Q": "♕ Q", "K": "♔ K",
+    "p": "♟ p", "n": "♞ n", "b": "♝ b", "r": "♜ r", "q": "♛ q", "k": "♚ k",
+}
+STEPS = ["Scan", "Corners", "Orientation", "Review", "Result"]
+
+st.set_page_config(page_title="AR Chess Assistant", page_icon="♞", layout="centered")
+cfg = load_config()
+ss = st.session_state
+ss.setdefault("step", "Scan")
+
+
+# ---------- state helpers ----------
+def reset() -> None:
+    for key in list(ss.keys()):
+        del ss[key]
+    ss.step = "Scan"
+
+
+def go(step: str) -> None:
+    ss.step = step
+
+
+def set_labels(labels: np.ndarray) -> None:
+    """Change the position; keeps the FEN field and castling boxes in sync (call before those widgets render)."""
+    ss.labels = np.asarray(labels, np.int64).copy()
+    ss.fen_text = build_board(ss.labels).board_fen()
+    rights = default_castling(ss.labels)
+    for r in "KQkq":
+        ss[f"castle_{r}"] = r in rights
+    ss.pop("result", None)
+
+
+def on_fen_edit() -> None:
+    try:
+        set_labels(fen_to_labels(ss.fen_text.strip()))
+        ss.fen_error = None
+    except ValueError as e:
+        ss.fen_error = f"Not a valid FEN placement: {e}"
+
+
+def corners_full() -> np.ndarray:
+    """Oriented corners (a1, h1, h8, a8) at full resolution."""
+    return geometry.orient_corners(geometry.order_corners(np.array(ss.taps, np.float32)), ss.k)
+
+
+def new_click(value: dict | None, key: str) -> dict | None:
+    """The component keeps returning its last click across reruns; only report a click once."""
+    if value and value.get("unix_time") != ss.get(f"_t_{key}"):
+        ss[f"_t_{key}"] = value.get("unix_time")
+        return value
+    return None
+
+
+# ---------- page ----------
+st.title("♞ AR Chess Assistant")
+st.caption(" → ".join(f"**{s}**" if s == ss.step else s for s in STEPS))
+
+if ss.step == "Scan":
+    st.write("Take or choose a photo of the chessboard. The whole board should be visible.")
+    up = st.file_uploader("Board photo", type=["jpg", "jpeg", "png"])
+    if up is not None:
+        try:
+            img = load_image(up.getvalue())
+        except Exception as e:  # unreadable upload: tell the user, keep the app alive
+            st.error(f"Could not read this image ({e}). Try a JPG or PNG photo.")
+        else:
+            scale = max(img.shape[:2]) / PREVIEW_MAX
+            scale = max(scale, 1.0)
+            ss.image = img
+            ss.scale = scale  # full-resolution px per preview px
+            ss.preview = cv2.resize(img, (round(img.shape[1] / scale), round(img.shape[0] / scale)),
+                                    interpolation=cv2.INTER_AREA)
+            ss.taps = []
+            set_labels(fen_to_labels(chess.STARTING_FEN))
+            go("Corners")
+            st.rerun()
+
+elif ss.step == "Corners":
+    st.write(f"Tap the **4 corners** of the playing area (any order). {len(ss.taps)}/4 tapped.")
+    disp = ss.preview.copy()
+    r = max(4, disp.shape[1] // 120)
+    for i, (x, y) in enumerate(ss.taps):
+        p = (round(x / ss.scale), round(y / ss.scale))
+        cv2.circle(disp, p, r + 2, (0, 0, 0), -1, cv2.LINE_AA)
+        cv2.circle(disp, p, r, (255, 225, 0), -1, cv2.LINE_AA)
+        cv2.putText(disp, str(i + 1), (p[0] + r + 2, p[1] - r), cv2.FONT_HERSHEY_SIMPLEX, r / 8, (255, 225, 0), 2)
+    if len(ss.taps) == 4:
+        quad = (geometry.order_corners(np.array(ss.taps, np.float32)) / ss.scale).round().astype(np.int32)
+        cv2.polylines(disp, [quad.reshape(-1, 1, 2)], True, (0, 200, 255), max(1, r // 3), cv2.LINE_AA)
+    click = new_click(streamlit_image_coordinates(disp, width="stretch", key="corner_img", image_format="JPEG"),
+                      "corner_img")
+    if click and len(ss.taps) < 4:
+        f = ss.preview.shape[1] / click["width"] * ss.scale
+        ss.taps.append((click["x"] * f, click["y"] * f))
+        st.rerun()
+    c1, c2, c3, c4 = st.columns(4)
+    if c1.button("Undo", disabled=not ss.taps, width="stretch"):
+        ss.taps.pop()
+        st.rerun()
+    if c2.button("Reset", disabled=not ss.taps, width="stretch"):
+        ss.taps = []
+        st.rerun()
+    c3.button("New photo", on_click=reset, width="stretch")
+    c4.button("Next", type="primary", disabled=len(ss.taps) != 4, on_click=go, args=("Orientation",),
+              width="stretch")
+
+elif ss.step == "Orientation":
+    st.write("Where is **White's side** of the board in the photo? Check that the red **a1** mark sits on "
+             "White's left-hand corner.")
+    choice = st.radio("White's side", ORIENTATIONS, index=ss.get("k", 0), horizontal=True)
+    ss.k = ORIENTATIONS.index(choice)
+    corners = corners_full()
+    st.image(overlay.draw_board_outline(ss.preview, corners / ss.scale), width="stretch")
+    with st.expander("Top-down view (White at the bottom)"):
+        st.image(geometry.rectify_board(ss.image, corners, square_px=60), width="stretch")
+    c1, c2 = st.columns(2)
+    c1.button("Back", on_click=go, args=("Corners",), width="stretch")
+    c2.button("Next", type="primary", on_click=go, args=("Review",), width="stretch")
+
+elif ss.step == "Review":
+    st.write("Set up the position: pick a piece, then tap squares to place it (White is at the bottom).")
+    piece = st.radio("Piece", CLASSES, format_func=PIECE_LABELS.get, horizontal=True, key="piece")
+    click = new_click(
+        streamlit_image_coordinates(board_diagram.render(ss.labels, DIAGRAM_PX), width="stretch", key="diagram"),
+        "diagram",
+    )
+    if click:
+        sq = board_diagram.square_at(int(click["x"] * DIAGRAM_PX / click["width"]),
+                                     int(click["y"] * DIAGRAM_PX / click["height"]), DIAGRAM_PX)
+        if sq is not None:
+            labels = ss.labels.copy()
+            labels[sq] = CLASSES.index(piece)
+            set_labels(labels)
+            st.rerun()
+    c1, c2 = st.columns(2)
+    c1.button("Empty board", on_click=set_labels, args=(np.zeros(64, np.int64),), width="stretch")
+    c2.button("Starting position", on_click=set_labels, args=(fen_to_labels(chess.STARTING_FEN),),
+              width="stretch")
+    st.text_input("FEN (piece placement)", key="fen_text", on_change=on_fen_edit)
+    if ss.get("fen_error"):
+        st.error(ss.fen_error)
+    white_to_move = st.radio("Side to move", ["White", "Black"], horizontal=True, key="side") == "White"
+    st.write("Castling rights")
+    cols = st.columns(4)
+    names = {"K": "White O-O", "Q": "White O-O-O", "k": "Black O-O", "q": "Black O-O-O"}
+    for col, r in zip(cols, "KQkq"):
+        col.checkbox(names[r], key=f"castle_{r}")
+    castling = "".join(r for r in "KQkq" if ss[f"castle_{r}"]) or "-"
+    board = build_board(ss.labels, white_to_move, castling)
+    problems = validate(board)
+    for p in problems:
+        st.error(p)
+    ss.fen = board.fen()
+    c1, c2 = st.columns(2)
+    c1.button("Back", on_click=go, args=("Orientation",), width="stretch")
+    c2.button("Analyse", type="primary", disabled=bool(problems), on_click=go, args=("Result",),
+              width="stretch")
+
+elif ss.step == "Result":
+    # cache per FEN: reruns must not call the (rate-limited) API again
+    if ss.get("result", (None,))[0] != ss.fen:
+        with st.spinner("Asking the engine…"):
+            try:
+                ss.result = (ss.fen, get_best_move(ss.fen, cfg["engine"]), None)
+            except EngineError as e:
+                ss.result = (ss.fen, None, str(e))
+    _, res, err = ss.result
+    if err:
+        st.error(err)
+        st.image(overlay.draw_board_outline(ss.preview, corners_full() / ss.scale), width="stretch")
+    else:
+        H = geometry.plane_to_image_homography(corners_full() / ss.scale)
+        st.image(overlay.draw_move_arrow(ss.preview, H, res.uci), width="stretch")
+        score = f"mate in {abs(res.mate)}" if res.mate is not None else (
+            f"{res.eval_cp / 100:+.2f} (White's view)" if res.eval_cp is not None else "n/a")
+        mover = "White" if chess.Board(ss.fen).turn == chess.WHITE else "Black"
+        st.success(f"**{mover} plays {res.san}** ({res.uci})")
+        st.caption(f"Evaluation: {score} · engine: {res.source} · {res.seconds:.1f} s")
+        st.code(ss.fen, language=None)
+    c1, c2, c3 = st.columns(3)
+    if c1.button("Retry", disabled=not err, width="stretch"):
+        ss.pop("result", None)
+        st.rerun()
+    c2.button("Edit position", on_click=go, args=("Review",), width="stretch")
+    c3.button("Scan again", type="primary", on_click=reset, width="stretch")

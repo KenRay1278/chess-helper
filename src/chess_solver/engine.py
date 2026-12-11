@@ -45,8 +45,12 @@ def _api_best_move(board: chess.Board, cfg: dict) -> EngineResult:
         data = r.json()
     except requests.Timeout as e:
         raise EngineError(f"the online engine did not answer within {cfg['timeout_s']} s") from e
-    except requests.RequestException as e:  # includes HTTP errors such as 429 rate limiting
-        raise EngineError(f"the online engine request failed ({e})") from e
+    except requests.HTTPError as e:
+        code = getattr(e.response, "status_code", None) or str(e)
+        hint = " (too many requests: wait a minute and retry)" if code == 429 else ""
+        raise EngineError(f"the online engine answered HTTP {code}{hint}") from e
+    except requests.RequestException as e:  # no connection, DNS, ...
+        raise EngineError(f"could not reach the online engine ({type(e).__name__})") from e
     except ValueError as e:
         raise EngineError("the online engine sent an unreadable answer") from e
     if not isinstance(data, dict) or not data.get("success"):
