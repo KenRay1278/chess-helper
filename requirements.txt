@@ -1,0 +1,18 @@
+# PyTorch is installed separately first (CUDA 12.8 build for the RTX 50-series):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# Installed: torch==2.11.0+cu128, torchvision==0.26.0+cu128
+numpy==2.4.6
+opencv-python==5.1.0.95
+scikit-image==0.26.0
+scikit-learn==1.9.1
+chess==1.11.2  # python-chess (the "python-chess" PyPI name is now a shim for "chess")
+streamlit==1.68.0
+streamlit-image-coordinates==0.4.1
+pillow==13.0.0
+PyYAML==6.0.4
+requests==2.34.2
+matplotlib==3.11.2
+pandas==3.1.2
+tqdm==4.70.1
+joblib==1.6.0
+pytest==9.2.0

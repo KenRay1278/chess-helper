@@ -1,0 +1,64 @@
+# P6 — Own chess set: collection, labelling, fine-tuning
+
+**Goal:** a labelled photo set of Ken's own chess set, split by game into fine-tune / val / test (test ≥ 50 configurations, separate sessions, frozen first), and both models fine-tuned on ChessReD2K train + own fine-tune data.
+Tasks 6.1–6.2 can be done right after P2 so Ken can start photographing while P4–P5 continue.
+
+---
+
+### Task 6.1: Collection protocol and label preparation
+
+**Files:** Create `docs/own_set_protocol.md`, `scripts/own_set_prepare.py`, `src/chess_solver/own_set.py`, `tests/test_own_set.py`, `data/own_set/pgn/` (8 PGN files, gitignored with the rest of `data/` — also copy them to `docs/own_set_pgn/` so they're versioned)
+
+**Interfaces — Produces:**
+- `own_set.sort_photos(paths: list[Path]) -> list[Path]` — by EXIF `DateTimeOriginal`, then filename.
+- `own_set.photo_fens(pgn_text: str, n_photos: int, skip: list[int] = ()) -> list[str]` — photo 0 = starting position, photo i = position after i plies, skipping ply indices in `skip`; raises `ValueError` if there are more photos than positions.
+- Folder layout per game: `data/own_set/raw/<game_id>/` with `game.pgn`, photos, and `labels.json` = list of `{"file", "ply", "fen", "corners": null | [[x,y]×4 as a1,h1,h8,a8], "skip": false}`.
+- `data/own_set/splits.json` = `{"finetune": [game_ids], "val": [game_ids], "test": [game_ids]}`.
+
+`docs/own_set_protocol.md` (written for Ken, plain steps):
+- 8 games (PGNs chosen by the builder: well-known historical games, 30+ plies each); photograph the starting position, then after **every** ply, ~30 plies per game. Print-friendly move list per game (`own_set_prepare.py --print-moves`).
+- One game per session; vary between games: camera height/angle (near top-down to ~40° oblique), side (White's side, Black's side, left, right), lighting (daylight, lamp, evening). Whole board in frame, phone upright, no hands in frame.
+- Planned split: games 1–5 → finetune (game 5 → val), games 6–8 → test (≈ 90 photos ≥ 50 required), test games shot on different days/lighting from the others.
+- If a photo is bad, retake immediately; if a ply was missed, write the ply number in `notes.txt` in the game folder (becomes `skip`).
+- Copy photos to `data/own_set/raw/<game_id>/` (e.g. `g01`…`g08`) and run the prepare script.
+
+- [ ] **Step 1: Write failing tests**: `test_photo_fens_start_and_after_e4` (photo 0 = start FEN placement, photo 1 has a pawn on e4 for a game starting 1.e4); `test_photo_fens_too_many_photos_raises`; `test_photo_fens_skip` (skipping ply 2 shifts later photos by one); `test_sort_photos_by_exif` (synthetic JPEGs with EXIF dates out of filename order).
+- [ ] **Step 2:** FAIL → **Step 3:** implement `own_set.py` and `scripts/own_set_prepare.py --game data/own_set/raw/g01 [--print-moves]` (writes `labels.json`, keeps existing corners if rerun) → **Step 4:** PASS.
+- [ ] **Step 5:** Write the protocol and the 8 PGNs. Commit `feat: own-set protocol and label preparation`.
+
+### Task 6.2: Corner labelling tool
+
+**Files:** Create `scripts/label_own_set.py` (Streamlit)
+
+Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. For each photo: show the photo (tappable via `streamlit_image_coordinates`) next to the expected board diagram for its FEN; Ken taps **a1, h1, h8, a8 in that order**; "Copy corners from previous photo" (camera unchanged); "Mark skip"; after 4 taps, show a check view with `draw_board_outline` and every square's expected piece letter drawn at its centre so misalignment or a desynced FEN is visible; Save writes `labels.json`; progress counter and "next unlabelled" navigation.
+
+- [ ] **Step 1:** Implement. **Step 2:** Test with 3 ChessReD images placed in a fake game folder with a matching PGN-free `labels.json` (FENs filled from the ChessReD labels). **Step 3:** Commit `feat: own-set corner labelling tool`; tell Ken the tool is ready.
+
+### Task 6.3 (Ken): Collect and label photos — then freeze the test split
+
+- [ ] **Step 1 (Ken):** Photograph the 8 games following `docs/own_set_protocol.md`; copy into `data/own_set/raw/g01…g08`.
+- [ ] **Step 2:** Run `own_set_prepare.py` for each game; Ken labels corners with the tool.
+- [ ] **Step 3:** Write `data/own_set/splits.json`. Validate: every non-skipped photo has corners; test split ≥ 50 photos; no game in two splits.
+- [ ] **Step 4: Freeze test.** Compute SHA-256 of each test game's `labels.json` and of the sorted list of test photo file hashes; record them, the split and the photo counts in `docs/decisions.md`. From now on test labels are never edited (P7 checks the hashes).
+- [ ] **Step 5:** Commit `docs: own-set split frozen`.
+
+### Task 6.4: Own-set loading and fine-tuning
+
+**Files:** Modify `src/chess_solver/datasets.py`, `tests/test_datasets.py`, `scripts/build_patches.py`; Create `scripts/finetune.py`
+
+**Interfaces — Produces:**
+- `datasets.load_own_set(root: Path) -> dict[str, list[Sample]]` — keys `"finetune"`, `"val"`, `"test"`; skips `skip: true` photos; `Sample.corners` from labels, `labels` from the FEN.
+- `build_patches.py --dataset own` → `data/patches/own_hf{hf}/{split}_*.npy` (same format as ChessReD2K).
+- Models: `models/resnet18_finetuned.pt`, `models/hog_svm_finetuned.joblib`.
+
+- [ ] **Step 1: Tests:** `test_load_own_set_tmp` (tiny synthetic own-set folder in `tmp_path` with 2 games → correct split sizes, labels from FEN, skipped photos excluded).
+- [ ] **Step 2:** Implement loader + patch building; build own patches at the chosen height factor.
+- [ ] **Step 3: "Before" numbers (val only):** P4 CNN and P3 HOG+SVM on own **val** → experiment `p6_before_val`.
+- [ ] **Step 4:** `scripts/finetune.py --model cnn|hog_svm`: training data = ChessReD2K train + own finetune split. CNN starts from `models/resnet18_chessred.pt` with a lower learning rate (start 1e-4, ~5 epochs) and own-set patches oversampled (fraction per batch chosen on own val, try at most 2 values). Checkpoint selected by **own val** macro-F1. HOG+SVM retrained on the same mixture with P3's hyperparameters (C may be re-checked on own val). Both report own val and ChessReD2K val. Experiments `p6_finetune_cnn_val`, `p6_finetune_hog_val`.
+- [ ] **Step 5:** Set `classifier.cnn_path` / `hog_svm_path` in `config.yaml` to the fine-tuned models; check the app on the phone with the real board (Ken). Commit `exp: own-set fine-tuning`; push.
+
+## Results
+- Photos per game / split counts:
+- Test freeze hashes recorded: yes / no
+- Own val before → after fine-tuning (CNN, HOG+SVM): macro-F1 · complete-board acc:
+- ChessReD2K val after fine-tuning (forgetting check):
