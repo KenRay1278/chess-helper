@@ -108,7 +108,7 @@ App behaviour (single page, steps kept in `st.session_state`, mobile-friendly `l
 - [x] **Step 1:** Implement `board_diagram.py` with tests in `tests/test_board_diagram.py`: `square_at` of the centre of e4's cell (size 800) → 28; outside the board → `None`.
 - [x] **Step 2:** Implement the app.
 - [x] **Step 3:** Run locally: `streamlit run app/streamlit_app.py --server.address 0.0.0.0`; test the flow on the laptop with a ChessReD image (tap corners, starting position → arrow appears on a plausible square pair).
-- [ ] **Step 4 (Ken):** Open `http://<laptop-IP>:8501` on the phone (same Wi-Fi). If it doesn't load, Ken runs in an admin PowerShell: `New-NetFirewallRule -DisplayName "Streamlit 8501" -Direction Inbound -Protocol TCP -LocalPort 8501 -Action Allow`. Ken takes a photo of a board (or of a ChessReD image on the laptop screen) through the uploader and completes the flow. Ask Ken to confirm it worked; note issues in Results.
+- [x] **Step 4 (Ken):** Open `http://<laptop-IP>:8501` on the phone (same Wi-Fi). If it doesn't load, Ken runs in an admin PowerShell: `New-NetFirewallRule -DisplayName "Streamlit 8501" -Direction Inbound -Protocol TCP -LocalPort 8501 -Action Allow`. Ken takes a photo of a board (or of a ChessReD image on the laptop screen) through the uploader and completes the flow. Ask Ken to confirm it worked; note issues in Results.
 - [x] **Step 5:** `python -m pytest -q` all pass. Commit `feat: manual end-to-end Streamlit app`; push.
 
 ## Results
@@ -119,4 +119,4 @@ App behaviour (single page, steps kept in `st.session_state`, mobile-friendly `l
 - Tests: `python -m pytest -q` → 73 passed (after the P1 code review; see below).
 - Code review (2026-12-12, reviewer subagent, c736641..6b6d6f7): no Critical issues. 3 Important bugs, each reproduced as a failing test and then fixed: empty FEN field crashed the app; orientation radio dropped every second change; side to move and castling were lost after Result → Edit position. Also fixed: degenerate corner taps (collinear/duplicate) now block Next, stale FEN error cleared, odd API scores → EngineError, unknown python-chess status flags still block analysis, evaluation labelled "White's view" only for the local engine. TDD gaps (engine 429 message, repo-relative local_path, board diagram, app flow) covered with tests that were mutation-checked (each fails on deliberately broken code). Orientation fix also confirmed in the browser.
 - Open: castling boxes re-default on every diagram tap (review item 5, needs Ken's call); API evaluation sign convention unconfirmed.
-- Phone test (Ken): pending.
+- Phone test (Ken, 2026-12-12): passed — app loaded at http://192.168.100.201:8501 on the phone over Wi-Fi and the full flow worked.

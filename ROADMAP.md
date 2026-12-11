@@ -34,7 +34,7 @@ Inputs the design implies but nothing obviously exercises; each has a test in th
 | # | Phase | File | Depends on | Status |
 |---|---|---|---|---|
 | P0 | Setup: env, GPU check, repo skeleton, ChessReD2K data | `docs/phases/P0-setup.md` | — | - [x] |
-| P1 | App skeleton: manual corners → manual pieces → FEN → engine → arrow | `docs/phases/P1-app-skeleton.md` | P0 | - [ ] |
+| P1 | App skeleton: manual corners → manual pieces → FEN → engine → arrow | `docs/phases/P1-app-skeleton.md` | P0 | - [x] |
 | P2 | Patches + ChessReD2K loader + cached patch dataset | `docs/phases/P2-patches.md` | P1 | - [ ] |
 | P3 | Metrics + HOG+SVM baseline (+ choose patch height factor) | `docs/phases/P3-baseline.md` | P2 | - [ ] |
 | P4 | ResNet-18 classifier, recognition pipeline, plugged into app | `docs/phases/P4-cnn.md` | P3 | - [ ] |
