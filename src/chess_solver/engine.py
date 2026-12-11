@@ -5,11 +5,13 @@ Evaluations are reported from White's point of view (centipawns), as the API doe
 """
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 import chess
 import chess.engine
 import requests
 
+from chess_solver.config import REPO_ROOT
 from chess_solver.position import game_over_reason
 
 
@@ -75,7 +77,9 @@ def _api_best_move(board: chess.Board, cfg: dict) -> EngineResult:
 def _local_best_move(board: chess.Board, cfg: dict) -> EngineResult:
     t0 = time.perf_counter()
     try:
-        with chess.engine.SimpleEngine.popen_uci(cfg["local_path"]) as eng:
+        path = Path(cfg["local_path"])
+        path = path if path.is_absolute() else REPO_ROOT / path  # config paths are relative to the repo root
+        with chess.engine.SimpleEngine.popen_uci(str(path)) as eng:
             info = eng.analyse(board, chess.engine.Limit(time=cfg["local_time_s"]))
     except (OSError, chess.engine.EngineError, chess.engine.EngineTerminatedError) as e:
         raise EngineError(f"local Stockfish failed ({e})") from e

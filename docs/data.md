@@ -47,4 +47,4 @@ Corner names are given **relative to White's view** (dataset description), not t
 | `top_right` | h8 |
 | `top_left` | a8 |
 
-This gives oriented `corners` (a1, h1, h8, a8) directly. **To verify visually in P2 Task 2.2** (draw the square labels on a few images), including whether the points are the corners of the 8×8 playing area or of the outer board frame.
+This gives oriented `corners` (a1, h1, h8, a8) directly. **To verify visually in P2 Task 2.2** (draw the square labels on a few images), The points are the corners of the 8×8 playing area, not the outer frame (seen in the P1 app test on G019_IMG000).

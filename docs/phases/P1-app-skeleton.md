@@ -18,7 +18,7 @@ Conventions (corner order, orientation `k`, square indexing, classes) are define
 - `rotate_labels(labels_k0: np.ndarray, k: int) -> np.ndarray` — labels read with orientation 0 → labels for orientation k (same physical squares).
 - `rectify_board(image, corners, square_px: int = 80, margin: float = 0.5) -> np.ndarray` — top-down RGB image, White at bottom, `margin` squares of border.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
   - `test_order_corners_shuffled`: points of a rotated, perspective-skewed quad given in random order → TL/TR/BR/BL as expected.
   - `test_orient_corners_k0`: tlbr `[[0,0],[100,0],[100,100],[0,100]]`, k=0 → a1 `(0,100)`, h1 `(100,100)`, h8 `(100,0)`, a8 `(0,0)`.
   - `test_orient_corners_k1`: same, k=1 → a1 `(100,100)` (bottom-right), h1 `(100,0)`.
@@ -27,10 +27,10 @@ Conventions (corner order, orientation `k`, square indexing, classes) are define
   - `test_point_in_square`: centre of every square is inside its own polygon and not in its neighbour's.
   - `test_rotate_labels_matches_geometry`: for random labels and each k, the square whose centre (under `H_k`) is at a given pixel has, in `rotate_labels(l0, k)`, the label that `l0` has for the square whose centre (under `H_0`) is at that same pixel.
   - `test_rectify_board_shape`: `square_px=80, margin=0.5` → shape `(720, 720, 3)`.
-- [ ] **Step 2:** `python -m pytest tests/test_geometry.py -q` → FAIL (import error).
-- [ ] **Step 3:** Implement with `cv2.getPerspectiveTransform` / `cv2.perspectiveTransform` / `cv2.warpPerspective`; `point_in_square` via `cv2.pointPolygonTest`.
-- [ ] **Step 4:** Tests pass.
-- [ ] **Step 5:** Commit `feat: board geometry and orientation conventions`.
+- [x] **Step 2:** `python -m pytest tests/test_geometry.py -q` → FAIL (import error).
+- [x] **Step 3:** Implement with `cv2.getPerspectiveTransform` / `cv2.perspectiveTransform` / `cv2.warpPerspective`; `point_in_square` via `cv2.pointPolygonTest`.
+- [x] **Step 4:** Tests pass.
+- [x] **Step 5:** Commit `feat: board geometry and orientation conventions`.
 
 ### Task 1.2: Position, FEN, validation
 
@@ -44,7 +44,7 @@ Conventions (corner order, orientation `k`, square indexing, classes) are define
 - `validate(board: chess.Board) -> list[str]` — empty if valid, else readable reasons (from `board.status()` flags).
 - `game_over_reason(board: chess.Board) -> str | None` — `"checkmate"`, `"stalemate"`, `"insufficient material"` or `None`.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
   - `test_start_roundtrip`: `build_board(fen_to_labels(chess.STARTING_FEN)).fen() == chess.STARTING_FEN`.
   - `test_default_castling_start` → `"KQkq"`; `test_default_castling_white_king_moved` (king on f1) → `"kq"`.
   - `test_validate_start_ok` → `[]`.
@@ -52,8 +52,8 @@ Conventions (corner order, orientation `k`, square indexing, classes) are define
   - `test_validate_pawn_on_back_rank` → a message containing `"pawn"`.
   - `test_validate_opponent_in_check`: Black king in check with White to move → message mentions `"check"`.
   - `test_game_over_checkmate`: Fool's mate final position → `"checkmate"`.
-- [ ] **Step 2:** Run → FAIL. **Step 3:** Implement with python-chess. **Step 4:** Tests pass.
-- [ ] **Step 5:** Commit `feat: position/FEN building and validation`.
+- [x] **Step 2:** Run → FAIL. **Step 3:** Implement with python-chess. **Step 4:** Tests pass.
+- [x] **Step 5:** Commit `feat: position/FEN building and validation`.
 
 ### Task 1.3: Engine wrapper
 
@@ -64,15 +64,15 @@ Conventions (corner order, orientation `k`, square indexing, classes) are define
 - `class EngineError(Exception)`
 - `get_best_move(fen: str, cfg: dict) -> EngineResult` — `cfg` is `load_config()["engine"]`. Order: game-over check (raise `EngineError` with the reason, no network call) → API → local Stockfish if `local_path` set → `EngineError` with a readable message.
 
-- [ ] **Step 1:** Check the real API format: read https://stockfish.online/docs.php and make one real call for the starting position; note the response JSON (fields such as `success`, `bestmove`, `evaluation`, `mate`, `continuation`, and evaluation units) in `docs/decisions.md`.
-- [ ] **Step 2: Write failing tests** (mock `requests.get` with `monkeypatch`; no network in tests)
+- [x] **Step 1:** Check the real API format: read https://stockfish.online/docs.php and make one real call for the starting position; note the response JSON (fields such as `success`, `bestmove`, `evaluation`, `mate`, `continuation`, and evaluation units) in `docs/decisions.md`.
+- [x] **Step 2: Write failing tests** (mock `requests.get` with `monkeypatch`; no network in tests)
   - `test_api_success`: response `{"success": true, "bestmove": "bestmove e2e4 ponder e7e5", "evaluation": 0.3, "mate": null}` (adjust to the real format from Step 1) → `uci == "e2e4"`, `san == "e4"`, `eval_cp == 30`, `source == "api"`.
   - `test_api_failure_no_local_raises`: `requests.Timeout` and `local_path: None` → `EngineError`.
   - `test_api_success_false_raises`: `{"success": false, "data": "..."}` → `EngineError`.
   - `test_game_over_no_network`: Fool's mate FEN → `EngineError` mentioning `"checkmate"`, and the mocked `requests.get` was never called.
   - `test_falls_back_to_local`: API timeout + a fake local engine (monkeypatch the local call) → `source == "local"`.
-- [ ] **Step 3:** Run → FAIL. **Step 4:** Implement (`requests.get(url, params={"fen":..., "depth":...}, timeout=...)`; local via `chess.engine.SimpleEngine.popen_uci(path)` with `chess.engine.Limit(time=local_time_s)`). **Step 5:** Tests pass.
-- [ ] **Step 6:** Commit `feat: engine wrapper with API + local fallback`.
+- [x] **Step 3:** Run → FAIL. **Step 4:** Implement (`requests.get(url, params={"fen":..., "depth":...}, timeout=...)`; local via `chess.engine.SimpleEngine.popen_uci(path)` with `chess.engine.Limit(time=local_time_s)`). **Step 5:** Tests pass.
+- [x] **Step 6:** Commit `feat: engine wrapper with API + local fallback`.
 
 ### Task 1.4: Image loading and overlay
 
@@ -83,12 +83,12 @@ Conventions (corner order, orientation `k`, square indexing, classes) are define
 - `overlay.draw_move_arrow(image: np.ndarray, H: np.ndarray, uci: str) -> np.ndarray` — new image; arrow from source to destination square centre; thickness and head size scale with image size; high-contrast colour with dark outline.
 - `overlay.draw_board_outline(image, corners: np.ndarray, label_a1: bool = True) -> np.ndarray` — polygon + grid lines + an "a1" marker (used to confirm orientation).
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
   - `test_load_image_applies_exif`: a 40×20 (W×H) JPEG saved in memory with EXIF orientation 6 → loaded shape `(40, 20, 3)`.
   - `test_load_image_rgb_order`: pure red PNG → pixel `(255, 0, 0)`.
   - `test_arrow_does_not_mutate_input` and `test_arrow_marks_both_squares`: on a synthetic 800×800 board (k=0), `"e2e4"` changes pixels at the centres of e2 and e4 and leaves a far square (a8) unchanged.
-- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
-- [ ] **Step 5:** Commit `feat: EXIF-aware loading and move arrow overlay`.
+- [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
+- [x] **Step 5:** Commit `feat: EXIF-aware loading and move arrow overlay`.
 
 ### Task 1.5: Streamlit app (manual flow)
 
@@ -105,12 +105,16 @@ App behaviour (single page, steps kept in `st.session_state`, mobile-friendly `l
 4. **Review:** tappable board diagram + piece picker (13 options) to set the tapped square; buttons "Empty board", "Starting position"; editable FEN placement field kept in sync; side-to-move radio (default White); castling checkboxes defaulted from `default_castling`; `validate` errors shown and the Analyse button disabled while invalid.
 5. **Result:** `get_best_move` with a spinner → photo with `draw_move_arrow`, SAN, evaluation (or mate), engine source and time; "Scan again" resets state. `EngineError` → `st.error` with the message, no crash.
 
-- [ ] **Step 1:** Implement `board_diagram.py` with tests in `tests/test_board_diagram.py`: `square_at` of the centre of e4's cell (size 800) → 28; outside the board → `None`.
-- [ ] **Step 2:** Implement the app.
-- [ ] **Step 3:** Run locally: `streamlit run app/streamlit_app.py --server.address 0.0.0.0`; test the flow on the laptop with a ChessReD image (tap corners, starting position → arrow appears on a plausible square pair).
+- [x] **Step 1:** Implement `board_diagram.py` with tests in `tests/test_board_diagram.py`: `square_at` of the centre of e4's cell (size 800) → 28; outside the board → `None`.
+- [x] **Step 2:** Implement the app.
+- [x] **Step 3:** Run locally: `streamlit run app/streamlit_app.py --server.address 0.0.0.0`; test the flow on the laptop with a ChessReD image (tap corners, starting position → arrow appears on a plausible square pair).
 - [ ] **Step 4 (Ken):** Open `http://<laptop-IP>:8501` on the phone (same Wi-Fi). If it doesn't load, Ken runs in an admin PowerShell: `New-NetFirewallRule -DisplayName "Streamlit 8501" -Direction Inbound -Protocol TCP -LocalPort 8501 -Action Allow`. Ken takes a photo of a board (or of a ChessReD image on the laptop screen) through the uploader and completes the flow. Ask Ken to confirm it worked; note issues in Results.
-- [ ] **Step 5:** `python -m pytest -q` all pass. Commit `feat: manual end-to-end Streamlit app`; push.
+- [x] **Step 5:** `python -m pytest -q` all pass. Commit `feat: manual end-to-end Streamlit app`; push.
 
 ## Results
-- Engine API response format:
-- Phone test (Ken):
+- Engine API response format: `{"success": true, "evaluation": 0.35, "mate": null, "bestmove": "bestmove e2e4 ponder e7e5", "continuation": "..."}`; evaluation in pawns, `mate` a string when set (details and rate-limit notes in `docs/decisions.md`). The docs page itself returned HTTP 429 and could not be read.
+- Engine availability: stockfish.online rate-limits hard (429s minutes apart). A local Stockfish sf_19 (`tools/stockfish/`, gitignored, path in `config.yaml`) works as the fallback: start position → e2e4, +31 cp, 1.6 s.
+- Laptop test (ChessReD2K image G019_IMG000, start position, White at the top): 4 corner taps land on the annotated corners; the a1 marker and top-down view match the dataset's a1; tapping the diagram and editing the FEN stay in sync; "no white king" disables Analyse; a 429 shows an error with no crash; Analyse → "White plays e4" with the arrow drawn e2 → e4 on the photo (API answered in 9.4 s).
+- Finding: the ChessReD2K corner points are the corners of the 8×8 playing area (not the outer frame).
+- Tests: `python -m pytest -q` → 49 passed.
+- Phone test (Ken): pending.
