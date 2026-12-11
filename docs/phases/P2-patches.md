@@ -14,13 +14,13 @@
 
 Crop rule (pins the algorithm; Wölflein & Arandjelović 2021 idea that pieces extend **upward in the image**): for each square, take its image polygon; x-range = polygon x-range padded by 10% of its width each side; bottom = polygon max y; top = polygon min y − `height_factor` × (polygon width). Pad with black where the box leaves the image, then resize to (`width`, `height`) with `cv2.INTER_AREA`.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
   - `test_shape_dtype`: synthetic 800×800 board, k=0 → `(64, 128, 64, 3)`, `uint8`.
   - `test_square_content_at_bottom`: paint only e4's polygon red; in patch 28 the lower half has far more red pixels than the upper half, and patch 0 (a1) has no red.
   - `test_orientation_permutation`: `extract_patches(img, orient_corners(c, k))` equals `extract_patches(img, orient_corners(c, 0))[rotate_labels(np.arange(64), k)]` for k = 1, 2, 3.
   - `test_board_at_image_edge`: board touching the top edge with `height_factor=2.0` → still `(64, 128, 64, 3)`, no exception.
-- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
-- [ ] **Step 5:** Commit `feat: square patch extraction with upward context`.
+- [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
+- [x] **Step 5:** Commit `feat: square patch extraction with upward context`.
 
 ### Task 2.2: ChessReD2K loader (orientation verified visually)
 
