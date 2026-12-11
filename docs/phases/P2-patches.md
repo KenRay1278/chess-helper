@@ -37,8 +37,8 @@ Crop rule (pins the algorithm; Wölflein & Arandjelović 2021 idea that pieces e
   - `test_games_disjoint`: no `game_id` appears in two splits.
   - `test_corners_inside_image`: all corners lie within image bounds (± 5 px).
 - [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
-- [ ] **Step 5: Orientation check.** `scripts/check_chessred_orientation.py` saves 12 train images (mixed viewpoints) to `results/debug/orientation_check/` with `draw_board_outline` and each square's label letter drawn at its centre. Open the PNGs and confirm the letters sit on the real pieces and a1 is a dark square at White's left. If they don't match, fix the corner-name mapping in `datasets.py` and `docs/data.md`, rerun. Note the outcome in Results.
-- [ ] **Step 6:** Commit `feat: ChessReD2K loader with verified orientation`.
+- [x] **Step 5: Orientation check.** `scripts/check_chessred_orientation.py` saves 12 train images (mixed viewpoints) to `results/debug/orientation_check/` with `draw_board_outline` and each square's label letter drawn at its centre. Open the PNGs and confirm the letters sit on the real pieces and a1 is a dark square at White's left. If they don't match, fix the corner-name mapping in `datasets.py` and `docs/data.md`, rerun. Note the outcome in Results.
+- [x] **Step 6:** Commit `feat: ChessReD2K loader with verified orientation`.
 
 ### Task 2.3: Cached patch datasets
 
@@ -48,12 +48,12 @@ Crop rule (pins the algorithm; Wölflein & Arandjelović 2021 idea that pieces e
 
 CLI: `python scripts/build_patches.py --height-factor 1.0 --splits train val test [--max-images N]` (`--max-images` takes the first N images per split in a fixed seeded order, for quick tuning in P3). Uses a process pool; shows a progress bar.
 
-- [ ] **Step 1:** Implement.
-- [ ] **Step 2:** Run with `--max-images 20 --splits val` → prints `val: 1280 patches`; spot-check a saved contact sheet `results/debug/patch_sheet_val.png` (first 64 patches of one image in a grid with labels).
-- [ ] **Step 3:** Commit `feat: cached patch dataset builder`. (Full builds happen in P3 after the height factor is chosen.)
+- [x] **Step 1:** Implement.
+- [x] **Step 2:** Run with `--max-images 20 --splits val` → prints `val: 1280 patches`; spot-check a saved contact sheet `results/debug/patch_sheet_val.png` (first 64 patches of one image in a grid with labels).
+- [x] **Step 3:** Commit `feat: cached patch dataset builder`. (Full builds happen in P3 after the height factor is chosen.)
 
 ## Results
 - Task 2.1: 7 patch tests pass (incl. orientation permutation for k=1,2,3 and image-edge padding).
 - Task 2.2: loader tests pass: splits 1442/330/306, labels valid (one K, one k each), games disjoint, corners inside images.
-- Orientation check: 12 train images, one per game (seed 42), in `results/debug/orientation_check/`. Claude checked 6 (White at the bottom/top/left/right): letters on the pieces, a1 a dark corner square at the printed a/1. **Awaiting Ken's sign-off.**
-- Patch sheet looks right:
+- Orientation check: 12 train images, one per game (seed 42), in `results/debug/orientation_check/`. Claude checked all 12 (White at the bottom/top/left/right): letters on the pieces, a1 the corner square at the printed a/1 (White's queenside rook there in the opening images). Mapping `bottom_left`=a1 confirmed; no change to `datasets.py` or `docs/data.md`.
+- Patch sheet looks right: `--max-images 20 --splits val` → `val: 1280 patches` (~2 s with 14 workers, 31 MB). `results/debug/patch_sheet_val.png`: labelled pieces stand at the bottom of their own patch (b6 P, d6 K, a2 R, g2 k, h2 p, f1 r). Expected side effect: some empty squares show a neighbouring piece leaning in from below (c6, e6), the trade-off P3's height-factor choice measures.
