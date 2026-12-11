@@ -87,3 +87,9 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 2. **Castling boxes keep the user's choices.** After a diagram tap or a typed FEN edit, a right is cleared only when its king or rook is no longer on its home square, and a right is never re-ticked automatically (`position.kept_castling`). The **Starting position** / **Empty board** buttons and a new photo reset the boxes to what the pieces allow (Ken's choice when asked about the buttons and FEN edits).
 3. **ChessReD licence CC BY-NC-SA 4.0:** used for coursework only. It is credited in the README and the slides, its images are never redistributed, and any released model weights carry the same licence. This was added to P8 Task 8.2.
 - Housekeeping: the repo folder was renamed to `chess-helper` (`pip install -e .` re-run; package `chess_solver` and env `chess-solver` unchanged; 73 tests passed after the rename). `chessred2k.zip` was deleted (images kept). `.claude/settings.local.json` is gitignored.
+
+## Implementation notes (P2, 2026-12-12)
+- ChessReD2K corner mapping confirmed visually on 12 train images (all four viewpoints): `bottom_left`=a1, `bottom_right`=h1, `top_right`=h8, `top_left`=a8. Every game's first photo equals the starting position (data test).
+- Patch crop boxes are rounded to whole pixels (not floor/ceil) so every orientation k gives identical patches.
+- `build_patches.py --max-images N` takes the first N of a seed-42 shuffle per split. Each cache folder has a `meta.json` (config, commit, date, counts). The patch array is written as `*.partial.npy` and renamed only when complete.
+- Disk: about 3.3 GB per full cache (one height factor). C: had about 22 GB free, so P3 tunes the height factor on subsets and builds the full cache only for the chosen value.
