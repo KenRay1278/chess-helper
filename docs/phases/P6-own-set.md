@@ -22,9 +22,9 @@ Tasks 6.1–6.2 can be done right after P2 so Ken can start photographing while 
 - If a photo is bad, retake immediately; if a ply was missed, write the ply number in `notes.txt` in the game folder (becomes `skip`).
 - Copy photos to `data/own_set/raw/<game_id>/` (e.g. `g01`…`g08`) and run the prepare script.
 
-- [ ] **Step 1: Write failing tests**: `test_photo_fens_start_and_after_e4` (photo 0 = start FEN placement, photo 1 has a pawn on e4 for a game starting 1.e4); `test_photo_fens_too_many_photos_raises`; `test_photo_fens_skip` (skipping ply 2 shifts later photos by one); `test_sort_photos_by_exif` (synthetic JPEGs with EXIF dates out of filename order).
-- [ ] **Step 2:** FAIL → **Step 3:** implement `own_set.py` and `scripts/own_set_prepare.py --game data/own_set/raw/g01 [--print-moves]` (writes `labels.json`, keeps existing corners if rerun) → **Step 4:** PASS.
-- [ ] **Step 5:** Write the protocol and the 8 PGNs. Commit `feat: own-set protocol and label preparation`.
+- [x] **Step 1: Write failing tests**: `test_photo_fens_start_and_after_e4` (photo 0 = start FEN placement, photo 1 has a pawn on e4 for a game starting 1.e4); `test_photo_fens_too_many_photos_raises`; `test_photo_fens_skip` (skipping ply 2 shifts later photos by one); `test_sort_photos_by_exif` (synthetic JPEGs with EXIF dates out of filename order).
+- [x] **Step 2:** FAIL → **Step 3:** implement `own_set.py` and `scripts/own_set_prepare.py --game data/own_set/raw/g01 [--print-moves]` (writes `labels.json`, keeps existing corners if rerun) → **Step 4:** PASS.
+- [x] **Step 5:** Write the protocol and the 8 PGNs. Commit `feat: own-set protocol and label preparation`.
 
 ### Task 6.2: Corner labelling tool
 
@@ -32,7 +32,7 @@ Tasks 6.1–6.2 can be done right after P2 so Ken can start photographing while 
 
 Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. For each photo: show the photo (tappable via `streamlit_image_coordinates`) next to the expected board diagram for its FEN; Ken taps **a1, h1, h8, a8 in that order**; "Copy corners from previous photo" (camera unchanged); "Mark skip"; after 4 taps, show a check view with `draw_board_outline` and every square's expected piece letter drawn at its centre so misalignment or a desynced FEN is visible; Save writes `labels.json`; progress counter and "next unlabelled" navigation.
 
-- [ ] **Step 1:** Implement. **Step 2:** Test with 3 ChessReD images placed in a fake game folder with a matching PGN-free `labels.json` (FENs filled from the ChessReD labels). **Step 3:** Commit `feat: own-set corner labelling tool`; tell Ken the tool is ready.
+- [x] **Step 1:** Implement. **Step 2:** Test with 3 ChessReD images placed in a fake game folder with a matching PGN-free `labels.json` (FENs filled from the ChessReD labels). **Step 3:** Commit `feat: own-set corner labelling tool`; tell Ken the tool is ready.
 
 ### Task 6.3 (Ken): Collect and label photos — then freeze the test split
 
@@ -58,6 +58,9 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - [ ] **Step 5:** Set `classifier.cnn_path` / `hog_svm_path` in `config.yaml` to the fine-tuned models; check the app on the phone with the real board (Ken). Commit `exp: own-set fine-tuning`; push.
 
 ## Results
+- Tasks 6.1–6.2 done 2026-12-13, before P4 (Ken's decision, see decisions). `tests/test_own_set.py`: 8 tests (the 4 planned + `read_skip`, move sheet, prepare-script rerun keeps corners/skip, labelling tool saves corners and skip via AppTest); full suite 115 passed.
+- 8 PGNs in `docs/own_set_pgn/` (+ printable `gNN_moves.txt`), all legal in python-chess, 37–87 plies; both queens on the board for all of plies 1–30 in every game; castling O-O in 6 games, O-O-O in g03 (both sides).
+- Labelling tool on 3 ChessReD2K **train** images (fake game folder, FENs from the ChessReD labels), photos 1 and 3 on a 1024 px laptop viewport, photo 2 at 375×812 (phone): saved corners vs ChessReD corners, max error 0.21% / 0.40% / 0.23% of the board diagonal (≤ 10 px), mostly from click rounding.
 - Photos per game / split counts:
 - Test freeze hashes recorded: yes / no
 - Own val before → after fine-tuning (CNN, HOG+SVM): macro-F1 · complete-board acc:
