@@ -76,13 +76,17 @@ LinearSVC sweep: C = 1, empty-keep = 1.0, same 300 train images and full val. HO
 
 | alpha | empty-keep | train patches | fit time | val macro-F1 | val per-square acc |
 |---|---|---|---|---|---|
+| 1e-6 | 0.3 | 49,176 | 144 s* | 0.7686 | 0.9399 |
 | 1e-5 | 0.3 | 49,176 | 41 s | **0.7706** | 0.9396 |
 | 1e-4 | 0.3 | 49,176 | 18 s | 0.7689 | 0.9393 |
 | 1e-3 | 0.3 | 49,176 | 9 s | 0.7624 | 0.9362 |
+| 1e-6 | 1.0 | 92,288 | 224 s* | 0.7634 | 0.9386 |
 | 1e-5 | 1.0 | 92,288 | 71 s | 0.7674 | 0.9402 |
 | 1e-4 | 1.0 | 92,288 | 31 s | 0.7677 | 0.9388 |
 | 1e-3 | 1.0 | 92,288 | 14 s | 0.7570 | 0.9354 |
 
-- Best alpha / empty-keep: **1e-5 / 0.3** → `models/hog_svm.joblib`. (1e-5 is the low edge of the alpha grid; the margin over 1e-4 is 0.002 macro-F1.)
+\* 1e-6 was added afterwards (Ken: extend one step, since 1e-5 was at the grid edge) by rerunning the whole 8-point grid. The rerun reproduced every earlier macro-F1 exactly, but the machine was busier, so all fit times were ≈ 2× those above (and inference 175 ms/board instead of 91). `metrics.json` holds the rerun's times.
+
+- Best alpha / empty-keep: **1e-5 / 0.3** → `models/hog_svm.joblib`. 1e-6 is lower on both empty-keep values, so 1e-5 is an interior optimum.
 - Val: per-square acc **0.9396** · macro-F1 **0.7706** · complete-board acc **0.0848** (≤ 1 error: 0.197; mean 3.86 errors/board; 330 boards). Inference ≈ 91 ms/board (HOG + SVM, CPU).
 - Val per-class F1: empty 0.997 · P 0.835 · N 0.804 · B 0.684 · R 0.839 · Q 0.653 · K 0.772 · p 0.839 · n 0.668 · b 0.745 · r 0.830 · q 0.590 · k 0.763. Queens and bishops are the weakest.
