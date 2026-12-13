@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from chess_solver.position import CLASSES
 
 LIGHT, DARK = (240, 217, 181), (181, 136, 99)
+UNCERTAIN_LIGHT, UNCERTAIN_DARK = (255, 160, 150), (215, 95, 85)  # low-confidence squares: check these
 # filled (black) glyphs for both colours; White is drawn as white fill with a dark outline
 GLYPHS = {"p": "♟", "n": "♞", "b": "♝", "r": "♜", "q": "♛", "k": "♚"}
 _FONT_FILES = ["seguisym.ttf", "DejaVuSans.ttf", "Arial Unicode.ttf"]
@@ -31,8 +32,9 @@ def square_at(x: int, y: int, size_px: int) -> int | None:
     return (7 - int(y // cell)) * 8 + int(x // cell)
 
 
-def render(labels: np.ndarray, size_px: int, highlight: int | None = None) -> Image.Image:
-    """labels (64,) -> RGB diagram of size_px x size_px; optional highlighted square."""
+def render(labels: np.ndarray, size_px: int, highlight: int | None = None,
+           uncertain: set[int] | None = None) -> Image.Image:
+    """labels (64,) -> RGB diagram of size_px x size_px; optional highlighted square; `uncertain` squares tinted."""
     img = Image.new("RGB", (size_px, size_px), LIGHT)
     draw = ImageDraw.Draw(img)
     cell = size_px / 8
@@ -42,7 +44,10 @@ def render(labels: np.ndarray, size_px: int, highlight: int | None = None) -> Im
         f, r = s % 8, s // 8
         x0, y0 = f * cell, (7 - r) * cell
         light = (f + r) % 2 == 1
-        draw.rectangle([x0, y0, x0 + cell, y0 + cell], fill=LIGHT if light else DARK)
+        fill = LIGHT if light else DARK
+        if uncertain and s in uncertain:
+            fill = UNCERTAIN_LIGHT if light else UNCERTAIN_DARK
+        draw.rectangle([x0, y0, x0 + cell, y0 + cell], fill=fill)
         if s == highlight:
             draw.rectangle([x0, y0, x0 + cell - 1, y0 + cell - 1], outline=(30, 120, 255), width=max(2, int(cell / 15)))
         if r == 0:

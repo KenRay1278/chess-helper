@@ -1,4 +1,4 @@
-"""AR Chess Assistant (P1, manual flow): photo -> 4 corner taps -> orientation -> pieces -> engine -> arrow.
+"""AR Chess Assistant: photo -> 4 corner taps -> orientation -> recognised pieces (review) -> engine -> arrow.
 
 Run: streamlit run app/streamlit_app.py --server.address 0.0.0.0
 """
@@ -19,6 +19,7 @@ from chess_solver.config import load_config  # noqa: E402
 from chess_solver.engine import EngineError, get_best_move  # noqa: E402
 from chess_solver.imageio import load_image  # noqa: E402
 from chess_solver.position import CLASSES, build_board, default_castling, fen_to_labels, kept_castling, validate  # noqa: E402
+from chess_solver.recognize import load_classifier, recognize  # noqa: E402
 
 PREVIEW_MAX = 1000  # longest side of the on-screen copy; all geometry is kept at full resolution
 DIAGRAM_PX = 480
@@ -28,6 +29,8 @@ PIECE_LABELS = {
     "p": "♟ p", "n": "♞ n", "b": "♝ b", "r": "♜ r", "q": "♛ q", "k": "♚ k",
 }
 STEPS = ["Scan", "Corners", "Orientation", "Review", "Result"]
+CLASSIFIERS = {"cnn": "ResNet-18 (CNN)", "hog_svm": "HOG + SVM"}
+UNCERTAIN_BELOW = 0.6  # max class probability under this -> square tinted for checking
 
 st.set_page_config(page_title="AR Chess Assistant", page_icon="♞", layout="centered")
 cfg = load_config()
@@ -38,6 +41,11 @@ ss.setdefault("step", "Scan")
 for _key in ("side", "castle_K", "castle_Q", "castle_k", "castle_q"):
     if _key in ss:
         ss[_key] = ss[_key]
+
+
+@st.cache_resource(show_spinner="Loading the classifier…")
+def get_classifier(name: str):
+    return load_classifier(cfg, name)
 
 
 # ---------- state helpers ----------
@@ -74,6 +82,29 @@ def on_fen_edit() -> None:
         ss.fen_error = f"Not a valid FEN placement: {e}"
 
 
+def to_review() -> None:
+    """Recognise the pieces for the current corners, orientation and classifier, then open Review.
+
+    Runs only when one of those changed, so the user's corrections survive Back / Next. The recognised position
+    replaces the board, so castling is re-defaulted from the pieces (reset_castling).
+    """
+    name = ss.get("clf_name", cfg["classifier"]["default"])
+    key = (tuple(map(tuple, ss.taps)), ss.k, name)
+    if ss.get("rec_key") != key:
+        ss.rec_key = key
+        try:
+            rec = recognize(ss.image, get_classifier(name), cfg,
+                            corners_tlbr=geometry.order_corners(np.array(ss.taps, np.float32)), k=ss.k)
+        except Exception as e:  # missing model file, bad weights, ...: fall back to manual setup
+            ss.rec_info, ss.uncertain = f"Recognition unavailable ({e}). Set up the pieces by hand.", set()
+        else:
+            set_labels(rec.labels, reset_castling=True)
+            ss.uncertain = set(np.flatnonzero(rec.proba.max(axis=1) < UNCERTAIN_BELOW).tolist())
+            ss.rec_info = (f"Recognised with {CLASSIFIERS[name]} in {rec.timings['total']:.2f} s. "
+                           f"{len(ss.uncertain)} uncertain square(s) are tinted red: check them.")
+    go("Review")
+
+
 def corners_full() -> np.ndarray:
     """Oriented corners (a1, h1, h8, a8) at full resolution."""
     return geometry.orient_corners(geometry.order_corners(np.array(ss.taps, np.float32)), ss.k)
@@ -89,6 +120,8 @@ def new_click(value: dict | None, key: str) -> dict | None:
 
 # ---------- page ----------
 st.title("♞ AR Chess Assistant")
+st.sidebar.radio("Classifier", list(CLASSIFIERS), format_func=CLASSIFIERS.get, key="clf_name",
+                 index=list(CLASSIFIERS).index(cfg["classifier"]["default"]))
 st.caption(" → ".join(f"**{s}**" if s == ss.step else s for s in STEPS))
 
 if ss.step == "Scan":
@@ -155,13 +188,16 @@ elif ss.step == "Orientation":
         st.image(geometry.rectify_board(ss.image, corners, square_px=60), width="stretch")
     c1, c2 = st.columns(2)
     c1.button("Back", on_click=go, args=("Corners",), width="stretch")
-    c2.button("Next", type="primary", on_click=go, args=("Review",), width="stretch")
+    c2.button("Next", type="primary", on_click=to_review, width="stretch")
 
 elif ss.step == "Review":
-    st.write("Set up the position: pick a piece, then tap squares to place it (White is at the bottom).")
+    st.write("Check the position: pick a piece, then tap squares to fix them (White is at the bottom).")
+    if ss.get("rec_info"):
+        st.caption(ss.rec_info)
     piece = st.radio("Piece", CLASSES, format_func=PIECE_LABELS.get, horizontal=True, key="piece")
     click = new_click(
-        streamlit_image_coordinates(board_diagram.render(ss.labels, DIAGRAM_PX), width="stretch", key="diagram"),
+        streamlit_image_coordinates(board_diagram.render(ss.labels, DIAGRAM_PX, uncertain=ss.get("uncertain")),
+                                    width="stretch", key="diagram"),
         "diagram",
     )
     if click:
@@ -170,6 +206,7 @@ elif ss.step == "Review":
         if sq is not None:
             labels = ss.labels.copy()
             labels[sq] = CLASSES.index(piece)
+            ss.get("uncertain", set()).discard(sq)  # the user has checked this square
             set_labels(labels)
             st.rerun()
     c1, c2 = st.columns(2)
