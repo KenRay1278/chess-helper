@@ -1,0 +1,38 @@
+Game g07: Deep Blue - Kasparov, Garry, New York 1997
+IBM Man-Machine, game 6
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. e4                      -> photo 1
+[ ] 1. ...c6                   -> photo 2
+[ ] 2. d4                      -> photo 3
+[ ] 2. ...d5                   -> photo 4
+[ ] 3. Nc3                     -> photo 5
+[ ] 3. ...dxe4                 -> photo 6
+[ ] 4. Nxe4                    -> photo 7
+[ ] 4. ...Nd7                  -> photo 8
+[ ] 5. Ng5                     -> photo 9
+[ ] 5. ...Ngf6                 -> photo 10
+[ ] 6. Bd3                     -> photo 11
+[ ] 6. ...e6                   -> photo 12
+[ ] 7. N1f3                    -> photo 13
+[ ] 7. ...h6                   -> photo 14
+[ ] 8. Nxe6                    -> photo 15
+[ ] 8. ...Qe7                  -> photo 16
+[ ] 9. O-O                     -> photo 17
+[ ] 9. ...fxe6                 -> photo 18
+[ ] 10. Bg6+                   -> photo 19
+[ ] 10. ...Kd8                 -> photo 20
+[ ] 11. Bf4                    -> photo 21
+[ ] 11. ...b5                  -> photo 22
+[ ] 12. a4                     -> photo 23
+[ ] 12. ...Bb7                 -> photo 24
+[ ] 13. Re1                    -> photo 25
+[ ] 13. ...Nd5                 -> photo 26
+[ ] 14. Bg3                    -> photo 27
+[ ] 14. ...Kc8                 -> photo 28
+[ ] 15. axb5                   -> photo 29
+[ ] 15. ...cxb5                -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).

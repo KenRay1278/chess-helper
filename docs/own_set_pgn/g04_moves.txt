@@ -1,0 +1,38 @@
+Game g04: Rotlewi, Georg - Rubinstein, Akiba, Lodz 1907
+Lodz
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. d4                      -> photo 1
+[ ] 1. ...d5                   -> photo 2
+[ ] 2. Nf3                     -> photo 3
+[ ] 2. ...e6                   -> photo 4
+[ ] 3. e3                      -> photo 5
+[ ] 3. ...c5                   -> photo 6
+[ ] 4. c4                      -> photo 7
+[ ] 4. ...Nc6                  -> photo 8
+[ ] 5. Nc3                     -> photo 9
+[ ] 5. ...Nf6                  -> photo 10
+[ ] 6. dxc5                    -> photo 11
+[ ] 6. ...Bxc5                 -> photo 12
+[ ] 7. a3                      -> photo 13
+[ ] 7. ...a6                   -> photo 14
+[ ] 8. b4                      -> photo 15
+[ ] 8. ...Bd6                  -> photo 16
+[ ] 9. Bb2                     -> photo 17
+[ ] 9. ...O-O                  -> photo 18
+[ ] 10. Qd2                    -> photo 19
+[ ] 10. ...Qe7                 -> photo 20
+[ ] 11. Bd3                    -> photo 21
+[ ] 11. ...dxc4                -> photo 22
+[ ] 12. Bxc4                   -> photo 23
+[ ] 12. ...b5                  -> photo 24
+[ ] 13. Bd3                    -> photo 25
+[ ] 13. ...Rd8                 -> photo 26
+[ ] 14. Qe2                    -> photo 27
+[ ] 14. ...Bb7                 -> photo 28
+[ ] 15. O-O                    -> photo 29
+[ ] 15. ...Ne5                 -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).

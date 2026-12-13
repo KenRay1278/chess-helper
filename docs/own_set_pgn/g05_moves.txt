@@ -1,0 +1,38 @@
+Game g05: Byrne, Donald - Fischer, Robert James, New York 1956
+Rosenwald Memorial, 'The Game of the Century'
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. Nf3                     -> photo 1
+[ ] 1. ...Nf6                  -> photo 2
+[ ] 2. c4                      -> photo 3
+[ ] 2. ...g6                   -> photo 4
+[ ] 3. Nc3                     -> photo 5
+[ ] 3. ...Bg7                  -> photo 6
+[ ] 4. d4                      -> photo 7
+[ ] 4. ...O-O                  -> photo 8
+[ ] 5. Bf4                     -> photo 9
+[ ] 5. ...d5                   -> photo 10
+[ ] 6. Qb3                     -> photo 11
+[ ] 6. ...dxc4                 -> photo 12
+[ ] 7. Qxc4                    -> photo 13
+[ ] 7. ...c6                   -> photo 14
+[ ] 8. e4                      -> photo 15
+[ ] 8. ...Nbd7                 -> photo 16
+[ ] 9. Rd1                     -> photo 17
+[ ] 9. ...Nb6                  -> photo 18
+[ ] 10. Qc5                    -> photo 19
+[ ] 10. ...Bg4                 -> photo 20
+[ ] 11. Bg5                    -> photo 21
+[ ] 11. ...Na4                 -> photo 22
+[ ] 12. Qa3                    -> photo 23
+[ ] 12. ...Nxc3                -> photo 24
+[ ] 13. bxc3                   -> photo 25
+[ ] 13. ...Nxe4                -> photo 26
+[ ] 14. Bxe7                   -> photo 27
+[ ] 14. ...Qb6                 -> photo 28
+[ ] 15. Bc4                    -> photo 29
+[ ] 15. ...Nxc3                -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).

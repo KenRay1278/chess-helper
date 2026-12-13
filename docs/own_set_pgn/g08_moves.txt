@@ -1,0 +1,38 @@
+Game g08: Karpov, Anatoly - Kasparov, Garry, Moscow 1985
+World Championship, game 16
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. e4                      -> photo 1
+[ ] 1. ...c5                   -> photo 2
+[ ] 2. Nf3                     -> photo 3
+[ ] 2. ...e6                   -> photo 4
+[ ] 3. d4                      -> photo 5
+[ ] 3. ...cxd4                 -> photo 6
+[ ] 4. Nxd4                    -> photo 7
+[ ] 4. ...Nc6                  -> photo 8
+[ ] 5. Nb5                     -> photo 9
+[ ] 5. ...d6                   -> photo 10
+[ ] 6. c4                      -> photo 11
+[ ] 6. ...Nf6                  -> photo 12
+[ ] 7. N1c3                    -> photo 13
+[ ] 7. ...a6                   -> photo 14
+[ ] 8. Na3                     -> photo 15
+[ ] 8. ...d5                   -> photo 16
+[ ] 9. cxd5                    -> photo 17
+[ ] 9. ...exd5                 -> photo 18
+[ ] 10. exd5                   -> photo 19
+[ ] 10. ...Nb4                 -> photo 20
+[ ] 11. Be2                    -> photo 21
+[ ] 11. ...Bc5                 -> photo 22
+[ ] 12. O-O                    -> photo 23
+[ ] 12. ...O-O                 -> photo 24
+[ ] 13. Bf3                    -> photo 25
+[ ] 13. ...Bf5                 -> photo 26
+[ ] 14. Bg5                    -> photo 27
+[ ] 14. ...Re8                 -> photo 28
+[ ] 15. Qd2                    -> photo 29
+[ ] 15. ...b5                  -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).

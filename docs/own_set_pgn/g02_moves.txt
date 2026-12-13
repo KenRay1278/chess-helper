@@ -1,0 +1,38 @@
+Game g02: Anderssen, Adolf - Dufresne, Jean, Berlin 1852
+Berlin (casual), 'The Evergreen Game'
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. e4                      -> photo 1
+[ ] 1. ...e5                   -> photo 2
+[ ] 2. Nf3                     -> photo 3
+[ ] 2. ...Nc6                  -> photo 4
+[ ] 3. Bc4                     -> photo 5
+[ ] 3. ...Bc5                  -> photo 6
+[ ] 4. b4                      -> photo 7
+[ ] 4. ...Bxb4                 -> photo 8
+[ ] 5. c3                      -> photo 9
+[ ] 5. ...Ba5                  -> photo 10
+[ ] 6. d4                      -> photo 11
+[ ] 6. ...exd4                 -> photo 12
+[ ] 7. O-O                     -> photo 13
+[ ] 7. ...d3                   -> photo 14
+[ ] 8. Qb3                     -> photo 15
+[ ] 8. ...Qf6                  -> photo 16
+[ ] 9. e5                      -> photo 17
+[ ] 9. ...Qg6                  -> photo 18
+[ ] 10. Re1                    -> photo 19
+[ ] 10. ...Nge7                -> photo 20
+[ ] 11. Ba3                    -> photo 21
+[ ] 11. ...b5                  -> photo 22
+[ ] 12. Qxb5                   -> photo 23
+[ ] 12. ...Rb8                 -> photo 24
+[ ] 13. Qa4                    -> photo 25
+[ ] 13. ...Bb6                 -> photo 26
+[ ] 14. Nbd2                   -> photo 27
+[ ] 14. ...Bb7                 -> photo 28
+[ ] 15. Ne4                    -> photo 29
+[ ] 15. ...Qf5                 -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).
