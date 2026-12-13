@@ -1,0 +1,38 @@
+Game g03: Kasparov, Garry - Topalov, Veselin, Wijk aan Zee 1999
+Hoogovens
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. e4                      -> photo 1
+[ ] 1. ...d6                   -> photo 2
+[ ] 2. d4                      -> photo 3
+[ ] 2. ...Nf6                  -> photo 4
+[ ] 3. Nc3                     -> photo 5
+[ ] 3. ...g6                   -> photo 6
+[ ] 4. Be3                     -> photo 7
+[ ] 4. ...Bg7                  -> photo 8
+[ ] 5. Qd2                     -> photo 9
+[ ] 5. ...c6                   -> photo 10
+[ ] 6. f3                      -> photo 11
+[ ] 6. ...b5                   -> photo 12
+[ ] 7. Nge2                    -> photo 13
+[ ] 7. ...Nbd7                 -> photo 14
+[ ] 8. Bh6                     -> photo 15
+[ ] 8. ...Bxh6                 -> photo 16
+[ ] 9. Qxh6                    -> photo 17
+[ ] 9. ...Bb7                  -> photo 18
+[ ] 10. a3                     -> photo 19
+[ ] 10. ...e5                  -> photo 20
+[ ] 11. O-O-O                  -> photo 21
+[ ] 11. ...Qe7                 -> photo 22
+[ ] 12. Kb1                    -> photo 23
+[ ] 12. ...a6                  -> photo 24
+[ ] 13. Nc1                    -> photo 25
+[ ] 13. ...O-O-O               -> photo 26
+[ ] 14. Nb3                    -> photo 27
+[ ] 14. ...exd4                -> photo 28
+[ ] 15. Rxd4                   -> photo 29
+[ ] 15. ...c5                  -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).

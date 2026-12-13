@@ -1,0 +1,38 @@
+Game g01: Anderssen, Adolf - Kieseritzky, Lionel, London 1851
+London (casual), 'The Immortal Game'
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. e4                      -> photo 1
+[ ] 1. ...e5                   -> photo 2
+[ ] 2. f4                      -> photo 3
+[ ] 2. ...exf4                 -> photo 4
+[ ] 3. Bc4                     -> photo 5
+[ ] 3. ...Qh4+                 -> photo 6
+[ ] 4. Kf1                     -> photo 7
+[ ] 4. ...b5                   -> photo 8
+[ ] 5. Bxb5                    -> photo 9
+[ ] 5. ...Nf6                  -> photo 10
+[ ] 6. Nf3                     -> photo 11
+[ ] 6. ...Qh6                  -> photo 12
+[ ] 7. d3                      -> photo 13
+[ ] 7. ...Nh5                  -> photo 14
+[ ] 8. Nh4                     -> photo 15
+[ ] 8. ...Qg5                  -> photo 16
+[ ] 9. Nf5                     -> photo 17
+[ ] 9. ...c6                   -> photo 18
+[ ] 10. g4                     -> photo 19
+[ ] 10. ...Nf6                 -> photo 20
+[ ] 11. Rg1                    -> photo 21
+[ ] 11. ...cxb5                -> photo 22
+[ ] 12. h4                     -> photo 23
+[ ] 12. ...Qg6                 -> photo 24
+[ ] 13. h5                     -> photo 25
+[ ] 13. ...Qg5                 -> photo 26
+[ ] 14. Qf3                    -> photo 27
+[ ] 14. ...Ng8                 -> photo 28
+[ ] 15. Bxf4                   -> photo 29
+[ ] 15. ...Qf6                 -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).

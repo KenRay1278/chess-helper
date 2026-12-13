@@ -1,0 +1,38 @@
+Game g06: Botvinnik, Mikhail - Capablanca, Jose Raul, Netherlands 1938
+AVRO
+
+Set up the starting position, then tick each line as you go.
+
+[ ] start position             -> photo 0
+[ ] 1. d4                      -> photo 1
+[ ] 1. ...Nf6                  -> photo 2
+[ ] 2. c4                      -> photo 3
+[ ] 2. ...e6                   -> photo 4
+[ ] 3. Nc3                     -> photo 5
+[ ] 3. ...Bb4                  -> photo 6
+[ ] 4. e3                      -> photo 7
+[ ] 4. ...d5                   -> photo 8
+[ ] 5. a3                      -> photo 9
+[ ] 5. ...Bxc3+                -> photo 10
+[ ] 6. bxc3                    -> photo 11
+[ ] 6. ...c5                   -> photo 12
+[ ] 7. cxd5                    -> photo 13
+[ ] 7. ...exd5                 -> photo 14
+[ ] 8. Bd3                     -> photo 15
+[ ] 8. ...O-O                  -> photo 16
+[ ] 9. Ne2                     -> photo 17
+[ ] 9. ...b6                   -> photo 18
+[ ] 10. O-O                    -> photo 19
+[ ] 10. ...Ba6                 -> photo 20
+[ ] 11. Bxa6                   -> photo 21
+[ ] 11. ...Nxa6                -> photo 22
+[ ] 12. Bb2                    -> photo 23
+[ ] 12. ...Qd7                 -> photo 24
+[ ] 13. a4                     -> photo 25
+[ ] 13. ...Rfe8                -> photo 26
+[ ] 14. Qd3                    -> photo 27
+[ ] 14. ...c4                  -> photo 28
+[ ] 15. Qc2                    -> photo 29
+[ ] 15. ...Nb8                 -> photo 30
+
+Stop here: 31 photos (photo 0 to photo 30).
