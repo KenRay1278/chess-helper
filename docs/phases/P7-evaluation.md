@@ -20,6 +20,7 @@ Grid:
 - **Per cell:** `square_metrics`, `board_metrics`. **Per test set:** `corner_metrics`, orientation accuracy (guess vs ground truth on successful detections).
 - **Arrow placement (own test):** for each photo with a successful detection, best move for the ground-truth FEN (side to move from the game record) via `get_best_move` with results cached; `arrow_hit(H_detected_aligned, H_true, uci)`; report hit rate.
 - **Timing (own test):** median `recognize` total time per scan with the shipped model on GPU and on CPU; median engine time reported separately.
+- **Unseen configurations (own test, decision 2026-12-13):** some own-test photos repeat training positions (photo 0 is the starting position in every game; test games share opening moves such as 1.e4 / 1.d4 with finetune games). Also report every own-test cell on the subset `own_test_unseen`: drop test photos whose piece placement (FEN board part) appears in any finetune or val game photo. Report how many photos were dropped; the remaining count must be ≥ 50 (if not, stop and ask Ken).
 - **Freeze check:** recompute the own-set test hashes and abort if they differ from `docs/decisions.md`.
 
 - [ ] **Step 1: Test:** `test_evaluate_tiny` runs the evaluation core on a tiny synthetic dataset with fake classifiers and a fake engine and checks the output JSON has every `[test_set][model][setting]` key.
