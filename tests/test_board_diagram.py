@@ -26,3 +26,10 @@ def test_square_at_outside():
 def test_render_size():
     img = bd.render(fen_to_labels(chess.STARTING_FEN), 400)
     assert img.size == (400, 400) and img.mode == "RGB"
+
+
+def test_render_uncertain_square_tinted():
+    labels = fen_to_labels("8/8/8/8/8/8/8/8")
+    plain, marked = bd.render(labels, 400), bd.render(labels, 400, uncertain={chess.E4})
+    assert plain.getpixel((225, 225)) != marked.getpixel((225, 225))  # inside e4
+    assert plain.getpixel((25, 375)) == marked.getpixel((25, 375))  # a1 unchanged

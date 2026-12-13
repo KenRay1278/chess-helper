@@ -185,3 +185,73 @@ def test_starting_position_button_resets_castling():
     _button(at, "Starting position").click().run()
     assert not at.exception
     assert all(at.checkbox(key=f"castle_{r}").value for r in "KQkq")
+
+
+# ---- P4: classifier-driven review ----
+from chess_solver import recognize as recognize_mod  # noqa: E402
+from chess_solver.geometry import rotate_labels  # noqa: E402
+
+RECOGNISED = "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R"  # White's h1 rook present, f1 bishop gone
+
+
+class _FakeClf:
+    """Returns a fixed position (as seen at k = 0); square a1 gets a low-confidence prediction."""
+
+    def predict_proba(self, patches):
+        p = np.eye(13)[fen_to_labels(RECOGNISED)]
+        p[0] = 0.5 * p[0] + 0.5 / 13
+        return p
+
+
+@pytest.fixture
+def fake_clf(monkeypatch):
+    import streamlit as st
+    st.cache_resource.clear()
+    monkeypatch.setattr(recognize_mod, "load_classifier", lambda cfg, name=None: _FakeClf())
+    yield
+    st.cache_resource.clear()
+
+
+def test_orientation_next_prefills_recognised_position_and_resets_castling(fake_clf):
+    at = _app_at("Orientation", "8/8/8/8/8/8/8/K6k w - - 0 1").run()
+    _button(at, "Next").click().run()
+    assert not at.exception and at.session_state["step"] == "Review"
+    assert np.array_equal(at.session_state["labels"], fen_to_labels(RECOGNISED))
+    assert [at.checkbox(key=f"castle_{r}").value for r in "KQkq"] == [True, True, True, True]
+    assert at.session_state["uncertain"] == {0}
+    assert "uncertain" in at.caption[1].value
+
+
+def test_recognition_uses_orientation(fake_clf):
+    at = _app_at("Orientation")
+    at.session_state["k"] = 2
+    at.run()
+    _button(at, "Next").click().run()
+    assert np.array_equal(at.session_state["labels"], rotate_labels(fen_to_labels(RECOGNISED), 2))
+
+
+def test_corrections_survive_back_and_next(fake_clf):
+    at = _app_at("Orientation").run()
+    _button(at, "Next").click().run()
+    labels = at.session_state["labels"].copy()
+    labels[chess.E4] = 0
+    at.session_state["labels"] = labels
+    _button(at, "Back").click().run()
+    _button(at, "Next").click().run()
+    assert at.session_state["labels"][chess.E4] == 0  # same corners, k and classifier: not re-recognised
+
+
+def test_missing_model_falls_back_to_manual(monkeypatch):
+    import streamlit as st
+    st.cache_resource.clear()
+
+    def missing(cfg, name=None):
+        raise FileNotFoundError("models/resnet18_chessred.pt")
+
+    monkeypatch.setattr(recognize_mod, "load_classifier", missing)
+    at = _app_at("Orientation").run()
+    _button(at, "Next").click().run()
+    assert not at.exception and at.session_state["step"] == "Review"
+    assert "Recognition unavailable" in at.caption[1].value
+    assert np.array_equal(at.session_state["labels"], fen_to_labels(chess.STARTING_FEN))
+    st.cache_resource.clear()
