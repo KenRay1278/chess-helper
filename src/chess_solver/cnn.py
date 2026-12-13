@@ -72,6 +72,7 @@ class CnnClassifier:
     @torch.no_grad()
     def predict_proba(self, patches: np.ndarray) -> np.ndarray:
         """(N, H, W, 3) uint8 -> (N, 13) softmax probabilities (rows sum to 1)."""
+        self.model.eval()  # train_model scores val between training epochs with this same model
         out = []
         for s in range(0, len(patches), self.batch_size):
             x = torch.from_numpy(np.ascontiguousarray(patches[s:s + self.batch_size])).to(self.device)
@@ -128,7 +129,7 @@ def train_model(model: nn.Module, train_ds: Dataset, val_ds: PatchDataset, *, ep
             scaler.update()
             sched.step()
             total, n = total + loss.item() * len(y), n + len(y)
-        m = square_metrics(val_ds.labels, clf.predict(val_ds.patches))  # clf.predict sets eval mode
+        m = square_metrics(val_ds.labels, clf.predict(val_ds.patches))  # predict_proba switches to eval mode
         hist["train_loss"].append(total / n)
         hist["val_macro_f1"].append(m["macro_f1"])
         hist["val_acc"].append(m["per_square_acc"])

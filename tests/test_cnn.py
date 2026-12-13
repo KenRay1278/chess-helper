@@ -39,3 +39,12 @@ def test_save_load_roundtrip(tmp_path):
     again = CnnClassifier.load(tmp_path / "m.pt", device="cpu")
     x = _patches(3)
     assert np.allclose(clf.predict_proba(x), again.predict_proba(x), atol=1e-6)
+
+
+def test_predict_uses_eval_mode_after_training_mode():
+    model = build_model(pretrained=False)
+    clf = CnnClassifier(model, device="cpu")
+    model.train()  # train_model flips the shared model back to train mode each epoch
+    x = _patches(3)
+    p = clf.predict_proba(x)
+    assert not model.training and np.allclose(p, clf.predict_proba(x), atol=1e-6)
