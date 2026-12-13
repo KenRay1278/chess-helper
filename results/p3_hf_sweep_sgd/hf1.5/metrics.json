@@ -1,0 +1,284 @@
+{
+  "experiment": "p3_hf_sweep_sgd/hf1.5",
+  "metrics": {
+    "split": "val",
+    "patches": "data\\patches\\chessred2k_hf1.5",
+    "max_train_images": null,
+    "best": {
+      "alpha": 0.0001,
+      "empty_keep": 1.0,
+      "n_train": 19200,
+      "fit_s": 37.6,
+      "val_macro_f1": 0.6665447875949415,
+      "val_per_square_acc": 0.9135890151515151
+    },
+    "grid": [
+      {
+        "alpha": 0.0001,
+        "empty_keep": 1.0,
+        "n_train": 19200,
+        "fit_s": 37.6,
+        "val_macro_f1": 0.6665447875949415,
+        "val_per_square_acc": 0.9135890151515151
+      }
+    ],
+    "square": {
+      "per_square_acc": 0.9135890151515151,
+      "macro_f1": 0.6665447875949415,
+      "per_class_f1": {
+        "empty": 0.9928894205209995,
+        "P": 0.7767052767052767,
+        "N": 0.6105675146771037,
+        "B": 0.61101243339254,
+        "R": 0.7097560975609756,
+        "Q": 0.46226415094339623,
+        "K": 0.6241379310344828,
+        "p": 0.7718343910546993,
+        "n": 0.41919191919191917,
+        "b": 0.672972972972973,
+        "r": 0.7776606954689147,
+        "q": 0.4981684981684982,
+        "k": 0.7379209370424598
+      },
+      "confusion": [
+        [
+          14941,
+          15,
+          1,
+          0,
+          0,
+          0,
+          2,
+          20,
+          3,
+          4,
+          2,
+          0,
+          0
+        ],
+        [
+          31,
+          1207,
+          6,
+          16,
+          10,
+          0,
+          0,
+          333,
+          4,
+          13,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          156,
+          2,
+          17,
+          3,
+          6,
+          13,
+          59,
+          0,
+          4,
+          2,
+          1
+        ],
+        [
+          6,
+          60,
+          3,
+          172,
+          9,
+          2,
+          2,
+          9,
+          8,
+          59,
+          3,
+          1,
+          1
+        ],
+        [
+          10,
+          20,
+          4,
+          5,
+          291,
+          2,
+          5,
+          17,
+          13,
+          4,
+          73,
+          0,
+          3
+        ],
+        [
+          2,
+          3,
+          6,
+          1,
+          1,
+          49,
+          18,
+          2,
+          5,
+          3,
+          2,
+          28,
+          6
+        ],
+        [
+          13,
+          4,
+          3,
+          6,
+          8,
+          18,
+          181,
+          5,
+          8,
+          4,
+          3,
+          14,
+          63
+        ],
+        [
+          46,
+          137,
+          2,
+          1,
+          9,
+          0,
+          3,
+          1277,
+          15,
+          12,
+          8,
+          0,
+          1
+        ],
+        [
+          14,
+          3,
+          45,
+          0,
+          1,
+          2,
+          3,
+          10,
+          83,
+          7,
+          5,
+          3,
+          2
+        ],
+        [
+          10,
+          16,
+          5,
+          23,
+          4,
+          1,
+          1,
+          59,
+          10,
+          249,
+          1,
+          1,
+          0
+        ],
+        [
+          19,
+          5,
+          4,
+          0,
+          21,
+          0,
+          2,
+          44,
+          3,
+          3,
+          369,
+          0,
+          1
+        ],
+        [
+          12,
+          1,
+          0,
+          0,
+          0,
+          5,
+          3,
+          7,
+          6,
+          0,
+          0,
+          68,
+          23
+        ],
+        [
+          3,
+          2,
+          2,
+          2,
+          2,
+          4,
+          24,
+          2,
+          1,
+          2,
+          3,
+          31,
+          252
+        ]
+      ]
+    },
+    "board": {
+      "complete_board_acc": 0.045454545454545456,
+      "le1_error_rate": 0.13333333333333333,
+      "mean_errors_per_board": 5.53030303030303,
+      "n_boards": 330
+    },
+    "hog_s": 63.2,
+    "train_s": 37.6,
+    "inference_ms_per_board": 101.6,
+    "model": "models\\sweep\\sgd_hf1.5.joblib"
+  },
+  "config": {
+    "seed": 42,
+    "paths": {
+      "chessred": "data/chessred",
+      "own_set": "data/own_set",
+      "patches": "data/patches",
+      "models": "models",
+      "results": "results"
+    },
+    "patches": {
+      "width": 64,
+      "height": 128,
+      "height_factor": 0.5
+    },
+    "detection": {
+      "max_side": 1000
+    },
+    "engine": {
+      "api_url": "https://stockfish.online/api/s/v2.php",
+      "depth": 13,
+      "timeout_s": 10,
+      "local_path": "tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe",
+      "local_time_s": 1.0
+    },
+    "classifier": {
+      "default": "cnn",
+      "cnn_path": "models/resnet18_chessred.pt",
+      "hog_svm_path": "models/hog_svm.joblib"
+    }
+  },
+  "git_commit": "7cb72ecb85c72afad469cdaf9828e7e1e4b40bee",
+  "date": "2026-12-13T16:41:43"
+}
