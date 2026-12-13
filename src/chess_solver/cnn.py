@@ -55,6 +55,20 @@ class PatchDataset(Dataset):
     def __len__(self) -> int:
         return len(self.labels)
 
+    def __getstate__(self) -> dict:
+        # DataLoader workers (spawn on Windows) re-open a memmap instead of receiving a pickled 2.3 GB copy
+        state = self.__dict__.copy()
+        p = self.patches
+        if isinstance(p, np.memmap) and p.filename:
+            state["patches"] = (p.filename, p.offset, p.shape, p.dtype)
+        return state
+
+    def __setstate__(self, state: dict) -> None:
+        if isinstance(state["patches"], tuple):
+            fn, off, shape, dtype = state["patches"]
+            state["patches"] = np.memmap(fn, dtype=dtype, mode="r", offset=off, shape=shape)
+        self.__dict__.update(state)
+
     def __getitem__(self, i: int) -> tuple[torch.Tensor, int]:
         x = torch.from_numpy(np.ascontiguousarray(self.patches[i])).permute(2, 0, 1)
         if self.train:
