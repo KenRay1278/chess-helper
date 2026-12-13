@@ -1,6 +1,6 @@
 seed: 42
 paths: {chessred: data/chessred, own_set: data/own_set, patches: data/patches, models: models, results: results}
-patches: {width: 64, height: 128, height_factor: 1.0}   # height_factor tuned in P3
+patches: {width: 64, height: 128, height_factor: 0.5}   # chosen in P3 on val (HOG+SVM sweep, docs/decisions.md)
 detection: {max_side: 1000}
 engine: {api_url: "https://stockfish.online/api/s/v2.php", depth: 13, timeout_s: 10, local_path: tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe, local_time_s: 1.0}
 classifier: {default: cnn, cnn_path: models/resnet18_chessred.pt, hog_svm_path: models/hog_svm.joblib}
