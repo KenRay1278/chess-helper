@@ -94,7 +94,7 @@ App lives in `app/streamlit_app.py`; scripts (training, evaluation, labelling to
 
 ### 5.4 Models
 
-- **Baseline:** HOG (skimage or OpenCV) on grayscale resized patches + linear SVM (or RBF if it fits in time/memory). Hyperparameters (cell size, C) tuned on val. Empty squares may be subsampled for training to manage imbalance; evaluation always uses all 64 squares.
+- **Baseline:** HOG (skimage) on grayscale patches + linear SVM (hinge loss) trained with SGD (`SGDClassifier`, class-balanced, averaged; no feature scaler since HOG is already L2-Hys normalised). Regularisation `alpha` tuned on val (decision 2026-12-13: `LinearSVC` was too slow). Empty squares may be subsampled for training to manage imbalance; evaluation always uses all 64 squares.
 - **Main:** ImageNet-pretrained ResNet-18 (torchvision), fine-tuned, 13-way softmax. Augmentation on training data only (colour jitter, small rotation/scale, blur). Class imbalance handled by weighted loss or sampling; selection on val macro-F1. Checkpoint chosen by val macro-F1.
 - **Own-set fine-tuning:** start from the ChessReD-trained ResNet-18 and continue training on ChessReD2K train + own-set fine-tune split mixed (my call: mixing avoids forgetting ChessReD). The baseline is also retrained on the same mix so the comparison stays fair.
 - **Checkpoint selection after fine-tuning (my call):** select on the own-set **val** split's macro-F1 (the target domain), same rule for both models. Fine-tuned models are re-scored on ChessReD2K test as well, to show whether ChessReD performance dropped. The fine-tuned ResNet-18 is the model shipped in the app.
