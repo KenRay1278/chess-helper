@@ -1,4 +1,4 @@
-"""HOG + linear SVM square classifier (the classical baseline).
+"""HOG + linear SVM (hinge loss, trained with SGD) square classifier: the classical baseline.
 
 Input patches: (N, H, W, 3) uint8 RGB (see patches.extract_patches). Output labels are class indices 0..12.
 """
@@ -8,9 +8,7 @@ import cv2
 import joblib
 import numpy as np
 from skimage.feature import hog
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import LinearSVC
+from sklearn.linear_model import SGDClassifier
 
 from chess_solver.position import CLASSES
 
@@ -29,16 +27,20 @@ def hog_features(patches: np.ndarray, pixels_per_cell: int = 8, cells_per_block:
 
 
 class HogSvmClassifier:
-    """StandardScaler + LinearSVC(class_weight="balanced") on HOG features.
+    """Linear SVM on HOG features: SGDClassifier(loss="hinge", class_weight="balanced", average=True).
+
+    No feature scaler: HOG is already L2-Hys normalised, and scaling slowed convergence and lowered val macro-F1
+    (decision 2026-12-13). `alpha` is the L2 regularisation strength (larger = stronger, roughly 1 / (C * n)).
 
     predict_proba is a softmax over the SVM decision values (not calibrated probabilities): it keeps the argmax
     equal to predict and gives the 13 columns the app expects; classes absent from training get probability 0.
     """
 
-    def __init__(self, C: float = 1.0, hog_params: dict | None = None):
-        self.C = C
+    def __init__(self, alpha: float = 1e-4, hog_params: dict | None = None):
+        self.alpha = alpha
         self.hog_params = {**DEFAULT_HOG, **(hog_params or {})}
-        self.model = make_pipeline(StandardScaler(), LinearSVC(C=C, class_weight="balanced", random_state=42))
+        self.model = SGDClassifier(loss="hinge", alpha=alpha, class_weight="balanced", n_jobs=-1, random_state=42,
+                                   average=True)
 
     def features(self, patches: np.ndarray) -> np.ndarray:
         return hog_features(patches, **self.hog_params)
@@ -55,7 +57,7 @@ class HogSvmClassifier:
     def predict_proba(self, patches: np.ndarray, features: np.ndarray | None = None) -> np.ndarray:
         """(N, H, W, 3) -> (N, 13) softmax of decision values; untrained classes are 0."""
         scores = self.model.decision_function(self.features(patches) if features is None else features)
-        if scores.ndim == 1:  # binary LinearSVC: one score, positive = classes_[1]
+        if scores.ndim == 1:  # binary problem: one score, positive = classes_[1]
             scores = np.stack([-scores, scores], axis=1)
         e = np.exp(scores - scores.max(axis=1, keepdims=True))
         proba = np.zeros((len(scores), len(CLASSES)))
