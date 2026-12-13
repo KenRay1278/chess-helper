@@ -93,3 +93,8 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 - Patch crop boxes are rounded to whole pixels (not floor/ceil) so every orientation k gives identical patches.
 - `build_patches.py --max-images N` takes the first N of a seed-42 shuffle per split. Each cache folder has a `meta.json` (config, commit, date, counts). The patch array is written as `*.partial.npy` and renamed only when complete.
 - Disk: about 3.3 GB per full cache (one height factor). C: had about 22 GB free, so P3 tunes the height factor on subsets and builds the full cache only for the chosen value.
+
+## P3 decisions (2026-12-13)
+- **Patch height factor = 0.5** (`config.yaml` `patches.height_factor`). Val macro-F1 of HOG+SVM (C = 1, 300 train images): 0.5 → 0.633, 1.0 → 0.624, 1.5 → 0.594, 2.0 → 0.596. Chosen on val only, per the phase file.
+- **Keep scikit-learn `LinearSVC`** although it is slow (single-threaded liblinear, CPU only: ≈ 100 min for 19,200 patches × 3,780 HOG dims; fit time grows faster than linearly). Ken chose to keep it over switching to an SGD linear SVM.
+- Consequence: C ∈ {0.1, 1, 10} × empty-keep ∈ {0.3, 1.0} is tuned on val with the same 300-image train subset as the sweep; only the best pair is then fit on the full train split (six full-size fits would take days).
