@@ -42,12 +42,12 @@ CLI: `python scripts/train_cnn.py --patches data/patches/chessred2k_hf{hf} --epo
 - `@dataclass Recognition: corners_tlbr: np.ndarray; k: int; corners: np.ndarray; H: np.ndarray; labels: np.ndarray; proba: np.ndarray  # (64,13); timings: dict[str, float]  # detect, patches, classify, total (seconds); detection_confidence: float | None`
 - `recognize(image: np.ndarray, classifier, cfg: dict, corners_tlbr: np.ndarray | None = None, k: int | None = None) -> Recognition | None` — in this phase `corners_tlbr` is required and `k` defaults to 0 (P5 adds detection and the orientation guess). Patches are extracted once at k = 0, classified once, then labels and probabilities are permuted with `rotate_labels` for the chosen k.
 
-- [ ] **Step 1: Write failing tests** (fake classifier that returns a known label per square based on patch content)
+- [x] **Step 1: Write failing tests** (fake classifier that returns a known label per square based on patch content)
   - `test_recognize_k0_labels`: synthetic board image + fake classifier → labels equal the painted board.
   - `test_recognize_k2_rotated`: same image with k=2 → equals `rotate_labels(expected_k0, 2)`.
   - `test_recognition_fields`: `proba.shape == (64, 13)`, timings has `patches`, `classify`, `total`.
-- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
-- [ ] **Step 5:** App: after corners + orientation, run `recognize` (classifier cached with `st.cache_resource`; sidebar selector CNN / HOG+SVM) and pre-fill the review board; `board_diagram.render` gains `uncertain: set[int]` to highlight squares whose max probability < 0.6; show recognition time.
+- [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
+- [x] **Step 5:** App: after corners + orientation, run `recognize` (classifier cached with `st.cache_resource`; sidebar selector CNN / HOG+SVM) and pre-fill the review board; `board_diagram.render` gains `uncertain: set[int]` to highlight squares whose max probability < 0.6; show recognition time.
 - [ ] **Step 6:** Manual check on the laptop: a ChessReD **val** image, tap its corners → most squares correct; fix one square and analyse. Commit `feat: classifier-driven review in app`; push.
 
 ## Results

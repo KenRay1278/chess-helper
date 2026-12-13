@@ -56,7 +56,7 @@ def main() -> None:
         rows = (images[:, None] * 64 + np.arange(64)).ravel()
         xtr, ytr = np.load(pdir / "train_patches.npy", mmap_mode="r")[rows], ytr[rows]
     else:
-        xtr = np.load(pdir / "train_patches.npy")  # 2.3 GB in RAM; workers would each get a pickled copy
+        xtr = np.load(pdir / "train_patches.npy", mmap_mode="r")  # workers re-open the memmap (PatchDataset pickling)
     counts = np.bincount(ytr, minlength=len(CLASSES))
     weights = torch.tensor(len(ytr) / (len(CLASSES) * np.maximum(counts, 1)), dtype=torch.float32)  # "balanced"
     device = "cuda" if torch.cuda.is_available() else "cpu"

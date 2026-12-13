@@ -48,3 +48,14 @@ def test_predict_uses_eval_mode_after_training_mode():
     x = _patches(3)
     p = clf.predict_proba(x)
     assert not model.training and np.allclose(p, clf.predict_proba(x), atol=1e-6)
+
+
+def test_dataset_pickles_memmap_by_reference(tmp_path):
+    import pickle
+    arr = np.random.default_rng(0).integers(0, 255, (4, 128, 64, 3), dtype=np.uint8)
+    np.save(tmp_path / "p.npy", arr)
+    ds = PatchDataset(np.load(tmp_path / "p.npy", mmap_mode="r"), np.arange(4), train=False)
+    blob = pickle.dumps(ds)
+    assert len(blob) < arr.nbytes / 4
+    ds2 = pickle.loads(blob)
+    assert torch.equal(ds[2][0], ds2[2][0])
