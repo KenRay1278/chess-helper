@@ -1,0 +1,291 @@
+{
+  "experiment": "p4_smoke",
+  "metrics": {
+    "split": "val",
+    "patches": "data\\patches\\chessred2k_hf0.5",
+    "subset": 0.05,
+    "epochs": 1,
+    "lr": 0.0003,
+    "batch_size": 256,
+    "weighted_loss": false,
+    "n_train": 4608,
+    "history": {
+      "train_loss": [
+        0.735084070927567
+      ],
+      "val_macro_f1": [
+        0.570037365671902
+      ],
+      "val_acc": [
+        0.922064393939394
+      ],
+      "epoch_s": [
+        104.0
+      ],
+      "best_epoch": 0
+    },
+    "best_epoch": 1,
+    "square": {
+      "per_square_acc": 0.922064393939394,
+      "macro_f1": 0.570037365671902,
+      "per_class_f1": {
+        "empty": 0.9937667560321716,
+        "P": 0.916617033948779,
+        "N": 0.7063829787234043,
+        "B": 0.5015228426395939,
+        "R": 0.824295010845987,
+        "Q": 0.23404255319148937,
+        "K": 0.3408521303258145,
+        "p": 0.8514285714285714,
+        "n": 0.18009478672985782,
+        "b": 0.49801324503311256,
+        "r": 0.8275109170305677,
+        "q": 0.015748031496062992,
+        "k": 0.5202108963093146
+      },
+      "confusion": [
+        [
+          14827,
+          30,
+          5,
+          21,
+          7,
+          0,
+          0,
+          77,
+          0,
+          2,
+          6,
+          0,
+          13
+        ],
+        [
+          11,
+          1539,
+          5,
+          57,
+          6,
+          0,
+          0,
+          5,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          48,
+          166,
+          55,
+          3,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          66,
+          3,
+          247,
+          9,
+          5,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          42,
+          5,
+          19,
+          380,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          6,
+          57,
+          39,
+          22,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          4,
+          188,
+          31,
+          34,
+          68,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          1490,
+          0,
+          6,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          121,
+          19,
+          23,
+          10,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          165,
+          2,
+          188,
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          72,
+          1,
+          11,
+          379,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          6,
+          32,
+          19,
+          1,
+          45
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          31,
+          5,
+          113,
+          29,
+          1,
+          148
+        ]
+      ]
+    },
+    "board": {
+      "complete_board_acc": 0.03333333333333333,
+      "le1_error_rate": 0.13636363636363635,
+      "mean_errors_per_board": 4.987878787878788,
+      "n_boards": 330
+    },
+    "train_s": 104.8,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "inference_ms_per_board": {
+      "gpu": 205.5,
+      "cpu": 359.4
+    },
+    "model": "models\\smoke.pt"
+  },
+  "config": {
+    "seed": 42,
+    "paths": {
+      "chessred": "data/chessred",
+      "own_set": "data/own_set",
+      "patches": "data/patches",
+      "models": "models",
+      "results": "results"
+    },
+    "patches": {
+      "width": 64,
+      "height": 128,
+      "height_factor": 0.5
+    },
+    "detection": {
+      "max_side": 1000
+    },
+    "engine": {
+      "api_url": "https://stockfish.online/api/s/v2.php",
+      "depth": 13,
+      "timeout_s": 10,
+      "local_path": "tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe",
+      "local_time_s": 1.0
+    },
+    "classifier": {
+      "default": "cnn",
+      "cnn_path": "models/resnet18_chessred.pt",
+      "hog_svm_path": "models/hog_svm.joblib"
+    }
+  },
+  "git_commit": "223393f016ef71d53405b579db6d6c79c50ba0ea",
+  "date": "2026-12-13T22:11:39"
+}

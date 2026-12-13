@@ -28,7 +28,7 @@ Test splits are not touched in this phase.
 
 CLI: `python scripts/train_cnn.py --patches data/patches/chessred2k_hf{hf} --epochs 10 --lr 3e-4 --batch-size 256 [--weighted-loss] [--num-workers 4] --out models/resnet18_chessred.pt --experiment p4_cnn_val`. Writes `results/<experiment>/metrics.json` (val square + board metrics, history, train time, GPU name, inference ms per board on GPU and CPU) and `curves.png`. On Windows keep the training entry point under `if __name__ == "__main__":` (DataLoader workers use spawn).
 
-- [ ] **Step 1:** Implement. Quick smoke run: `--epochs 1` with a 5% subset flag (`--subset 0.05`) → finishes and writes metrics.
+- [x] **Step 1:** Implement. Quick smoke run: `--epochs 1` with a 5% subset flag (`--subset 0.05`) → finishes and writes metrics.
 - [ ] **Step 2:** Full training run(s). Compare weighted loss on/off and at most two learning rates **on val**. Keep the best as `models/resnet18_chessred.pt`.
 - [ ] **Step 3:** Expected: val macro-F1 higher than the HOG+SVM val result from P3. If it isn't, stop and report to Ken with both numbers before going further.
 - [ ] **Step 4:** Copy numbers into Results. Commit `exp: ResNet-18 on ChessReD2K val`; push.
@@ -51,6 +51,8 @@ CLI: `python scripts/train_cnn.py --patches data/patches/chessred2k_hf{hf} --epo
 - [ ] **Step 6:** Manual check on the laptop: a ChessReD **val** image, tap its corners → most squares correct; fix one square and analyse. Commit `feat: classifier-driven review in app`; push.
 
 ## Results
+- Smoke run (1 epoch, 5% of train images, lr 3e-4, unweighted): val acc 0.9221, macro-F1 0.5700 (`results/p4_smoke/`).
+- GPU note (2026-12-13): the RTX 5050 was power-capped (state P4, 180 MHz, "SW Power Cap", ~0.6 TFLOPS fp32), so ~2 h per 10-epoch run; full runs stopped, Ken restarting the laptop.
 - Runs tried (val): lr / weighted loss → macro-F1:
 - Best val: per-square acc · macro-F1 · complete-board acc:
 - Inference ms per board (GPU / CPU):
