@@ -41,7 +41,7 @@ def test_proba_shape_13():
 
 def test_save_load_roundtrip(tmp_path):
     x, y = _synthetic()
-    clf = HogSvmClassifier(C=0.5).fit(x, y)
+    clf = HogSvmClassifier(alpha=1e-3).fit(x, y)
     clf.save(tmp_path / "m.joblib")
     loaded = HogSvmClassifier.load(tmp_path / "m.joblib")
-    assert np.array_equal(loaded.predict(x), clf.predict(x)) and loaded.C == 0.5
+    assert np.array_equal(loaded.predict(x), clf.predict(x)) and loaded.alpha == 1e-3
