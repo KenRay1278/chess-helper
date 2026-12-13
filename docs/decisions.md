@@ -105,3 +105,7 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 - PGN choice rules (Ken): 8 well-known historical games, each ≥ 30 plies; prefer games where both queens stay on the board for most of the first 30 plies (queens and bishops are the HOG baseline's weakest classes, P3); at least one game with castling on each side; avoid early mass trades.
 - Own-board photo rules (Ken; they were not yet in this log, so they are recorded here): the two board halves pushed tightly together; the hinge propped so the board lies flat; whole board in frame; phone upright; no hands in frame; the board never moved within a game; games 6–8 shot on different days and in different lighting from games 1–5.
 - Move sheets: one printable file per game, one numbered ply per line with the photo number to take after it.
+
+## Note for P7: own test on unseen configurations (2026-12-13, Ken)
+- Some own-set test positions repeat training positions: photo 0 is the starting position in every game, and test games share first moves (1.e4 / 1.d4) with finetune games. These photos measure memorised configurations, not generalisation.
+- P7 Task 7.1 therefore also reports own-test metrics on **unseen configurations only**: drop every test photo whose piece placement (FEN board part) appears in any finetune or val game photo. Report the number dropped; the remaining count must stay ≥ 50.
