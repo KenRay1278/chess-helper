@@ -64,3 +64,4 @@ docs/               decisions.md data.md own_set_protocol.md specs/ phases/
 ## Git
 - Commit at the end of every task with a clear message (`feat:`, `fix:`, `exp:` for experiments, `docs:`).
 - Push to GitHub at the end of each phase.
+- Do not add Co-Authored-By or Generated-with lines to commit messages.
