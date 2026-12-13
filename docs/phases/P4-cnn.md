@@ -15,12 +15,12 @@ Test splits are not touched in this phase.
 - `train_model(model, train_ds, val_ds, *, epochs: int, lr: float, batch_size: int, class_weights: torch.Tensor | None, device: str, out_path: Path) -> dict` — AdamW + cosine schedule, mixed precision on CUDA; evaluates val macro-F1 each epoch and saves the best checkpoint to `out_path`; returns history (`train_loss`, `val_macro_f1`, `val_acc` per epoch, `best_epoch`).
 - `class CnnClassifier`: `__init__(self, model, device: str)`; `predict_proba(patches: np.ndarray) -> np.ndarray` (N, 13, rows sum to 1, batched); `predict(patches) -> np.ndarray`; `save(path)` (state dict + `{"classes": CLASSES, "input_size": [224, 112]}`); `@classmethod load(path, device: str | None = None)` (CUDA if available, else CPU).
 
-- [ ] **Step 1: Write failing tests** (`pretrained=False` in tests to avoid downloads)
+- [x] **Step 1: Write failing tests** (`pretrained=False` in tests to avoid downloads)
   - `test_model_output_shape`: input `(2, 3, 224, 112)` → `(2, 13)`.
   - `test_dataset_item`: 4 random patches → item tensor shape `(3, 224, 112)`, label int.
   - `test_eval_transform_deterministic`: same item twice with `train=False` → identical tensors.
   - `test_proba_rows_sum_to_one` and `test_save_load_roundtrip` (same probabilities after reload, CPU).
-- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS. **Step 5:** Commit `feat: ResNet-18 square classifier`.
+- [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS. **Step 5:** Commit `feat: ResNet-18 square classifier`.
 
 ### Task 4.2: Train on ChessReD2K
 
