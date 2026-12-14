@@ -29,9 +29,9 @@ Test splits are not touched in this phase.
 CLI: `python scripts/train_cnn.py --patches data/patches/chessred2k_hf{hf} --epochs 10 --lr 3e-4 --batch-size 256 [--weighted-loss] [--num-workers 4] --out models/resnet18_chessred.pt --experiment p4_cnn_val`. Writes `results/<experiment>/metrics.json` (val square + board metrics, history, train time, GPU name, inference ms per board on GPU and CPU) and `curves.png`. On Windows keep the training entry point under `if __name__ == "__main__":` (DataLoader workers use spawn).
 
 - [x] **Step 1:** Implement. Quick smoke run: `--epochs 1` with a 5% subset flag (`--subset 0.05`) → finishes and writes metrics.
-- [ ] **Step 2:** Full training run(s). Compare weighted loss on/off and at most two learning rates **on val**. Keep the best as `models/resnet18_chessred.pt`.
-- [ ] **Step 3:** Expected: val macro-F1 higher than the HOG+SVM val result from P3. If it isn't, stop and report to Ken with both numbers before going further.
-- [ ] **Step 4:** Copy numbers into Results. Commit `exp: ResNet-18 on ChessReD2K val`; push.
+- [x] **Step 2:** Full training run(s). Compare weighted loss on/off and at most two learning rates **on val**. Keep the best as `models/resnet18_chessred.pt`.
+- [x] **Step 3:** Expected: val macro-F1 higher than the HOG+SVM val result from P3. If it isn't, stop and report to Ken with both numbers before going further.
+- [x] **Step 4:** Copy numbers into Results. Commit `exp: ResNet-18 on ChessReD2K val`; push.
 
 ### Task 4.3: Recognition pipeline in the app
 
@@ -53,6 +53,12 @@ CLI: `python scripts/train_cnn.py --patches data/patches/chessred2k_hf{hf} --epo
 ## Results
 - Smoke run (1 epoch, 5% of train images, lr 3e-4, unweighted): val acc 0.9221, macro-F1 0.5700 (`results/p4_smoke/`).
 - GPU note (2026-12-13): the RTX 5050 was power-capped (state P4, 180 MHz, "SW Power Cap", ~0.6 TFLOPS fp32), so ~2 h per 10-epoch run; full runs stopped, Ken restarting the laptop.
-- Runs tried (val): lr / weighted loss → macro-F1:
-- Best val: per-square acc · macro-F1 · complete-board acc:
-- Inference ms per board (GPU / CPU):
+- GPU recheck (2026-12-14): `nvidia-smi` still lists "SW Power Cap: Active", but under load the GPU ran at P2, ~2180 MHz, ~49 W, 100 % use; fp32 matmul 3.5 TFLOPS (was 0.58), ResNet-18 train step (256 patches, AMP) 0.147 s (was 1.5 s). One 10-epoch run took ~19 min (~115 s per epoch, `--num-workers 2`).
+- Runs tried (val, hf 0.5 cache, 10 epochs, batch 256, AdamW + cosine; best epoch kept). lr / weighted loss → macro-F1 (per-square acc, complete-board acc):
+  - 3e-4 / off → **0.9983** (0.9998, 0.9848), best epoch 8 — `results/p4_cnn_lr3e-4/`
+  - 3e-4 / on → 0.9982 (0.9997, 0.9788), best epoch 10 — `results/p4_cnn_lr3e-4_w/`
+  - 1e-4 / off (unweighted won at 3e-4) → 0.9972 (0.9995, 0.9667), best epoch 7 — `results/p4_cnn_lr1e-4/`
+- Chosen: lr 3e-4, unweighted → `models/resnet18_chessred.pt` (copy of `models/sweep_cnn/p4_cnn_lr3e-4.pt`).
+- Best val: per-square acc **0.9998** · macro-F1 **0.9983** · complete-board acc **0.9848** (325 of 330 boards; mean 0.015 wrong squares per board). HOG+SVM val for comparison: 0.9396 · 0.7706 · 0.0848.
+- Per-class F1 below 1.0: N 0.996, R 0.999, Q 0.996, K 0.998, q 0.992, k 0.997. All 5 errors are piece-type mix-ups within a colour (N→P, N→R, K→Q, k→q ×2); none is empty vs occupied or a colour error.
+- Inference ms per board (64 patches, classify only): GPU 18.1 / CPU 373.
