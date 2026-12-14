@@ -1,4 +1,5 @@
-"""AR Chess Assistant: photo -> 4 corner taps -> orientation -> recognised pieces (review) -> engine -> arrow.
+"""AR Chess Assistant: photo -> board detection (or 4 corner taps) -> orientation (guessed) -> recognised pieces
+(review) -> engine -> arrow.
 
 Run: streamlit run app/streamlit_app.py --server.address 0.0.0.0
 """
@@ -16,6 +17,7 @@ import board_diagram  # noqa: E402
 
 from chess_solver import geometry, overlay  # noqa: E402
 from chess_solver.config import load_config  # noqa: E402
+from chess_solver.detect_board import detect_board  # noqa: E402
 from chess_solver.engine import EngineError, get_best_move  # noqa: E402
 from chess_solver.imageio import load_image  # noqa: E402
 from chess_solver.position import CLASSES, build_board, default_castling, fen_to_labels, kept_castling, validate  # noqa: E402
@@ -82,27 +84,51 @@ def on_fen_edit() -> None:
         ss.fen_error = f"Not a valid FEN placement: {e}"
 
 
-def to_review() -> None:
-    """Recognise the pieces for the current corners, orientation and classifier, then open Review.
+def recognise(k: int | None) -> int | None:
+    """Recognise the pieces for the current corners, k (None = guess it) and classifier; returns the k used.
 
     Runs only when one of those changed, so the user's corrections survive Back / Next. The recognised position
     replaces the board, so castling is re-defaulted from the pieces (reset_castling).
     """
     name = ss.get("clf_name", cfg["classifier"]["default"])
-    key = (tuple(map(tuple, ss.taps)), ss.k, name)
-    if ss.get("rec_key") != key:
-        ss.rec_key = key
-        try:
-            rec = recognize(ss.image, get_classifier(name), cfg,
-                            corners_tlbr=geometry.order_corners(np.array(ss.taps, np.float32)), k=ss.k)
-        except Exception as e:  # missing model file, bad weights, ...: fall back to manual setup
-            ss.rec_info, ss.uncertain = f"Recognition unavailable ({e}). Set up the pieces by hand.", set()
-        else:
-            set_labels(rec.labels, reset_castling=True)
-            ss.uncertain = set(np.flatnonzero(rec.proba.max(axis=1) < UNCERTAIN_BELOW).tolist())
-            ss.rec_info = (f"Recognised with {CLASSIFIERS[name]} in {rec.timings['total']:.2f} s. "
-                           f"{len(ss.uncertain)} uncertain square(s) are tinted red: check them.")
+    if ss.get("rec_key") == (tuple(map(tuple, ss.taps)), k, name):
+        return k
+    try:
+        rec = recognize(ss.image, get_classifier(name), cfg,
+                        corners_tlbr=geometry.order_corners(np.array(ss.taps, np.float32)), k=k)
+    except Exception as e:  # missing model file, bad weights, ...: fall back to manual setup
+        ss.rec_key = (tuple(map(tuple, ss.taps)), k, name)
+        ss.rec_info, ss.uncertain = f"Recognition unavailable ({e}). Set up the pieces by hand.", set()
+        return k
+    ss.rec_key = (tuple(map(tuple, ss.taps)), rec.k, name)
+    set_labels(rec.labels, reset_castling=True)
+    ss.uncertain = set(np.flatnonzero(rec.proba.max(axis=1) < UNCERTAIN_BELOW).tolist())
+    ss.rec_info = (f"Recognised with {CLASSIFIERS[name]} in {rec.timings['total']:.2f} s. "
+                   f"{len(ss.uncertain)} uncertain square(s) are tinted red: check them.")
+    return rec.k
+
+
+def to_review() -> None:
+    recognise(ss.k)
     go("Review")
+
+
+def auto_detect() -> None:
+    """Find the board in the photo and guess White's side from the recognised pieces. On failure: manual taps."""
+    d = cfg["detection"]
+    try:
+        det = detect_board(ss.image, d["max_side"], d["min_confidence"])
+    except Exception as e:  # the manual path must always stay available
+        det, ss.det_msg = None, f"Automatic board detection failed ({e}). Tap the 4 corners of the playing area."
+    else:
+        ss.det_msg = "The board was not found automatically. Tap the 4 corners of the playing area."
+    if det is None or det.corners_tlbr is None:
+        ss.taps, ss.auto = [], False
+        return
+    ss.taps = [(float(x), float(y)) for x, y in det.corners_tlbr]
+    ss.auto, ss.det_conf, ss.det_msg = True, det.confidence, None
+    k = recognise(None)
+    ss.k, ss.k_guessed = (k, True) if k is not None else (0, False)
 
 
 def corners_full() -> np.ndarray:
@@ -141,10 +167,25 @@ if ss.step == "Scan":
                                     interpolation=cv2.INTER_AREA)
             ss.taps = []
             set_labels(fen_to_labels(chess.STARTING_FEN), reset_castling=True)
+            with st.spinner("Looking for the board…"):
+                auto_detect()
             go("Corners")
             st.rerun()
 
+elif ss.step == "Corners" and ss.get("auto"):
+    st.write(f"Board found automatically ({ss.det_conf:.0%} of the grid lines matched). Check that the outline "
+             "and grid sit on the 8×8 squares.")
+    st.image(overlay.draw_board_outline(ss.preview, corners_full() / ss.scale), width="stretch")
+    c1, c2, c3 = st.columns(3)
+    c1.button("New photo", on_click=reset, width="stretch")
+    if c2.button("Adjust corners", width="stretch"):
+        ss.auto, ss.taps, ss.det_msg = False, [], None
+        st.rerun()
+    c3.button("Looks right", type="primary", on_click=go, args=("Orientation",), width="stretch")
+
 elif ss.step == "Corners":
+    if ss.get("det_msg"):
+        st.warning(ss.det_msg)
     st.write(f"Tap the **4 corners** of the playing area (any order). {len(ss.taps)}/4 tapped.")
     disp = ss.preview.copy()
     r = max(4, disp.shape[1] // 120)
@@ -181,6 +222,8 @@ elif ss.step == "Orientation":
              "White's left-hand corner.")
     if "orient" not in ss:  # stable widget key: an `index=` that changes every run would drop clicks
         ss.orient = ORIENTATIONS[ss.get("k", 0)]
+    if ss.get("k_guessed"):
+        st.caption("Preselected from the recognised pieces (White's pawns and pieces nearest to White's side).")
     ss.k = ORIENTATIONS.index(st.radio("White's side", ORIENTATIONS, horizontal=True, key="orient"))
     corners = corners_full()
     st.image(overlay.draw_board_outline(ss.preview, corners / ss.scale), width="stretch")

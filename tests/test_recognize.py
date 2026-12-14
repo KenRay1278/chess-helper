@@ -50,8 +50,27 @@ def test_recognition_fields():
     assert {"patches", "classify", "total"} <= set(rec.timings) and rec.H.shape == (3, 3)
 
 
-def test_recognize_without_corners_returns_none():
-    assert recognize(np.zeros((100, 100, 3), np.uint8), FakeClassifier(), load_config()) is None
+def test_recognize_detection_failure_returns_none():
+    assert recognize(np.full((800, 1000, 3), 128, np.uint8), FakeClassifier(), load_config()) is None
+
+
+def test_recognize_uses_detected_corners(monkeypatch):
+    from chess_solver import recognize as rec_mod
+    from chess_solver.detect_board import Detection
+
+    seen = []
+    monkeypatch.setattr(rec_mod, "detect_board", lambda img, *a: seen.append(a) or Detection(TLBR, 0.9))
+    labels = fen_to_labels(FEN)
+    rec = recognize(_painted_board(labels), FakeClassifier(), load_config(), k=0)
+    cfg = load_config()["detection"]
+    assert seen == [(cfg["max_side"], cfg["min_confidence"])]
+    assert np.array_equal(rec.labels, labels) and rec.detection_confidence == 0.9 and "detect" in rec.timings
+
+
+def test_recognize_guesses_orientation():
+    labels = fen_to_labels(FEN)  # White at the bottom when read with k = 1
+    rec = recognize(_painted_board(g.rotate_labels(labels, 3)), FakeClassifier(), load_config(), corners_tlbr=TLBR)
+    assert rec.k == 1 and np.array_equal(rec.labels, labels)
 
 
 def test_recognize_large_photo_full_resolution():
