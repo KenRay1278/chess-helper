@@ -68,6 +68,7 @@ def main() -> None:
                        class_weights=weights if args.weighted_loss else None, device=device, out_path=out,
                        num_workers=args.num_workers, seed=cfg["seed"])
     train_s = time.perf_counter() - t
+    hist["best_epoch"] += 1  # 1-based in metrics.json, like the epoch printout and curves
 
     clf = CnnClassifier.load(out, device)
     pred = clf.predict(xva)
@@ -91,12 +92,12 @@ def main() -> None:
 
     metrics = {"split": "val", "patches": str(args.patches), "subset": args.subset, "epochs": args.epochs,
                "lr": args.lr, "batch_size": args.batch_size, "weighted_loss": args.weighted_loss,
-               "n_train": int(len(ytr)), "history": hist, "best_epoch": hist["best_epoch"] + 1, "square": sq,
+               "n_train": int(len(ytr)), "history": hist, "best_epoch": hist["best_epoch"], "square": sq,
                "board": bd, "train_s": round(train_s, 1), "device": device,
                "gpu": torch.cuda.get_device_name() if device == "cuda" else None,
                "inference_ms_per_board": speed, "model": str(args.out)}
     path = save_metrics(metrics, args.experiment, cfg)
-    print(f"[{args.experiment}] best epoch {hist['best_epoch'] + 1} | val acc {sq['per_square_acc']:.4f} macro-F1 "
+    print(f"[{args.experiment}] best epoch {hist['best_epoch']} | val acc {sq['per_square_acc']:.4f} macro-F1 "
           f"{sq['macro_f1']:.4f} complete-board {bd['complete_board_acc']:.4f} | {speed} ms/board | "
           f"{train_s / 60:.1f} min -> {path}")
 

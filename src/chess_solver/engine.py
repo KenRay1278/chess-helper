@@ -3,6 +3,7 @@
 `cfg` is `load_config()["engine"]`: api_url, depth, timeout_s, local_path (None = API only), local_time_s.
 Local evaluations are from White's point of view (centipawns); the API's sign convention is unconfirmed.
 """
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -80,13 +81,48 @@ def _api_best_move(board: chess.Board, cfg: dict) -> EngineResult:
     )
 
 
+_ENGINES: dict[str, chess.engine.SimpleEngine] = {}  # one live Stockfish per path: startup cost 0.3-1.6 s per call
+
+
+def _close_engines() -> None:
+    for eng in _ENGINES.values():
+        try:
+            eng.quit()
+        except Exception:  # already dead: nothing to clean up
+            pass
+    _ENGINES.clear()
+
+
+# python-chess runs each engine on a non-daemon thread, which the interpreter joins before atexit handlers;
+# this hook runs before that join, so exiting does not hang (same hook concurrent.futures uses).
+threading._register_atexit(_close_engines)
+
+
+def _analyse(path: str, board: chess.Board, limit: chess.engine.Limit) -> dict:
+    """Analyse with the kept-alive engine; a dead cached engine is replaced once by a fresh process."""
+    for attempt in range(2):
+        cached = path in _ENGINES
+        if not cached:
+            _ENGINES[path] = chess.engine.SimpleEngine.popen_uci(path)
+        try:
+            return _ENGINES[path].analyse(board, limit)
+        except (chess.engine.EngineError, chess.engine.EngineTerminatedError):
+            eng = _ENGINES.pop(path)
+            try:
+                eng.close()
+            except Exception:  # already dead
+                pass
+            if not cached or attempt:
+                raise
+    raise AssertionError("unreachable")
+
+
 def _local_best_move(board: chess.Board, cfg: dict) -> EngineResult:
     t0 = time.perf_counter()
     try:
         path = Path(cfg["local_path"])
         path = path if path.is_absolute() else REPO_ROOT / path  # config paths are relative to the repo root
-        with chess.engine.SimpleEngine.popen_uci(str(path)) as eng:
-            info = eng.analyse(board, chess.engine.Limit(time=cfg["local_time_s"]))
+        info = _analyse(str(path), board, chess.engine.Limit(time=cfg["local_time_s"]))
     except (OSError, chess.engine.EngineError, chess.engine.EngineTerminatedError) as e:
         raise EngineError(f"local Stockfish failed ({e})") from e
     if not info.get("pv"):

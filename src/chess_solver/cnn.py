@@ -116,7 +116,7 @@ def train_model(model: nn.Module, train_ds: Dataset, val_ds: PatchDataset, *, ep
                 batch_size: int, class_weights: torch.Tensor | None, device: str, out_path: Path,
                 num_workers: int = 0, seed: int = 42) -> dict:
     """AdamW + per-step cosine schedule, mixed precision on CUDA. Scores val macro-F1 after every epoch and saves the
-    best checkpoint (CnnClassifier.save format) to out_path. Returns the per-epoch history and best_epoch."""
+    best checkpoint (CnnClassifier.save format) to out_path. Returns the per-epoch history and best_epoch (0-based index)."""
     torch.manual_seed(seed)
     model = model.to(device)
     loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=num_workers, drop_last=True,
