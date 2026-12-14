@@ -139,11 +139,8 @@ def test_local_path_relative_to_repo_root(monkeypatch):
     seen = []
 
     class FakeEngine:
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            return False
+        def close(self):
+            pass
 
         def analyse(self, board, limit):
             return {"pv": [chess.Move.from_uci("e2e4")], "score": chess.engine.PovScore(chess.engine.Cp(25), chess.WHITE)}
@@ -153,9 +150,36 @@ def test_local_path_relative_to_repo_root(monkeypatch):
         return FakeEngine()
 
     monkeypatch.setattr(engine.chess.engine.SimpleEngine, "popen_uci", fake_popen)
+    monkeypatch.setattr(engine, "_ENGINES", {})
     r = engine._local_best_move(chess.Board(), {**CFG, "local_path": "tools/sf.exe"})
     assert seen == [str(REPO_ROOT / "tools/sf.exe")]
     assert (r.uci, r.eval_cp, r.source) == ("e2e4", 25, "local")
+    engine._local_best_move(chess.Board(), {**CFG, "local_path": "tools/sf.exe"})
+    assert len(seen) == 1  # the process is kept alive between calls
+
+
+def test_local_dead_engine_is_restarted(monkeypatch):
+    opened = []
+
+    class Dead:
+        def close(self):
+            pass
+
+        def analyse(self, board, limit):
+            raise chess.engine.EngineTerminatedError("gone")
+
+    class Alive(Dead):
+        def analyse(self, board, limit):
+            return {"pv": [chess.Move.from_uci("e2e4")], "score": chess.engine.PovScore(chess.engine.Cp(5), chess.WHITE)}
+
+    def fake_popen(path):
+        opened.append(path)
+        return Alive()
+
+    monkeypatch.setattr(engine.chess.engine.SimpleEngine, "popen_uci", fake_popen)
+    monkeypatch.setattr(engine, "_ENGINES", {"x.exe": Dead()})
+    r = engine._local_best_move(chess.Board(), {**CFG, "local_path": "x.exe"})
+    assert r.uci == "e2e4" and len(opened) == 1
 
 
 def test_local_engine_missing_binary_raises():
