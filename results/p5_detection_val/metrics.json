@@ -1,0 +1,2916 @@
+{
+  "experiment": "p5_detection_val",
+  "metrics": {
+    "split": "val",
+    "limit": null,
+    "classifier": "cnn",
+    "n": 330,
+    "corner": {
+      "success_rate": 0.9242424242424242,
+      "mean_err_px": 8.660144565401627,
+      "median_err_norm": 0.0040107402300643726,
+      "n": 330
+    },
+    "detected_rate": 0.9242424242424242,
+    "square": {
+      "per_square_acc": 0.9241003787878788,
+      "macro_f1": 0.9501866711539596,
+      "per_class_f1": {
+        "empty": 0.9635929882792241,
+        "P": 0.954983922829582,
+        "N": 0.9481765834932822,
+        "B": 0.953125,
+        "R": 0.952046783625731,
+        "Q": 0.9367088607594937,
+        "K": 0.9606299212598425,
+        "p": 0.9528759528759528,
+        "n": 0.9341317365269461,
+        "b": 0.9560439560439561,
+        "r": 0.9544950055493896,
+        "q": 0.9282700421940928,
+        "k": 0.957345971563981
+      },
+      "confusion": [
+        [
+          13935,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1485,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          247,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          305,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          407,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          111,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          305,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1375,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          156,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          348,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          430,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          110,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          303
+        ]
+      ]
+    },
+    "board": {
+      "complete_board_acc": 0.9151515151515152,
+      "le1_error_rate": 0.9242424242424242,
+      "mean_errors_per_board": 4.857575757575757,
+      "n_boards": 330
+    },
+    "orientation_guess_acc": 0.8491803278688524,
+    "orientation_n": 305,
+    "median_detect_s": 1.1472073999993881,
+    "per_image": [
+      {
+        "image": "G006_IMG000.jpg",
+        "confidence": 0.593,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.48
+      },
+      {
+        "image": "G006_IMG001.jpg",
+        "confidence": 0.852,
+        "success": true,
+        "err_norm": 0.0038,
+        "board_errors": 0,
+        "seconds": 1.56
+      },
+      {
+        "image": "G006_IMG002.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.72
+      },
+      {
+        "image": "G006_IMG003.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0025,
+        "board_errors": 0,
+        "seconds": 1.51
+      },
+      {
+        "image": "G006_IMG004.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.68
+      },
+      {
+        "image": "G006_IMG005.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.39
+      },
+      {
+        "image": "G006_IMG006.jpg",
+        "confidence": 0.63,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.41
+      },
+      {
+        "image": "G006_IMG007.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.31
+      },
+      {
+        "image": "G006_IMG008.jpg",
+        "confidence": 0.568,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 0.98
+      },
+      {
+        "image": "G006_IMG009.jpg",
+        "confidence": 0.0,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.06
+      },
+      {
+        "image": "G006_IMG010.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G006_IMG011.jpg",
+        "confidence": 0.58,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.04
+      },
+      {
+        "image": "G006_IMG012.jpg",
+        "confidence": 0.309,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.92
+      },
+      {
+        "image": "G006_IMG013.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0023,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G006_IMG014.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G006_IMG015.jpg",
+        "confidence": 0.901,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.1
+      },
+      {
+        "image": "G006_IMG016.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G006_IMG017.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G006_IMG018.jpg",
+        "confidence": 0.901,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.05
+      },
+      {
+        "image": "G006_IMG019.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G006_IMG020.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G006_IMG021.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G006_IMG022.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.78
+      },
+      {
+        "image": "G006_IMG023.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.78
+      },
+      {
+        "image": "G006_IMG024.jpg",
+        "confidence": 0.802,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 1.45
+      },
+      {
+        "image": "G006_IMG025.jpg",
+        "confidence": 0.111,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.53
+      },
+      {
+        "image": "G006_IMG026.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.45
+      },
+      {
+        "image": "G006_IMG027.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.48
+      },
+      {
+        "image": "G006_IMG028.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 1.44
+      },
+      {
+        "image": "G006_IMG029.jpg",
+        "confidence": 0.802,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.42
+      },
+      {
+        "image": "G006_IMG030.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.52
+      },
+      {
+        "image": "G006_IMG031.jpg",
+        "confidence": 0.765,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.33
+      },
+      {
+        "image": "G006_IMG032.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.5
+      },
+      {
+        "image": "G006_IMG033.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.49
+      },
+      {
+        "image": "G006_IMG034.jpg",
+        "confidence": 0.395,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.72
+      },
+      {
+        "image": "G006_IMG035.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.5
+      },
+      {
+        "image": "G006_IMG036.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.62
+      },
+      {
+        "image": "G006_IMG037.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.47
+      },
+      {
+        "image": "G006_IMG038.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0048,
+        "board_errors": 0,
+        "seconds": 1.61
+      },
+      {
+        "image": "G006_IMG039.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0056,
+        "board_errors": 0,
+        "seconds": 1.52
+      },
+      {
+        "image": "G006_IMG040.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.85
+      },
+      {
+        "image": "G006_IMG041.jpg",
+        "confidence": 0.556,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.57
+      },
+      {
+        "image": "G006_IMG042.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.51
+      },
+      {
+        "image": "G006_IMG043.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.003,
+        "board_errors": 0,
+        "seconds": 1.73
+      },
+      {
+        "image": "G006_IMG044.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.68
+      },
+      {
+        "image": "G006_IMG045.jpg",
+        "confidence": 0.235,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.78
+      },
+      {
+        "image": "G006_IMG046.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.81
+      },
+      {
+        "image": "G006_IMG047.jpg",
+        "confidence": 0.852,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.67
+      },
+      {
+        "image": "G006_IMG048.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.6
+      },
+      {
+        "image": "G006_IMG049.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.77
+      },
+      {
+        "image": "G006_IMG050.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.43
+      },
+      {
+        "image": "G006_IMG051.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.54
+      },
+      {
+        "image": "G006_IMG052.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.66
+      },
+      {
+        "image": "G006_IMG053.jpg",
+        "confidence": 0.728,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.42
+      },
+      {
+        "image": "G006_IMG054.jpg",
+        "confidence": 0.864,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 1,
+        "seconds": 1.42
+      },
+      {
+        "image": "G006_IMG055.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.74
+      },
+      {
+        "image": "G006_IMG056.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.49
+      },
+      {
+        "image": "G006_IMG057.jpg",
+        "confidence": 0.79,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.76
+      },
+      {
+        "image": "G006_IMG058.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.74
+      },
+      {
+        "image": "G006_IMG059.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.71
+      },
+      {
+        "image": "G006_IMG060.jpg",
+        "confidence": 0.901,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.69
+      },
+      {
+        "image": "G006_IMG061.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.69
+      },
+      {
+        "image": "G006_IMG062.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.69
+      },
+      {
+        "image": "G006_IMG063.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0038,
+        "board_errors": 0,
+        "seconds": 1.68
+      },
+      {
+        "image": "G006_IMG064.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.59
+      },
+      {
+        "image": "G006_IMG065.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.46
+      },
+      {
+        "image": "G006_IMG066.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.6
+      },
+      {
+        "image": "G006_IMG067.jpg",
+        "confidence": 0.654,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.45
+      },
+      {
+        "image": "G006_IMG068.jpg",
+        "confidence": 0.79,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 0.95
+      },
+      {
+        "image": "G006_IMG069.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.43
+      },
+      {
+        "image": "G006_IMG070.jpg",
+        "confidence": 0.901,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.55
+      },
+      {
+        "image": "G006_IMG071.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.65
+      },
+      {
+        "image": "G006_IMG072.jpg",
+        "confidence": 0.778,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.45
+      },
+      {
+        "image": "G006_IMG073.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.73
+      },
+      {
+        "image": "G006_IMG074.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.83
+      },
+      {
+        "image": "G006_IMG075.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.58
+      },
+      {
+        "image": "G006_IMG076.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.5
+      },
+      {
+        "image": "G006_IMG077.jpg",
+        "confidence": 0.741,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.36
+      },
+      {
+        "image": "G006_IMG078.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G006_IMG079.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.62
+      },
+      {
+        "image": "G006_IMG080.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.56
+      },
+      {
+        "image": "G006_IMG081.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.6
+      },
+      {
+        "image": "G006_IMG082.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.6
+      },
+      {
+        "image": "G006_IMG083.jpg",
+        "confidence": 0.0,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.14
+      },
+      {
+        "image": "G006_IMG084.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0057,
+        "board_errors": 0,
+        "seconds": 1.42
+      },
+      {
+        "image": "G006_IMG085.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.59
+      },
+      {
+        "image": "G006_IMG086.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.54
+      },
+      {
+        "image": "G006_IMG087.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.68
+      },
+      {
+        "image": "G006_IMG088.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 1.53
+      },
+      {
+        "image": "G006_IMG089.jpg",
+        "confidence": 0.975,
+        "success": true,
+        "err_norm": 0.0048,
+        "board_errors": 0,
+        "seconds": 1.73
+      },
+      {
+        "image": "G006_IMG090.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.57
+      },
+      {
+        "image": "G006_IMG091.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.62
+      },
+      {
+        "image": "G006_IMG092.jpg",
+        "confidence": 0.617,
+        "success": true,
+        "err_norm": 0.0053,
+        "board_errors": 0,
+        "seconds": 1.36
+      },
+      {
+        "image": "G006_IMG093.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.59
+      },
+      {
+        "image": "G006_IMG094.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.65
+      },
+      {
+        "image": "G006_IMG095.jpg",
+        "confidence": 0.926,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.44
+      },
+      {
+        "image": "G006_IMG096.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.5
+      },
+      {
+        "image": "G006_IMG097.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.57
+      },
+      {
+        "image": "G006_IMG098.jpg",
+        "confidence": 0.938,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.5
+      },
+      {
+        "image": "G006_IMG099.jpg",
+        "confidence": 0.407,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.89
+      },
+      {
+        "image": "G006_IMG100.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.77
+      },
+      {
+        "image": "G006_IMG101.jpg",
+        "confidence": 0.827,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.4
+      },
+      {
+        "image": "G006_IMG102.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.46
+      },
+      {
+        "image": "G006_IMG103.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.49
+      },
+      {
+        "image": "G006_IMG104.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.46
+      },
+      {
+        "image": "G006_IMG105.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.51
+      },
+      {
+        "image": "G006_IMG106.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.56
+      },
+      {
+        "image": "G006_IMG107.jpg",
+        "confidence": 0.79,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.35
+      },
+      {
+        "image": "G006_IMG108.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.53
+      },
+      {
+        "image": "G006_IMG109.jpg",
+        "confidence": 0.926,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.57
+      },
+      {
+        "image": "G006_IMG110.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.66
+      },
+      {
+        "image": "G006_IMG111.jpg",
+        "confidence": 0.951,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.54
+      },
+      {
+        "image": "G006_IMG112.jpg",
+        "confidence": 0.926,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.79
+      },
+      {
+        "image": "G006_IMG113.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.46
+      },
+      {
+        "image": "G006_IMG114.jpg",
+        "confidence": 0.877,
+        "success": true,
+        "err_norm": 0.0038,
+        "board_errors": 0,
+        "seconds": 1.79
+      },
+      {
+        "image": "G006_IMG115.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.59
+      },
+      {
+        "image": "G006_IMG116.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.59
+      },
+      {
+        "image": "G006_IMG117.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.51
+      },
+      {
+        "image": "G006_IMG118.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.66
+      },
+      {
+        "image": "G006_IMG119.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.47
+      },
+      {
+        "image": "G047_IMG000.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0025,
+        "board_errors": 0,
+        "seconds": 1.32
+      },
+      {
+        "image": "G047_IMG001.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.57
+      },
+      {
+        "image": "G047_IMG002.jpg",
+        "confidence": 0.667,
+        "success": true,
+        "err_norm": 0.0027,
+        "board_errors": 0,
+        "seconds": 1.44
+      },
+      {
+        "image": "G047_IMG003.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0028,
+        "board_errors": 0,
+        "seconds": 1.48
+      },
+      {
+        "image": "G047_IMG004.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.51
+      },
+      {
+        "image": "G047_IMG005.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.66
+      },
+      {
+        "image": "G047_IMG006.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.68
+      },
+      {
+        "image": "G047_IMG007.jpg",
+        "confidence": 0.975,
+        "success": true,
+        "err_norm": 0.0022,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G047_IMG008.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0029,
+        "board_errors": 0,
+        "seconds": 1.14
+      },
+      {
+        "image": "G047_IMG009.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.1
+      },
+      {
+        "image": "G047_IMG010.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0029,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G047_IMG011.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G047_IMG012.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0025,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G047_IMG013.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G047_IMG014.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.11
+      },
+      {
+        "image": "G047_IMG015.jpg",
+        "confidence": 0.679,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.19
+      },
+      {
+        "image": "G047_IMG016.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G047_IMG017.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G047_IMG018.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G047_IMG019.jpg",
+        "confidence": 0.975,
+        "success": true,
+        "err_norm": 0.0027,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G047_IMG020.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0022,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG021.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0024,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G047_IMG022.jpg",
+        "confidence": 0.815,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G047_IMG023.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0028,
+        "board_errors": 0,
+        "seconds": 1.11
+      },
+      {
+        "image": "G047_IMG024.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0029,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G047_IMG025.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG026.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0023,
+        "board_errors": 0,
+        "seconds": 1.2
+      },
+      {
+        "image": "G047_IMG027.jpg",
+        "confidence": 0.296,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.1
+      },
+      {
+        "image": "G047_IMG028.jpg",
+        "confidence": 0.691,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 0.89
+      },
+      {
+        "image": "G047_IMG029.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G047_IMG030.jpg",
+        "confidence": 0.79,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 0.98
+      },
+      {
+        "image": "G047_IMG031.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G047_IMG032.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.003,
+        "board_errors": 0,
+        "seconds": 1.25
+      },
+      {
+        "image": "G047_IMG033.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G047_IMG034.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0028,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G047_IMG035.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0019,
+        "board_errors": 0,
+        "seconds": 1.19
+      },
+      {
+        "image": "G047_IMG036.jpg",
+        "confidence": 0.877,
+        "success": true,
+        "err_norm": 0.0027,
+        "board_errors": 0,
+        "seconds": 1.0
+      },
+      {
+        "image": "G047_IMG037.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG038.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0026,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G047_IMG039.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.11
+      },
+      {
+        "image": "G047_IMG040.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G047_IMG041.jpg",
+        "confidence": 0.173,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.81
+      },
+      {
+        "image": "G047_IMG042.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.05
+      },
+      {
+        "image": "G047_IMG043.jpg",
+        "confidence": 0.901,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G047_IMG044.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G047_IMG045.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G047_IMG046.jpg",
+        "confidence": 0.728,
+        "success": true,
+        "err_norm": 0.003,
+        "board_errors": 0,
+        "seconds": 1.05
+      },
+      {
+        "image": "G047_IMG047.jpg",
+        "confidence": 0.728,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.01
+      },
+      {
+        "image": "G047_IMG048.jpg",
+        "confidence": 0.593,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G047_IMG049.jpg",
+        "confidence": 0.951,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G047_IMG050.jpg",
+        "confidence": 0.926,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G047_IMG051.jpg",
+        "confidence": 0.395,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.84
+      },
+      {
+        "image": "G047_IMG052.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.11
+      },
+      {
+        "image": "G047_IMG053.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG054.jpg",
+        "confidence": 0.728,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G047_IMG055.jpg",
+        "confidence": 0.667,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G047_IMG056.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G047_IMG057.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0027,
+        "board_errors": 0,
+        "seconds": 1.24
+      },
+      {
+        "image": "G047_IMG058.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0024,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G047_IMG059.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0028,
+        "board_errors": 0,
+        "seconds": 1.2
+      },
+      {
+        "image": "G047_IMG060.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.1
+      },
+      {
+        "image": "G047_IMG061.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0029,
+        "board_errors": 0,
+        "seconds": 1.28
+      },
+      {
+        "image": "G047_IMG062.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0024,
+        "board_errors": 0,
+        "seconds": 1.21
+      },
+      {
+        "image": "G047_IMG063.jpg",
+        "confidence": 0.852,
+        "success": true,
+        "err_norm": 0.003,
+        "board_errors": 0,
+        "seconds": 1.21
+      },
+      {
+        "image": "G047_IMG064.jpg",
+        "confidence": 0.901,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.19
+      },
+      {
+        "image": "G047_IMG065.jpg",
+        "confidence": 0.543,
+        "success": true,
+        "err_norm": 0.0026,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G047_IMG066.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0025,
+        "board_errors": 0,
+        "seconds": 1.2
+      },
+      {
+        "image": "G047_IMG067.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0025,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G047_IMG068.jpg",
+        "confidence": 0.864,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG069.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0048,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G047_IMG070.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 0.98
+      },
+      {
+        "image": "G047_IMG071.jpg",
+        "confidence": 0.975,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G047_IMG072.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0027,
+        "board_errors": 0,
+        "seconds": 1.19
+      },
+      {
+        "image": "G047_IMG073.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G047_IMG074.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G047_IMG075.jpg",
+        "confidence": 0.827,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.19
+      },
+      {
+        "image": "G047_IMG076.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.25
+      },
+      {
+        "image": "G047_IMG077.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.21
+      },
+      {
+        "image": "G047_IMG078.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G047_IMG079.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0028,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G047_IMG080.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.21
+      },
+      {
+        "image": "G047_IMG081.jpg",
+        "confidence": 0.407,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.89
+      },
+      {
+        "image": "G047_IMG082.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G047_IMG083.jpg",
+        "confidence": 0.716,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.0
+      },
+      {
+        "image": "G047_IMG084.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G047_IMG085.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0027,
+        "board_errors": 0,
+        "seconds": 1.25
+      },
+      {
+        "image": "G047_IMG086.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G047_IMG087.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 0.79
+      },
+      {
+        "image": "G047_IMG088.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0028,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG089.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.1
+      },
+      {
+        "image": "G047_IMG090.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.82
+      },
+      {
+        "image": "G047_IMG091.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.62
+      },
+      {
+        "image": "G047_IMG092.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0032,
+        "board_errors": 0,
+        "seconds": 1.56
+      },
+      {
+        "image": "G047_IMG093.jpg",
+        "confidence": 0.667,
+        "success": true,
+        "err_norm": 0.003,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG094.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.19
+      },
+      {
+        "image": "G047_IMG095.jpg",
+        "confidence": 0.556,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 0.89
+      },
+      {
+        "image": "G047_IMG096.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0026,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G047_IMG097.jpg",
+        "confidence": 0.901,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G047_IMG098.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G047_IMG099.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.11
+      },
+      {
+        "image": "G047_IMG100.jpg",
+        "confidence": 0.63,
+        "success": true,
+        "err_norm": 0.0058,
+        "board_errors": 0,
+        "seconds": 0.64
+      },
+      {
+        "image": "G047_IMG101.jpg",
+        "confidence": 0.864,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G047_IMG102.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G047_IMG103.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.14
+      },
+      {
+        "image": "G047_IMG104.jpg",
+        "confidence": 0.0,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.09
+      },
+      {
+        "image": "G047_IMG105.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G047_IMG106.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0038,
+        "board_errors": 0,
+        "seconds": 1.31
+      },
+      {
+        "image": "G047_IMG107.jpg",
+        "confidence": 0.79,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 0.71
+      },
+      {
+        "image": "G047_IMG108.jpg",
+        "confidence": 0.16,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.17
+      },
+      {
+        "image": "G058_IMG000.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G058_IMG001.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0023,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G058_IMG002.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0058,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G058_IMG003.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0052,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G058_IMG004.jpg",
+        "confidence": 0.63,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.11
+      },
+      {
+        "image": "G058_IMG005.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.4
+      },
+      {
+        "image": "G058_IMG006.jpg",
+        "confidence": 0.914,
+        "success": true,
+        "err_norm": 0.0061,
+        "board_errors": 0,
+        "seconds": 1.0
+      },
+      {
+        "image": "G058_IMG007.jpg",
+        "confidence": 0.753,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G058_IMG008.jpg",
+        "confidence": 0.926,
+        "success": true,
+        "err_norm": 0.0061,
+        "board_errors": 0,
+        "seconds": 1.1
+      },
+      {
+        "image": "G058_IMG009.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0061,
+        "board_errors": 0,
+        "seconds": 1.05
+      },
+      {
+        "image": "G058_IMG010.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.02
+      },
+      {
+        "image": "G058_IMG011.jpg",
+        "confidence": 0.593,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.93
+      },
+      {
+        "image": "G058_IMG012.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0055,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G058_IMG013.jpg",
+        "confidence": 0.247,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.98
+      },
+      {
+        "image": "G058_IMG014.jpg",
+        "confidence": 0.852,
+        "success": true,
+        "err_norm": 0.0068,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G058_IMG015.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0064,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G058_IMG016.jpg",
+        "confidence": 0.457,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.95
+      },
+      {
+        "image": "G058_IMG017.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 0.94
+      },
+      {
+        "image": "G058_IMG018.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0053,
+        "board_errors": 0,
+        "seconds": 0.97
+      },
+      {
+        "image": "G058_IMG019.jpg",
+        "confidence": 0.679,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.22
+      },
+      {
+        "image": "G058_IMG020.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0052,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G058_IMG021.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0058,
+        "board_errors": 1,
+        "seconds": 1.0
+      },
+      {
+        "image": "G058_IMG022.jpg",
+        "confidence": 0.938,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.21
+      },
+      {
+        "image": "G058_IMG023.jpg",
+        "confidence": 0.864,
+        "success": true,
+        "err_norm": 0.0082,
+        "board_errors": 0,
+        "seconds": 0.87
+      },
+      {
+        "image": "G058_IMG024.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.1
+      },
+      {
+        "image": "G058_IMG025.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G058_IMG026.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G058_IMG027.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0048,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G058_IMG028.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0053,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G058_IMG029.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.14
+      },
+      {
+        "image": "G058_IMG030.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0053,
+        "board_errors": 0,
+        "seconds": 1.11
+      },
+      {
+        "image": "G058_IMG031.jpg",
+        "confidence": 0.494,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.41
+      },
+      {
+        "image": "G058_IMG032.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G058_IMG033.jpg",
+        "confidence": 0.802,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G058_IMG034.jpg",
+        "confidence": 0.802,
+        "success": true,
+        "err_norm": 0.0054,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G058_IMG035.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G058_IMG036.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G058_IMG037.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 0.96
+      },
+      {
+        "image": "G058_IMG038.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0071,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G058_IMG039.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G058_IMG040.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G058_IMG041.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G058_IMG042.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G058_IMG043.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0058,
+        "board_errors": 0,
+        "seconds": 0.94
+      },
+      {
+        "image": "G058_IMG044.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 0.72
+      },
+      {
+        "image": "G058_IMG045.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 0.99
+      },
+      {
+        "image": "G058_IMG046.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G058_IMG047.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0052,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G058_IMG048.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G058_IMG049.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G058_IMG050.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G058_IMG051.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0059,
+        "board_errors": 0,
+        "seconds": 1.0
+      },
+      {
+        "image": "G058_IMG052.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 0.97
+      },
+      {
+        "image": "G058_IMG053.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G058_IMG054.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0054,
+        "board_errors": 0,
+        "seconds": 1.0
+      },
+      {
+        "image": "G058_IMG055.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G058_IMG056.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.01
+      },
+      {
+        "image": "G058_IMG057.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0033,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G058_IMG058.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.02
+      },
+      {
+        "image": "G058_IMG059.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G058_IMG060.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G058_IMG061.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G058_IMG062.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.11
+      },
+      {
+        "image": "G058_IMG063.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G058_IMG064.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 0.98
+      },
+      {
+        "image": "G058_IMG065.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G058_IMG066.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 0.88
+      },
+      {
+        "image": "G058_IMG067.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 0.95
+      },
+      {
+        "image": "G058_IMG068.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 0.99
+      },
+      {
+        "image": "G058_IMG069.jpg",
+        "confidence": 0.975,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.02
+      },
+      {
+        "image": "G058_IMG070.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G058_IMG071.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G058_IMG072.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 0.98
+      },
+      {
+        "image": "G058_IMG073.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G058_IMG074.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G058_IMG075.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 1,
+        "seconds": 1.01
+      },
+      {
+        "image": "G058_IMG076.jpg",
+        "confidence": 0.951,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.05
+      },
+      {
+        "image": "G058_IMG077.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.06
+      },
+      {
+        "image": "G058_IMG078.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0053,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G058_IMG079.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0052,
+        "board_errors": 0,
+        "seconds": 1.01
+      },
+      {
+        "image": "G058_IMG080.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.04
+      },
+      {
+        "image": "G058_IMG081.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G058_IMG082.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G058_IMG083.jpg",
+        "confidence": 0.259,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 0.71
+      },
+      {
+        "image": "G058_IMG084.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G058_IMG085.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.006,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G058_IMG086.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0057,
+        "board_errors": 0,
+        "seconds": 1.29
+      },
+      {
+        "image": "G058_IMG087.jpg",
+        "confidence": 0.765,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.0
+      },
+      {
+        "image": "G058_IMG088.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G058_IMG089.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.006,
+        "board_errors": 0,
+        "seconds": 1.2
+      },
+      {
+        "image": "G058_IMG090.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G058_IMG091.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0052,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G058_IMG092.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G058_IMG093.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.24
+      },
+      {
+        "image": "G058_IMG094.jpg",
+        "confidence": 0.938,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G058_IMG095.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.23
+      },
+      {
+        "image": "G058_IMG096.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0037,
+        "board_errors": 0,
+        "seconds": 1.08
+      },
+      {
+        "image": "G058_IMG097.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0057,
+        "board_errors": 0,
+        "seconds": 0.87
+      },
+      {
+        "image": "G058_IMG098.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G058_IMG099.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0038,
+        "board_errors": 0,
+        "seconds": 1.01
+      },
+      {
+        "image": "G058_IMG100.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0036,
+        "board_errors": 0,
+        "seconds": 1.02
+      }
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "paths": {
+      "chessred": "data/chessred",
+      "own_set": "data/own_set",
+      "patches": "data/patches",
+      "models": "models",
+      "results": "results"
+    },
+    "patches": {
+      "width": 64,
+      "height": 128,
+      "height_factor": 0.5
+    },
+    "detection": {
+      "max_side": 1000,
+      "min_confidence": 0.5
+    },
+    "engine": {
+      "api_url": "https://stockfish.online/api/s/v2.php",
+      "depth": 13,
+      "timeout_s": 10,
+      "local_path": "tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe",
+      "local_time_s": 1.0
+    },
+    "classifier": {
+      "default": "cnn",
+      "cnn_path": "models/resnet18_chessred.pt",
+      "hog_svm_path": "models/hog_svm.joblib"
+    }
+  },
+  "git_commit": "16572aa283de874a70f84706a0635952189f611a",
+  "date": "2026-12-14T18:30:13"
+}
