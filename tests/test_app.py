@@ -255,3 +255,37 @@ def test_missing_model_falls_back_to_manual(monkeypatch):
     assert "Recognition unavailable" in at.caption[1].value
     assert np.array_equal(at.session_state["labels"], fen_to_labels(chess.STARTING_FEN))
     st.cache_resource.clear()
+
+
+# ---- P5: automatic detection + orientation guess ----
+def _auto_at(k: int = 2) -> AppTest:
+    at = _app_at("Corners")
+    at.session_state["auto"] = True
+    at.session_state["det_conf"] = 0.9
+    at.session_state["k"] = k
+    at.session_state["k_guessed"] = True
+    return at
+
+
+def test_detected_board_preview_and_looks_right():
+    at = _auto_at().run()
+    assert not at.exception and "found automatically" in at.markdown[0].value
+    _button(at, "Looks right").click().run()
+    assert at.session_state["step"] == "Orientation"
+    assert at.radio(key="orient").value == "White at the top"  # preselected from the guess (k = 2)
+    assert any("Preselected" in c.value for c in at.caption)
+
+
+def test_adjust_corners_switches_to_taps():
+    at = _auto_at().run()
+    _button(at, "Adjust corners").click().run()
+    assert not at.exception and at.session_state["taps"] == [] and not at.session_state["auto"]
+    assert any("Tap the" in m.value for m in at.markdown)
+
+
+def test_detection_failure_message_on_tap_screen():
+    at = _app_at("Corners")
+    at.session_state["taps"] = []
+    at.session_state["det_msg"] = "The board was not found automatically. Tap the 4 corners of the playing area."
+    at.run()
+    assert not at.exception and "not found automatically" in at.warning[0].value
