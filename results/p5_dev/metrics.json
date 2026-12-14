@@ -1,0 +1,756 @@
+{
+  "experiment": "p5_dev",
+  "metrics": {
+    "split": "val",
+    "limit": 60,
+    "classifier": "cnn",
+    "n": 60,
+    "corner": {
+      "success_rate": 0.9833333333333333,
+      "mean_err_px": 9.191944268301603,
+      "median_err_norm": 0.004334098169868244,
+      "n": 60
+    },
+    "detected_rate": 0.9833333333333333,
+    "square": {
+      "per_square_acc": 0.9833333333333333,
+      "macro_f1": 0.9870330706722081,
+      "per_class_f1": {
+        "empty": 0.9932279909706546,
+        "P": 0.9882747068676717,
+        "N": 0.9900990099009901,
+        "B": 0.9841269841269841,
+        "R": 0.9885057471264368,
+        "Q": 0.9777777777777777,
+        "K": 0.9915966386554622,
+        "p": 0.9878260869565217,
+        "n": 0.9836065573770492,
+        "b": 0.9871794871794872,
+        "r": 0.9888888888888889,
+        "q": 0.9787234042553191,
+        "k": 0.9915966386554622
+      },
+      "confusion": [
+        [
+          2640,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          295,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          62,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          86,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          59,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          284,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          77,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          89,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          23,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          59
+        ]
+      ]
+    },
+    "board": {
+      "complete_board_acc": 0.9833333333333333,
+      "le1_error_rate": 0.9833333333333333,
+      "mean_errors_per_board": 1.0666666666666667,
+      "n_boards": 60
+    },
+    "orientation_guess_acc": 0.847457627118644,
+    "orientation_n": 59,
+    "median_detect_s": 1.2146846000014193,
+    "per_image": [
+      {
+        "image": "G006_IMG000.jpg",
+        "confidence": 0.593,
+        "success": true,
+        "err_norm": 0.0044,
+        "board_errors": 0,
+        "seconds": 1.03
+      },
+      {
+        "image": "G006_IMG019.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G006_IMG024.jpg",
+        "confidence": 0.802,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 1.12
+      },
+      {
+        "image": "G006_IMG026.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G006_IMG027.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G006_IMG033.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G006_IMG046.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0042,
+        "board_errors": 0,
+        "seconds": 1.24
+      },
+      {
+        "image": "G006_IMG047.jpg",
+        "confidence": 0.852,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.38
+      },
+      {
+        "image": "G006_IMG050.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.6
+      },
+      {
+        "image": "G006_IMG051.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.35
+      },
+      {
+        "image": "G006_IMG056.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.39
+      },
+      {
+        "image": "G006_IMG061.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0041,
+        "board_errors": 0,
+        "seconds": 1.33
+      },
+      {
+        "image": "G006_IMG064.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.14
+      },
+      {
+        "image": "G006_IMG077.jpg",
+        "confidence": 0.741,
+        "success": true,
+        "err_norm": 0.0034,
+        "board_errors": 0,
+        "seconds": 1.07
+      },
+      {
+        "image": "G006_IMG082.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G006_IMG084.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0057,
+        "board_errors": 0,
+        "seconds": 1.0
+      },
+      {
+        "image": "G006_IMG098.jpg",
+        "confidence": 0.938,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G006_IMG100.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.25
+      },
+      {
+        "image": "G006_IMG101.jpg",
+        "confidence": 0.827,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.21
+      },
+      {
+        "image": "G006_IMG104.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 1.33
+      },
+      {
+        "image": "G006_IMG118.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.47
+      },
+      {
+        "image": "G047_IMG015.jpg",
+        "confidence": 0.679,
+        "success": false,
+        "err_norm": null,
+        "board_errors": 64,
+        "seconds": 1.15
+      },
+      {
+        "image": "G047_IMG023.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0028,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G047_IMG024.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0029,
+        "board_errors": 0,
+        "seconds": 1.25
+      },
+      {
+        "image": "G047_IMG029.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.55
+      },
+      {
+        "image": "G047_IMG030.jpg",
+        "confidence": 0.79,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.97
+      },
+      {
+        "image": "G047_IMG032.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.003,
+        "board_errors": 0,
+        "seconds": 1.67
+      },
+      {
+        "image": "G047_IMG039.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 2.13
+      },
+      {
+        "image": "G047_IMG042.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0031,
+        "board_errors": 0,
+        "seconds": 1.45
+      },
+      {
+        "image": "G047_IMG052.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0035,
+        "board_errors": 0,
+        "seconds": 1.2
+      },
+      {
+        "image": "G047_IMG072.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0027,
+        "board_errors": 0,
+        "seconds": 1.2
+      },
+      {
+        "image": "G047_IMG076.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.29
+      },
+      {
+        "image": "G047_IMG082.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.68
+      },
+      {
+        "image": "G047_IMG087.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0043,
+        "board_errors": 0,
+        "seconds": 0.82
+      },
+      {
+        "image": "G047_IMG091.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G047_IMG093.jpg",
+        "confidence": 0.667,
+        "success": true,
+        "err_norm": 0.003,
+        "board_errors": 0,
+        "seconds": 1.09
+      },
+      {
+        "image": "G058_IMG002.jpg",
+        "confidence": 0.988,
+        "success": true,
+        "err_norm": 0.0058,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G058_IMG003.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0052,
+        "board_errors": 0,
+        "seconds": 1.13
+      },
+      {
+        "image": "G058_IMG010.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.14
+      },
+      {
+        "image": "G058_IMG012.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0055,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G058_IMG015.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0064,
+        "board_errors": 0,
+        "seconds": 1.2
+      },
+      {
+        "image": "G058_IMG017.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.6
+      },
+      {
+        "image": "G058_IMG020.jpg",
+        "confidence": 0.889,
+        "success": true,
+        "err_norm": 0.0052,
+        "board_errors": 0,
+        "seconds": 1.22
+      },
+      {
+        "image": "G058_IMG026.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G058_IMG028.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0053,
+        "board_errors": 0,
+        "seconds": 1.27
+      },
+      {
+        "image": "G058_IMG029.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G058_IMG033.jpg",
+        "confidence": 0.802,
+        "success": true,
+        "err_norm": 0.0049,
+        "board_errors": 0,
+        "seconds": 1.27
+      },
+      {
+        "image": "G058_IMG034.jpg",
+        "confidence": 0.802,
+        "success": true,
+        "err_norm": 0.0054,
+        "board_errors": 0,
+        "seconds": 1.27
+      },
+      {
+        "image": "G058_IMG035.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G058_IMG039.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0047,
+        "board_errors": 0,
+        "seconds": 1.25
+      },
+      {
+        "image": "G058_IMG041.jpg",
+        "confidence": 0.778,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.17
+      },
+      {
+        "image": "G058_IMG045.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0039,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G058_IMG061.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0045,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G058_IMG063.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.005,
+        "board_errors": 0,
+        "seconds": 1.24
+      },
+      {
+        "image": "G058_IMG069.jpg",
+        "confidence": 0.975,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.16
+      },
+      {
+        "image": "G058_IMG072.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.004,
+        "board_errors": 0,
+        "seconds": 1.15
+      },
+      {
+        "image": "G058_IMG080.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0046,
+        "board_errors": 0,
+        "seconds": 1.18
+      },
+      {
+        "image": "G058_IMG085.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.006,
+        "board_errors": 0,
+        "seconds": 1.41
+      },
+      {
+        "image": "G058_IMG090.jpg",
+        "confidence": 1.0,
+        "success": true,
+        "err_norm": 0.0051,
+        "board_errors": 0,
+        "seconds": 1.24
+      },
+      {
+        "image": "G058_IMG099.jpg",
+        "confidence": 0.963,
+        "success": true,
+        "err_norm": 0.0038,
+        "board_errors": 0,
+        "seconds": 1.18
+      }
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "paths": {
+      "chessred": "data/chessred",
+      "own_set": "data/own_set",
+      "patches": "data/patches",
+      "models": "models",
+      "results": "results"
+    },
+    "patches": {
+      "width": 64,
+      "height": 128,
+      "height_factor": 0.5
+    },
+    "detection": {
+      "max_side": 1000,
+      "min_confidence": 0.5
+    },
+    "engine": {
+      "api_url": "https://stockfish.online/api/s/v2.php",
+      "depth": 13,
+      "timeout_s": 10,
+      "local_path": "tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe",
+      "local_time_s": 1.0
+    },
+    "classifier": {
+      "default": "cnn",
+      "cnn_path": "models/resnet18_chessred.pt",
+      "hog_svm_path": "models/hog_svm.joblib"
+    }
+  },
+  "git_commit": "16572aa283de874a70f84706a0635952189f611a",
+  "date": "2026-12-14T18:07:14"
+}

@@ -6,7 +6,7 @@ pixels (CLAUDE.md conventions). Work happens on a copy downscaled to `max_side`.
 Pipeline: gray + CLAHE + blur -> Canny -> HoughLines -> non-max suppression -> pairs of neighbouring near-parallel
 lines -> RANSAC: two pairs (one per direction) define one lattice cell, i.e. a homography lattice -> image; score =
 distinct lattice points hit by line intersections -> refit on inliers -> pick the 8x8 window with the most support
-plus the strongest light/dark checker pattern -> corners.
+by light/dark checker contrast plus line support -> corners.
 """
 from dataclasses import dataclass, field
 
@@ -28,8 +28,8 @@ P = dict(
     clahe_clip=2.0, blur=5, canny_lo=40, canny_hi=120, hough_thresh=60, max_lines=80,
     nms_rho=6.0, nms_theta=np.deg2rad(2.0),
     pair_max_dtheta=np.deg2rad(12.0), pair_min_gap=8.0, pair_max_gap=160.0, pair_neighbours=2,
-    family_min_angle=np.deg2rad(25.0), max_hyp=4000, tol=0.12, lattice_range=12, refine_iters=3,
-    checker_weight=1.0, image_margin=0.02, subpix_max_win=15, min_agree=44,
+    family_min_angle=np.deg2rad(25.0), max_hyp=4000, max_refine=40, n_candidates=4, full_contrast=60.0, tol=0.12, lattice_range=12, refine_iters=3,
+    support_weight=0.5, image_margin=0.02, line_bands=(0.3, 0.2, 0.12), grad_cos=0.8, line_min_px=15, min_contrast=20.0, min_line_contrast=0.15,
 )
 
 
@@ -104,33 +104,50 @@ def _to_lattice(Hinv: np.ndarray, pts: np.ndarray) -> np.ndarray:
     return cv2.perspectiveTransform(pts.reshape(-1, 1, 2).astype(np.float64), Hinv).reshape(-1, 2)
 
 
-def _support(H: np.ndarray, pts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Lattice homography H (lattice -> image) -> (integer lattice points hit (K, 2), image point per hit (K, 2))."""
+def _support(H: np.ndarray, pts: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Lattice homography H (lattice -> image) -> (integer lattice points hit (K, 2), image point per hit (K, 2),
+    index of that point in pts (K,))."""
+    none = np.zeros((0, 2), int), np.zeros((0, 2)), np.zeros(0, int)
     try:
         Hinv = np.linalg.inv(H)
     except np.linalg.LinAlgError:
-        return np.zeros((0, 2), int), np.zeros((0, 2))
+        return none
     uv = _to_lattice(Hinv, pts)
     r = np.round(uv)
     ok = (np.abs(uv - r).max(axis=1) < P["tol"]) & (np.abs(r).max(axis=1) <= P["lattice_range"])
     if not ok.any():
-        return np.zeros((0, 2), int), np.zeros((0, 2))
+        return none
+    idx = np.nonzero(ok)[0]
     r, uv_ok, p_ok = r[ok].astype(int), uv[ok], pts[ok]
     # one image point per lattice point: the closest one
     order = np.argsort(np.abs(uv_ok - r).max(axis=1))
     _, first = np.unique(r[order], axis=0, return_index=True)
     sel = order[first]
-    return r[sel], p_ok[sel]
+    return r[sel], p_ok[sel], idx[sel]
 
 
-def _best_lattice(lines: np.ndarray, pts: np.ndarray, centre: np.ndarray, rng: np.random.Generator):
+def _window_count(lat: np.ndarray) -> int:
+    """Most distinct lattice points inside any 9x9 block of lattice points (a board has 81)."""
+    if not len(lat):
+        return 0
+    r = P["lattice_range"]
+    grid = np.zeros((2 * r + 1 + 8, 2 * r + 1 + 8), np.int32)
+    grid[lat[:, 1] + r, lat[:, 0] + r] = 1
+    c = np.pad(grid.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    return int((c[9:, 9:] - c[:-9, 9:] - c[9:, :-9] + c[:-9, :-9]).max())
+
+
+def _lattice_candidates(lines: np.ndarray, pts: np.ndarray, centre: np.ndarray) -> list[np.ndarray]:
+    """Up to n_candidates distinct lattices (H: lattice -> image), best-supported first. Several are kept because
+    another regular pattern (a checkered carpet, floor tiles) can collect as many line intersections as the board;
+    the window step then decides by checker contrast and by whether an 8x8 window fits in the photo."""
     L = _homog(lines)
     pairs = _neighbour_pairs(lines, centre)
     hyps = [(p, q) for a, p in enumerate(pairs) for q in pairs[a + 1:]
             if _angle_diff(lines[p[0], 1], lines[q[0], 1]) > P["family_min_angle"]]
-    if len(hyps) > P["max_hyp"]:
-        hyps = [hyps[i] for i in rng.choice(len(hyps), P["max_hyp"], replace=False)]
-    best, best_n = None, 0
+    # strongest lines first (HoughLines returns them by votes): board grid lines are long and high-contrast
+    hyps = sorted(hyps, key=lambda h: max(h[0][1], h[1][1]))[:P["max_hyp"]]
+    scored = []
     for (a1, a2), (b1, b2) in hyps:
         quad = np.cross(L[[a1, a2, a2, a1]], L[[b1, b1, b2, b2]])
         if np.any(np.abs(quad[:, 2]) < 1e-9):
@@ -139,21 +156,27 @@ def _best_lattice(lines: np.ndarray, pts: np.ndarray, centre: np.ndarray, rng: n
         if not cv2.isContourConvex(quad.reshape(-1, 1, 2)):
             continue
         H = cv2.getPerspectiveTransform(UNIT, quad)
-        n = len(_support(H, pts)[0])
-        if n > best_n:
-            best, best_n = H, n
-    if best is None:
-        return None
-    H = best
-    for _ in range(P["refine_iters"]):
-        lat, img = _support(H, pts)
-        if len(lat) < 8:
-            return None
-        H2, _ = cv2.findHomography(lat.astype(np.float64), img, 0)
-        if H2 is None:
+        n = _window_count(_support(H, pts)[0])  # random hits spread over a fine fake lattice do not add up
+        if n >= 9:
+            scored.append((n, H))
+    scored.sort(key=lambda t: -t[0])
+    kept: list[tuple[np.ndarray, set]] = []
+    for n, H in scored[:P["max_refine"]]:
+        for _ in range(P["refine_iters"]):
+            lat, img, _ = _support(H, pts)
+            if len(lat) < 8:
+                break
+            H2, _ = cv2.findHomography(lat.astype(np.float64), img, 0)
+            if H2 is None:
+                break
+            H = H2
+        hit = set(_support(H, pts)[2].tolist())
+        if len(hit) < 8 or any(len(hit & k) > 0.5 * min(len(hit), len(k)) for _, k in kept):
+            continue  # the same lattice as one already kept
+        kept.append((H, hit))
+        if len(kept) >= P["n_candidates"]:
             break
-        H = H2
-    return H
+    return [H for H, _ in kept]
 
 
 def _cell_means(gray: np.ndarray, H: np.ndarray, u0: int, v0: int, n: int, px: int = 12) -> np.ndarray:
@@ -166,9 +189,11 @@ def _cell_means(gray: np.ndarray, H: np.ndarray, u0: int, v0: int, n: int, px: i
 
 
 def _choose_window(H: np.ndarray, pts: np.ndarray, gray: np.ndarray):
-    """Pick the 8x8 window (u0, v0) of the lattice: most supported points + strongest checker pattern, all four
-    corners inside the image. Returns (u0, v0, support count, checker-agreeing cells of 64) or None."""
-    lat, _ = _support(H, pts)
+    """Pick the 8x8 window (u0, v0) of the lattice with all four corners inside the image, scored by checker
+    contrast (mean light cells - mean dark cells, normalised by the best window) plus a smaller line-support term.
+    A margin row next to the board is uniform, so it adds ~0 contrast; a board row adds full contrast.
+    Returns (u0, v0, support count, contrast in gray levels, weakest row/column contrast as a share) or None."""
+    lat = _support(H, pts)[0]
     if not len(lat):
         return None
     h, w = gray.shape
@@ -177,7 +202,8 @@ def _choose_window(H: np.ndarray, pts: np.ndarray, gray: np.ndarray):
     span_lo, n = lo - 8, int(max(hi - lo).max() + 17)
     cells = _cell_means(gray, H, int(span_lo[0]), int(span_lo[1]), n)
     pts_set = {tuple(p) for p in lat}
-    best, best_score = None, -1.0
+    sign = np.where((np.add.outer(np.arange(8), np.arange(8)) % 2) == 0, 1.0, -1.0) / 32  # light - dark means
+    cands = []
     for u0 in range(int(lo[0]) - 8, int(hi[0]) + 1):
         for v0 in range(int(lo[1]) - 8, int(hi[1]) + 1):
             corners = _window_corners(H, u0, v0)
@@ -185,13 +211,16 @@ def _choose_window(H: np.ndarray, pts: np.ndarray, gray: np.ndarray):
                 continue
             sup = sum((u, v) in pts_set for u in range(u0, u0 + 9) for v in range(v0, v0 + 9))
             c = cells[v0 - int(span_lo[1]):v0 - int(span_lo[1]) + 8, u0 - int(span_lo[0]):u0 - int(span_lo[0]) + 8]
-            s = np.where((np.add.outer(np.arange(8), np.arange(8)) % 2) == 0, 1, -1)
-            z = s * (c - np.median(c))
-            agree = max((z > 0).sum(), (z < 0).sum())  # cells following one light/dark parity
-            score = sup + P["checker_weight"] * agree
-            if score > best_score:
-                best, best_score = (u0, v0, sup, int(agree)), score
-    return best
+            sc = sign * c
+            total = float(sc.sum())
+            # per-row and per-column contrast as a share of the whole window's (sign-aligned): ~1 on a board row,
+            # ~0 on a margin row or on paper/background outside the board
+            lines = np.concatenate([sc.sum(axis=0), sc.sum(axis=1)]) * 8 / (total if abs(total) > 1e-6 else 1e-6)
+            cands.append((u0, v0, sup, abs(total), float(lines.min())))
+    if not cands:
+        return None
+    top = max(c[3] for c in cands) or 1.0
+    return max(cands, key=lambda c: c[3] / top + P["support_weight"] * c[2] / 81)
 
 
 def _window_corners(H: np.ndarray, u0: int, v0: int) -> np.ndarray:
@@ -199,24 +228,61 @@ def _window_corners(H: np.ndarray, u0: int, v0: int) -> np.ndarray:
         np.float64([[[u0, v0]], [[u0 + 8, v0]], [[u0 + 8, v0 + 8]], [[u0, v0 + 8]]]), H).reshape(4, 2)
 
 
-def _refine_subpix(gray: np.ndarray, H: np.ndarray, u0: int, v0: int) -> np.ndarray:
-    """Snap the 7x7 inner lattice points (X-corners where four squares meet) with cornerSubPix and refit H robustly.
-    Returns the refined H, or the input H when too few points agree."""
-    uv = np.stack(np.meshgrid(np.arange(u0 + 1, u0 + 8), np.arange(v0 + 1, v0 + 8)), -1).reshape(-1, 2).astype(np.float64)
-    guess = cv2.perspectiveTransform(uv.reshape(-1, 1, 2), H).reshape(-1, 2)
-    cell = np.linalg.norm(cv2.perspectiveTransform(uv.reshape(-1, 1, 2) + [1, 0], H).reshape(-1, 2) - guess, axis=1)
-    win = int(max(2, min(P["subpix_max_win"], 0.3 * np.median(cell))))
-    pts = guess.astype(np.float32).reshape(-1, 1, 2).copy()
-    cv2.cornerSubPix(gray, pts, (win, win), (-1, -1),
-                     (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.01))
-    pts = pts.reshape(-1, 2).astype(np.float64)
-    moved = np.linalg.norm(pts - guess, axis=1) < 0.35 * cell
-    if moved.sum() < 12:
+def _refine_lines(edges: np.ndarray, gray: np.ndarray, H: np.ndarray, u0: int, v0: int) -> np.ndarray:
+    """Refine the window's 9 + 9 grid lines on the edge map and refit H from their 81 intersections, a few rounds
+    with a narrowing band. Each line is fitted (Huber) to Canny pixels within `band` lattice units of the predicted
+    line whose gradient is roughly perpendicular to it, so piece outlines barely count. A line with too few pixels
+    (hidden by pieces) keeps its predicted position. Returns the refined H (lattice -> image)."""
+    ys, xs = np.nonzero(edges)
+    if len(xs) < 50:
         return H
-    H2, mask = cv2.findHomography(uv[moved], pts[moved], cv2.RANSAC, max(1.5, 0.08 * float(np.median(cell))))
-    if H2 is None or mask.sum() < 12:
-        return H
-    return H2
+    e = np.stack([xs, ys], 1).astype(np.float64)
+    gx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)[ys, xs]
+    gy = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)[ys, xs]
+    gn = np.hypot(gx, gy) + 1e-9
+    g = np.stack([gx / gn, gy / gn], 1)
+    for band in P["line_bands"]:
+        try:
+            luv = _to_lattice(np.linalg.inv(H), e)
+        except np.linalg.LinAlgError:
+            return H
+        fitted = {}
+        for axis in (0, 1):  # axis 0: lines u = const, axis 1: lines v = const
+            other = 1 - axis
+            for i in range(9):
+                c = (u0, v0)[axis] + i
+                lo, hi = (u0, v0)[other] - 0.2, (u0, v0)[other] + 8.2
+                a = np.zeros((2, 2))
+                a[:, axis] = c
+                a[:, other] = (lo, hi)
+                ends = cv2.perspectiveTransform(a.reshape(-1, 1, 2), H).reshape(2, 2)
+                d = ends[1] - ends[0]
+                normal = np.array([-d[1], d[0]]) / (np.linalg.norm(d) + 1e-9)
+                sel = (np.abs(luv[:, axis] - c) < band) & (luv[:, other] > lo) & (luv[:, other] < hi) & \
+                      (np.abs(g @ normal) > P["grad_cos"])
+                if sel.sum() >= P["line_min_px"]:
+                    vx, vy, x0, y0 = cv2.fitLine(e[sel].astype(np.float32), cv2.DIST_HUBER, 0, 0.01, 0.01).ravel()
+                    fitted[(axis, i)] = np.cross([x0, y0, 1.0], [x0 + vx, y0 + vy, 1.0])
+        src, dst = [], []
+        for i in range(9):
+            for j in range(9):
+                lu, lv = fitted.get((0, i)), fitted.get((1, j))
+                if lu is None or lv is None:
+                    continue
+                x = np.cross(lu, lv)
+                if abs(x[2]) > 1e-9:
+                    src.append((u0 + i, v0 + j))
+                    dst.append(x[:2] / x[2])
+        if len(src) < 12:
+            break
+        src, dst = np.float64(src), np.float64(dst)
+        cell = np.median(np.linalg.norm(np.diff(cv2.perspectiveTransform(
+            src[:2].reshape(-1, 1, 2), H).reshape(-1, 2), axis=0), axis=1)) if len(src) > 1 else 10.0
+        H2, mask = cv2.findHomography(src, dst, cv2.RANSAC, max(1.0, 0.1 * float(cell)))
+        if H2 is None:
+            break
+        H = H2
+    return H
 
 
 def detect_board(image: np.ndarray, max_side: int = 1000, min_confidence: float = 0.5,
@@ -246,21 +312,30 @@ def detect_board(image: np.ndarray, max_side: int = 1000, min_confidence: float 
     if len(lines) < 4:
         return fail
     pts = _intersections(_homog(lines), lines[:, 1], w, h)
-    H = _best_lattice(lines, pts, np.array([w / 2, h / 2]), np.random.default_rng(42))
-    if H is None:
+    best = None  # (valid, quality, H, window)
+    for H in _lattice_candidates(lines, pts, np.array([w / 2, h / 2])):
+        win = _choose_window(H, pts, gray)
+        if win is None:
+            continue
+        _, _, sup, contrast, min_line = win
+        # a real board shows a light/dark checker in every row and column; a lattice at the wrong pitch (e.g. half
+        # a square) or a window hanging off the board over paper/background does not
+        valid = contrast >= P["min_contrast"] and min_line >= P["min_line_contrast"]
+        quality = sup / 81 * min(1.0, contrast / P["full_contrast"])
+        if best is None or (valid, quality) > (best[0], best[1]):
+            best = (valid, quality, H, win)
+    if best is None:
         return fail
-    win = _choose_window(H, pts, gray)
-    if win is None:
-        return fail
-    u0, v0, sup, agree = win
-    conf = sup / 81
-    corners = _window_corners(_refine_subpix(gray, H, u0, v0), u0, v0)
-    corners = geometry.order_corners((corners / scale).astype(np.float32))
+    valid, _, H, (u0, v0, sup, contrast, min_line) = best
+    H = _refine_lines(edges, gray, H, u0, v0)
+    lat = _support(H, pts)[0]  # recount on the refined lattice: intersections now sit closer to the grid points
+    inwin = (lat[:, 0] >= u0) & (lat[:, 0] <= u0 + 8) & (lat[:, 1] >= v0) & (lat[:, 1] <= v0 + 8)
+    conf = max(sup, int(inwin.sum())) / 81
+    corners = geometry.order_corners((_window_corners(H, u0, v0) / scale).astype(np.float32))
     if debug:
         vis = dbg["lines"].copy()
         cv2.polylines(vis, [(corners * scale).round().astype(np.int32)], True, (0, 255, 0), 2)
         dbg["result"] = vis
-    # a real board shows a light/dark checker in most cells; a lattice at the wrong pitch (e.g. half a square) does not
-    if conf < min_confidence or agree < P["min_agree"] or not geometry.is_valid_quad(corners):
+    if not valid or conf < min_confidence or not geometry.is_valid_quad(corners):
         return Detection(None, conf, dbg)
     return Detection(corners, conf, dbg)
