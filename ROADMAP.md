@@ -37,7 +37,7 @@ Inputs the design implies but nothing obviously exercises; each has a test in th
 | P1 | App skeleton: manual corners → manual pieces → FEN → engine → arrow | `docs/phases/P1-app-skeleton.md` | P0 | - [x] |
 | P2 | Patches + ChessReD2K loader + cached patch dataset | `docs/phases/P2-patches.md` | P1 | - [x] |
 | P3 | Metrics + HOG+SVM baseline (+ choose patch height factor) | `docs/phases/P3-baseline.md` | P2 | - [x] |
-| P4 | ResNet-18 classifier, recognition pipeline, plugged into app | `docs/phases/P4-cnn.md` | P3 | - [ ] |
+| P4 | ResNet-18 classifier, recognition pipeline, plugged into app | `docs/phases/P4-cnn.md` | P3 | - [x] |
 | P5 | Classical board detection + orientation guess, plugged into app | `docs/phases/P5-board-detection.md` | P4 | - [ ] |
 | P6 | Own chess set: protocol, labelling tool, collection, fine-tuning | `docs/phases/P6-own-set.md` | P4 (tools need P1–P2) | - [ ] |
 | P7 | Final evaluation on test splits, figures, summary, gallery | `docs/phases/P7-evaluation.md` | P5, P6 | - [ ] |
