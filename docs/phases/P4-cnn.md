@@ -48,7 +48,7 @@ CLI: `python scripts/train_cnn.py --patches data/patches/chessred2k_hf{hf} --epo
   - `test_recognition_fields`: `proba.shape == (64, 13)`, timings has `patches`, `classify`, `total`.
 - [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
 - [x] **Step 5:** App: after corners + orientation, run `recognize` (classifier cached with `st.cache_resource`; sidebar selector CNN / HOG+SVM) and pre-fill the review board; `board_diagram.render` gains `uncertain: set[int]` to highlight squares whose max probability < 0.6; show recognition time.
-- [ ] **Step 6:** Manual check on the laptop: a ChessReD **val** image, tap its corners → most squares correct; fix one square and analyse. Commit `feat: classifier-driven review in app`; push.
+- [x] **Step 6:** Manual check on the laptop: a ChessReD **val** image, tap its corners → most squares correct; fix one square and analyse. Commit `feat: classifier-driven review in app`; push.
 
 ## Results
 - Smoke run (1 epoch, 5% of train images, lr 3e-4, unweighted): val acc 0.9221, macro-F1 0.5700 (`results/p4_smoke/`).
@@ -62,3 +62,5 @@ CLI: `python scripts/train_cnn.py --patches data/patches/chessred2k_hf{hf} --epo
 - Best val: per-square acc **0.9998** · macro-F1 **0.9983** · complete-board acc **0.9848** (325 of 330 boards; mean 0.015 wrong squares per board). HOG+SVM val for comparison: 0.9396 · 0.7706 · 0.0848.
 - Per-class F1 below 1.0: N 0.996, R 0.999, Q 0.996, K 0.998, q 0.992, k 0.997. All 5 errors are piece-type mix-ups within a colour (N→P, N→R, K→Q, k→q ×2); none is empty vs occupied or a colour error.
 - Inference ms per board (64 patches, classify only): GPU 18.1 / CPU 373.
+- Manual app check (Task 4.3 Step 6, 2026-12-14): val image `G047_IMG032` (game 47, 21 pieces), corners tapped at the annotated positions, White at the bottom. CNN recognition 0.66 s, 0 uncertain squares, pre-filled FEN `1k1r3r/1p1q1p2/p3b1pp/2bpP3/5B1P/3B2Q1/PPP3P1/1K1R3R` = ground truth (64/64). Emptied a6 then fixed it back to `p` on the diagram (FEN updated both times). Analyse: local Stockfish, White plays Bc4 (d3c4), eval +0.00, 7.9 s; arrow drawn from the d3 bishop to c4 on the photo.
+- `pytest -q`: 132 passed.

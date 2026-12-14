@@ -109,3 +109,9 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 ## Note for P7: own test on unseen configurations (2026-12-13, Ken)
 - Some own-set test positions repeat training positions: photo 0 is the starting position in every game, and test games share first moves (1.e4 / 1.d4) with finetune games. These photos measure memorised configurations, not generalisation.
 - P7 Task 7.1 therefore also reports own-test metrics on **unseen configurations only**: drop every test photo whose piece placement (FEN board part) appears in any finetune or val game photo. Report the number dropped; the remaining count must stay ≥ 50.
+
+## P4 decisions (2026-12-14)
+- **CNN choice: lr 3e-4, unweighted cross-entropy, best epoch of 10** (`models/resnet18_chessred.pt`). Val sweep at hf 0.5, batch 256: 3e-4 / unweighted macro-F1 0.9983, 3e-4 / weighted 0.9982, 1e-4 / unweighted 0.9972. Chosen on val only. It beats HOG+SVM val macro-F1 0.7706, so the P4 Step 3 gate passed.
+- The three runs differ by at most one or two squares out of 21,120, so val no longer separates them well; the choice is "highest val macro-F1" as planned, not a meaningful ranking. How well the CNN transfers to Ken's own set is measured in P6/P7.
+- GPU: on 2026-12-14 the RTX 5050 ran at full clocks under load (~2.2 GHz, ~49 W), although `nvidia-smi` still lists "SW Power Cap: Active". About 19 min per 10-epoch run.
+
