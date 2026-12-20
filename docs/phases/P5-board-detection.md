@@ -48,8 +48,8 @@ CLI: `python scripts/eval_detection.py --split val --experiment p5_detection_val
   - `test_recognize_detection_failure_returns_none`: blank image, `corners_tlbr=None` → `None`.
 - [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
 - [x] **Step 5:** App: Scan → automatic detection → preview with outline, grid and a1 marker → "Looks right" or "Adjust corners" (manual taps). Detection failure → message + manual taps. Orientation radio preselected from the guess.
-- [ ] **Step 6:** Manual check on laptop and phone (Ken) with ChessReD val images and, if available, the own board. Commit `feat: automatic detection + orientation in app`; push.
-  - Laptop (browser pane) on ChessReD val: done (Results). **Open: phone check (Ken) and own board (waiting for Ken's photos and his hinge-gap / printed-logo notes).**
+- [x] **Step 6:** Manual check on laptop and phone (Ken) with ChessReD val images and, if available, the own board. Commit `feat: automatic detection + orientation in app`; push.
+  - Laptop (browser pane) on ChessReD val: done (Results). Phone check and own board: **deferred** (Ken, 2026-12-20: tick P5 without them); detection on the own board is checked when the own-set photos exist (P6 Step 5 phone check, P7 evaluation).
 
 ## Results
 Detector tuned on a seeded 60-image val subset (`--limit 60`, `results/p5_dev/`), then run on the full val split. Test splits untouched.
@@ -68,4 +68,4 @@ Detector tuned on a seeded 60-image val subset (`--limit 60`, `results/p5_dev/`)
 - **Median detection time 1.15 s** per photo (laptop CPU, 3024×3024 input, incl. nothing else).
 - Orientation guess on the 305 detected boards (CNN labels at k = 0): **0.849**. On val ground-truth labels, all 4 rotations: 0.804 → 0.857 with the pawn-on-rank-1/8 rule.
 - Manual app check (browser pane, laptop): G006_IMG019 — detected (100 %), grid on the squares, orientation guessed right, FEN = ground truth (64/64), Rc1 arrow drawn, engine 2.1 s (cold). G047_IMG087 (carpet case) — detected (89 %), FEN correct after the orientation was set; the guess there was wrong ("White on the left"; this run was before the pawn-on-rank-1/8 rule, which now gets it right, see `test_orientation` ENDGAME), the app flagged "pawn on rank 1 or 8" and kept Analyse disabled; after correction Kc3, engine 1.0 s.
-- Open: phone check (Ken); own board (Ken's photos + notes).
+- Deferred (Ken, 2026-12-20): phone check and own-board detection (hinge gap, printed logos) move to P6/P7.
