@@ -1,0 +1,1484 @@
+{
+  "experiment": "p6_own_detection_check",
+  "metrics": {
+    "games": [
+      "g01",
+      "g02",
+      "g03",
+      "g04",
+      "g05"
+    ],
+    "n": 152,
+    "detected_rate": 0.9013157894736842,
+    "n_labelled": 16,
+    "success_rate_labelled": 0.875,
+    "per_game": {
+      "g01": {
+        "n": 31,
+        "detected": 27,
+        "labelled": 16,
+        "success": 14
+      },
+      "g02": {
+        "n": 30,
+        "detected": 29,
+        "labelled": 0,
+        "success": 0
+      },
+      "g03": {
+        "n": 30,
+        "detected": 29,
+        "labelled": 0,
+        "success": 0
+      },
+      "g04": {
+        "n": 30,
+        "detected": 21,
+        "labelled": 0,
+        "success": 0
+      },
+      "g05": {
+        "n": 31,
+        "detected": 31,
+        "labelled": 0,
+        "success": 0
+      }
+    },
+    "median_detect_s": 1.81,
+    "per_image": [
+      {
+        "game": "g01",
+        "file": "IMG_1487.jpg",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.44,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1488.jpg",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.4,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0101
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1489.jpg",
+        "detected": true,
+        "confidence": 0.889,
+        "seconds": 1.56,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0103
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1490.jpg",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.39,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0098
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1491.jpg",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.37,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0112
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1492.JPG",
+        "detected": true,
+        "confidence": 0.889,
+        "seconds": 1.5,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0091
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1493.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.45,
+        "labelled": true,
+        "skip": false,
+        "success": false,
+        "err_norm": null
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1494.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.57,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0085
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1495.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.6,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0089
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1496.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.5,
+        "labelled": true,
+        "skip": false,
+        "success": false,
+        "err_norm": null
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1497.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.55,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0081
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1498.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.6,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0091
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1499.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.8,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0089
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1500.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.05,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0099
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1501.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.7,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0089
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1502.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.85,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.0092
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1503.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.07,
+        "labelled": true,
+        "skip": false,
+        "success": true,
+        "err_norm": 0.009
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1504.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.2,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1505.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.74,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1506.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.53,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1507.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.56,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1508.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.75,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1509.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.51,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1510.JPG",
+        "detected": true,
+        "confidence": 0.889,
+        "seconds": 1.3,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1511.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.73,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1512.JPG",
+        "detected": true,
+        "confidence": 0.975,
+        "seconds": 1.81,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1513.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.69,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1514.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.57,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1515.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.71,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1516.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.59,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g01",
+        "file": "IMG_1518.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.41,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1521.JPG",
+        "detected": true,
+        "confidence": 0.889,
+        "seconds": 1.65,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1522.JPG",
+        "detected": false,
+        "confidence": 0.988,
+        "seconds": 1.48,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1523.JPG",
+        "detected": true,
+        "confidence": 0.901,
+        "seconds": 1.57,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1524.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.61,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1525.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.74,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1526.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.76,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1527.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.64,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1528.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.76,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1529.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.67,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1530.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.77,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1531.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.74,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1532.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.59,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1533.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.75,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1534.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.69,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1535.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.77,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1536.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.82,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1537.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.83,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1538.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.75,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1539.JPG",
+        "detected": true,
+        "confidence": 0.926,
+        "seconds": 1.81,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1540.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.86,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1541.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.65,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1542.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.88,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1543.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.83,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1544.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.74,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1545.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.79,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1546.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.72,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1547.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.82,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1548.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.99,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1549.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.01,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g02",
+        "file": "IMG_1550.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.02,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1553.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.85,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1554.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.72,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1555.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.76,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1556.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.89,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1557.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.93,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1558.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.8,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1559.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.92,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1560.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.98,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1561.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.88,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1562.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.03,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1563.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.16,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1564.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.06,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1565.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.82,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1566.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.93,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1567.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.15,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1568.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.05,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1569.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.88,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1570.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.92,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1571.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.87,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1572.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.8,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1573.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.02,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1574.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.8,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1575.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.78,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1576.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.99,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1577.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.07,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1578.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.13,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1579.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.03,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1580.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.04,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1581.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.23,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g03",
+        "file": "IMG_1582.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.1,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1585.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.99,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1586.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.8,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1587.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.81,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1588.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.87,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1589.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.98,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1590.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.93,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1591.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.04,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1592.JPG",
+        "detected": false,
+        "confidence": 0.963,
+        "seconds": 1.95,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1593.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.98,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1594.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.97,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1595.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.79,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1596.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.96,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1597.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.89,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1598.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.64,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1599.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.93,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1600.JPG",
+        "detected": false,
+        "confidence": 1.0,
+        "seconds": 1.9,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1601.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.89,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1602.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.08,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1603.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.72,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1604.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.81,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1605.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.96,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1606.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.96,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1607.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.9,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1608.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.74,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1609.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.0,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1610.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.93,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1611.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.9,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1612.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 2.02,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1613.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.89,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g04",
+        "file": "IMG_1614.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.84,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1667.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.56,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1668.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.67,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1669.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.71,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1670.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.67,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1671.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.69,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1672.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.91,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1673.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.73,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1674.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.66,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1675.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.77,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1676.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.79,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1677.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.7,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1678.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.67,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1679.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.74,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1680.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.7,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1681.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.89,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1682.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.84,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1683.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.82,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1684.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.86,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1685.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.9,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1686.JPG",
+        "detected": true,
+        "confidence": 0.988,
+        "seconds": 1.8,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1687.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.98,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1688.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.89,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1689.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.81,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1690.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.78,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1691.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.83,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1692.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.86,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1693.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.97,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1694.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.81,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1695.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.85,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1696.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.83,
+        "labelled": false,
+        "skip": false
+      },
+      {
+        "game": "g05",
+        "file": "IMG_1697.JPG",
+        "detected": true,
+        "confidence": 1.0,
+        "seconds": 1.94,
+        "labelled": false,
+        "skip": false
+      }
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "paths": {
+      "chessred": "data/chessred",
+      "own_set": "data/own_set",
+      "patches": "data/patches",
+      "models": "models",
+      "results": "results"
+    },
+    "patches": {
+      "width": 64,
+      "height": 128,
+      "height_factor": 0.5
+    },
+    "detection": {
+      "max_side": 1000,
+      "min_confidence": 0.5
+    },
+    "engine": {
+      "api_url": "https://stockfish.online/api/s/v2.php",
+      "depth": 13,
+      "timeout_s": 10,
+      "local_path": "tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe",
+      "local_time_s": 1.0
+    },
+    "classifier": {
+      "default": "cnn",
+      "cnn_path": "models/resnet18_chessred.pt",
+      "hog_svm_path": "models/hog_svm.joblib"
+    }
+  },
+  "git_commit": "d9337a6a6b8116a412b1e84171ec84d9067d6505",
+  "date": "2026-12-21T23:12:16"
+}
