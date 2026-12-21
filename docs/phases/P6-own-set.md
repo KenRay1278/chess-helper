@@ -36,11 +36,11 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 
 ### Task 6.3 (Ken): Collect and label photos — then freeze the test split
 
-- [ ] **Step 1 (Ken):** Photograph the 8 games following `docs/own_set_protocol.md`; copy into `data/own_set/raw/g01…g08`.
-- [ ] **Step 2:** Run `own_set_prepare.py` for each game; Ken labels corners with the tool.
-- [ ] **Step 3:** Write `data/own_set/splits.json`. Validate: every non-skipped photo has corners; test split ≥ 50 photos; no game in two splits.
-- [ ] **Step 4: Freeze test.** Compute SHA-256 of each test game's `labels.json` and of the sorted list of test photo file hashes; record them, the split and the photo counts in `docs/decisions.md`. From now on test labels are never edited (P7 checks the hashes).
-- [ ] **Step 5:** Commit `docs: own-set split frozen`.
+- [x] **Step 1 (Ken):** Photograph the 8 games following `docs/own_set_protocol.md`; copy into `data/own_set/raw/g01…g08`.
+- [x] **Step 2:** Run `own_set_prepare.py` for each game; Ken labels corners with the tool.
+- [x] **Step 3:** Write `data/own_set/splits.json`. Validate: every non-skipped photo has corners; test split ≥ 50 photos; no game in two splits.
+- [x] **Step 4: Freeze test.** Compute SHA-256 of each test game's `labels.json` and of the sorted list of test photo file hashes; record them, the split and the photo counts in `docs/decisions.md`. From now on test labels are never edited (P7 checks the hashes).
+- [x] **Step 5:** Commit `docs: own-set split frozen`.
 
 ### Task 6.4: Own-set loading and fine-tuning
 
@@ -61,8 +61,8 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - Tasks 6.1–6.2 done 2026-12-13, before P4 (Ken's decision, see decisions). `tests/test_own_set.py`: 8 tests (the 4 planned + `read_skip`, move sheet, prepare-script rerun keeps corners/skip, labelling tool saves corners and skip via AppTest); full suite 115 passed.
 - 8 PGNs in `docs/own_set_pgn/` (+ printable `gNN_moves.txt`), all legal in python-chess, 37–87 plies; both queens on the board for all of plies 1–30 in every game; castling O-O in 6 games, O-O-O in g03 (both sides).
 - Labelling tool on 3 ChessReD2K **train** images (fake game folder, FENs from the ChessReD labels), photos 1 and 3 on a 1024 px laptop viewport, photo 2 at 375×812 (phone): saved corners vs ChessReD corners, max error 0.21% / 0.40% / 0.23% of the board diagonal (≤ 10 px), mostly from click rounding.
-- Photos per game / split counts:
-- Test freeze hashes recorded: yes / no
+- Photos per game / split counts: g01 31, g02–g04 30 each, g05 31, g06–g08 31 each → finetune 121 · val 31 · test 93 (none skipped). 171 corners tapped by hand, 74 detector pre-fill confirmed.
+- Test freeze hashes recorded: **yes** (2026-12-22, `docs/decisions.md`)
 - Own val before → after fine-tuning (CNN, HOG+SVM): macro-F1 · complete-board acc: **before** (2026-12-21, g05 = 31 boards, `results/p6_before_val`, `scripts/eval_patches.py`): CNN square acc 0.612, macro-F1 0.258, complete boards 0/31, 24.8 errors/board; HOG+SVM acc 0.534, macro-F1 0.148, 0/31, 29.8 errors/board. CNN finds occupied squares (98.6% of pieces found, 100% of empties kept) and colour (97.8%) but not the piece type: it predicts K/k for most pieces (285 K, 363 k predicted vs 31 each true). → after:
 - ChessReD2K val after fine-tuning (forgetting check):
 - Labelling tool pre-fill (2026-12-21, Ken's request): "Pre-fill (detector)" suggests P5 detector corners for an unlabelled photo (oriented like the previous labelled photo, "Rotate 90°" to fix), saved only on Save; `corner_source` = `manual` | `prefill_confirmed` per photo; refused for `config.yaml` `own_set.test_games`. Own-board detection check: `results/p6_own_detection_check/` (g01 27/31 correct, detector accepted as is).

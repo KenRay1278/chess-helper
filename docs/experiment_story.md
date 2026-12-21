@@ -93,6 +93,10 @@ patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow v
   on a1/h8.
 - Split by game: **g01–g04 fine-tune (121 photos) · g05 val (31) · g06–g08 test (frozen before any fine-tuning).**
 - Labels: the position comes from the game's move list; Ken taps the 4 corners per photo in a labelling tool.
+- **245 photos in total**: g01 31, g02–g04 30 each, g05 31, g06–g08 31 each → **finetune 121 · val 31 · test 93**
+  (none discarded). **171 of 245 corner sets (70%) were tapped by hand**, including all 124 val and test photos; the
+  other 74 (g02–g04 only) were proposed by the board detector and confirmed by Ken (see chapter 9).
+- Test split frozen 2026-12-22 (SHA-256 of labels and photos recorded) **before any fine-tuning**.
 - **Limitation:** the test games g06–g08 share the day and the lighting conditions with the training games g01–g05
   (the protocol had planned other days and lighting for the test games). Own-test results therefore measure new
   games, angles and spots, not new lighting; they are likely optimistic for a different room or time of day.

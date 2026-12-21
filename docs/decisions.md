@@ -137,3 +137,12 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 - The own test games are listed once, in `config.yaml` `own_set.test_games` (g06, g07, g08). `eval_own_detection.py` and the labelling tool's detector pre-fill refuse them.
 - `data/own_set/splits.json` written 2026-12-21 as planned in the protocol: finetune g01–g04, val g05, test g06–g08. Not frozen yet: Task 6.3 Steps 3–4 (validation, hashes) run once all games are labelled. `load_own_set` reads only the requested splits, so building val never reads the test games' labels.
 - **Deviation from the protocol (Ken, 2026-12-22):** all 8 own-set games were shot on the same day (2026-12-20/21), varied only in camera angle, height, side and spot. The protocol asked for the test games g06–g08 on other days and in other lighting. Recorded as a limitation in `docs/experiment_story.md` (chapter 8) and to be stated in the P7 report: own-test numbers do not cover new lighting.
+
+## P6: own-set split frozen (2026-12-22)
+- Split (`data/own_set/splits.json`): finetune g01–g04 (121 photos), val g05 (31), test g06–g08 (93). 245 photos, none skipped; g02–g04 start after ply 1 (starting position missed, `notes.txt`).
+- Validated: no game in two splits; every labels.json lists exactly the photos on disk; every FEN comes from the game PGN; every photo has corners forming a valid quad; test 93 ≥ 50.
+- Corner sources: 171 tapped by hand (g01 31 before the source field existed, 140 `manual`), 74 `prefill_confirmed` (g02–g04 only; test games could not use pre-fill).
+- **Test frozen.** From now on test labels are never edited; P7 checks these hashes:
+  - g06: 31 photos · labels.json SHA-256 `3b4b4da1155365558002ac93bd73d2de4bc0e90d4acd4d43060b3a9198a1d667` · photos SHA-256 (sorted file hashes, newline-joined) `2716eca5ccb74e24371c7cb5391580544f81e87e42d28413de202f1c99d69780`
+  - g07: 31 photos · labels.json SHA-256 `b11a5ae6517d9bcee3db441edc5f5b2b58f64454f263c1bbfa29943fe390f19e` · photos SHA-256 (sorted file hashes, newline-joined) `a695f9a5fbac38dbe82c138bf506f2be01f657aff75709bc7b58c58d9e620f7c`
+  - g08: 31 photos · labels.json SHA-256 `fb4263aa7152318521f4916bdb9acfb5d28dcfd5268b0ec4b8b5701b76717dbe` · photos SHA-256 (sorted file hashes, newline-joined) `790b393f5fc73199b3ab5106e8cecf48eb58e2eba0c3cc0efdf8e2d7d9097d54`
