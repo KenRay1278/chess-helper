@@ -60,3 +60,24 @@ def test_contact_sheet_shape():
     sheet = bp.contact_sheet(patches, np.arange(64) % 13)
     assert sheet.ndim == 3 and sheet.shape[2] == 3
     assert sheet.shape[0] >= 8 * H and sheet.shape[1] >= 8 * W
+
+
+def test_build_split_own_set(tmp_path):
+    from chess_solver.datasets import load_own_set
+    from chess_solver.position import fen_to_labels
+
+    start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    game = tmp_path / "raw" / "g01"
+    game.mkdir(parents=True)
+    cv2.imwrite(str(game / "a.png"), np.random.default_rng(1).integers(0, 256, (200, 200, 3), dtype=np.uint8))
+    labels = [{"file": "a.png", "ply": 0, "fen": start, "corners": CORNERS.tolist(), "skip": False}]
+    (game / "labels.json").write_text(json.dumps(labels))
+    (tmp_path / "splits.json").write_text(json.dumps({"finetune": ["g01"], "val": [], "test": []}))
+
+    samples = load_own_set(tmp_path)["finetune"]
+    assert bp.build_split(samples, tmp_path / "cache", "finetune", W, H, HF) == 64
+    y = np.load(tmp_path / "cache" / "finetune_labels.npy")
+    assert np.array_equal(y, fen_to_labels(start))
+    assert json.loads((tmp_path / "cache" / "finetune_index.json").read_text())[3] == ["g01/a.png", 3]
+    rgb = cv2.cvtColor(cv2.imread(str(game / "a.png")), cv2.COLOR_BGR2RGB)
+    assert np.array_equal(np.load(tmp_path / "cache" / "finetune_patches.npy"), extract_patches(rgb, CORNERS, W, H, HF))

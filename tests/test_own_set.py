@@ -108,3 +108,37 @@ def test_label_tool_saves_corners(tmp_path, monkeypatch):
     assert at.session_state["idx"] == 1  # moved on to the next unlabelled photo
     next(b for b in at.button if b.label == "Mark skip").click().run()
     assert json.loads((game / "labels.json").read_text())[1]["skip"] is True
+
+
+def test_load_own_set_tmp(tmp_path):
+    import json
+
+    import numpy as np
+    from chess_solver.datasets import load_own_set
+    from chess_solver.position import fen_to_labels
+
+    start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    e4 = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    c = [[0, 100], [100, 100], [100, 0], [0, 0]]
+    games = {
+        "g01": [{"file": "a.jpg", "ply": 0, "fen": start, "corners": c, "skip": False},
+                {"file": "b.jpg", "ply": 1, "fen": e4, "corners": None, "skip": True},
+                {"file": "c.jpg", "ply": 2, "fen": e4, "corners": c, "skip": False}],
+        "g06": [{"file": "d.jpg", "ply": 0, "fen": start, "corners": c, "skip": False}],
+    }
+    for g, labels in games.items():
+        (tmp_path / "raw" / g).mkdir(parents=True)
+        (tmp_path / "raw" / g / "labels.json").write_text(json.dumps(labels))
+    (tmp_path / "splits.json").write_text(json.dumps({"finetune": ["g01"], "val": [], "test": ["g06"]}))
+
+    d = load_own_set(tmp_path)
+    assert {k: len(v) for k, v in d.items()} == {"finetune": 2, "val": 0, "test": 1}
+    s = d["finetune"][1]
+    assert s.image_id == "g01/c.jpg" and s.image_path == tmp_path / "raw" / "g01" / "c.jpg"
+    assert np.array_equal(s.labels, fen_to_labels(e4)) and s.corners.dtype == np.float32
+    assert s.corners.shape == (4, 2)
+
+    games["g01"][1]["skip"] = False  # unlabelled, not skipped -> error
+    (tmp_path / "raw" / "g01" / "labels.json").write_text(json.dumps(games["g01"]))
+    with pytest.raises(ValueError, match="b.jpg"):
+        load_own_set(tmp_path)

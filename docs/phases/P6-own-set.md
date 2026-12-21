@@ -51,8 +51,8 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - `build_patches.py --dataset own` → `data/patches/own_hf{hf}/{split}_*.npy` (same format as ChessReD2K).
 - Models: `models/resnet18_finetuned.pt`, `models/hog_svm_finetuned.joblib`.
 
-- [ ] **Step 1: Tests:** `test_load_own_set_tmp` (tiny synthetic own-set folder in `tmp_path` with 2 games → correct split sizes, labels from FEN, skipped photos excluded).
-- [ ] **Step 2:** Implement loader + patch building; build own patches at the chosen height factor.
+- [x] **Step 1: Tests:** `test_load_own_set_tmp` (tiny synthetic own-set folder in `tmp_path` with 2 games → correct split sizes, labels from FEN, skipped photos excluded).
+- [ ] **Step 2:** Implement loader + patch building ✅ (2026-12-21); build own patches at the chosen height factor (waits for 6.3 `splits.json`).
 - [ ] **Step 3: "Before" numbers (val only):** P4 CNN and P3 HOG+SVM on own **val** → experiment `p6_before_val`.
 - [ ] **Step 4:** `scripts/finetune.py --model cnn|hog_svm`: training data = ChessReD2K train + own finetune split. CNN starts from `models/resnet18_chessred.pt` with a lower learning rate (start 1e-4, ~5 epochs) and own-set patches oversampled (fraction per batch chosen on own val, try at most 2 values). Checkpoint selected by **own val** macro-F1. HOG+SVM retrained on the same mixture with P3's hyperparameters (C may be re-checked on own val). Both report own val and ChessReD2K val. Experiments `p6_finetune_cnn_val`, `p6_finetune_hog_val`.
 - [ ] **Step 5:** Set `classifier.cnn_path` / `hog_svm_path` in `config.yaml` to the fine-tuned models; check the app on the phone with the real board (Ken). Commit `exp: own-set fine-tuning`; push.
@@ -65,3 +65,4 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - Test freeze hashes recorded: yes / no
 - Own val before → after fine-tuning (CNN, HOG+SVM): macro-F1 · complete-board acc:
 - ChessReD2K val after fine-tuning (forgetting check):
+- Task 6.4 Steps 1-2 code (2026-12-21): `datasets.load_own_set` (non-skipped photo without corners raises), `build_patches.py --dataset own` → `data/patches/own_hf{hf}/`. Tests on synthetic tmp_path data: `test_load_own_set_tmp` (in `tests/test_own_set.py`, since `test_datasets.py` is all `@data`), `test_build_split_own_set`; full suite 159 passed. Not yet run on real own photos.

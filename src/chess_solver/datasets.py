@@ -66,3 +66,33 @@ def load_chessred2k(root: Path) -> dict[str, list[Sample]]:
 def sample_patches(sample: Sample, width: int, height: int, height_factor: float) -> np.ndarray:
     """Load the sample's photo and cut its 64 patches -> (64, height, width, 3) uint8."""
     return extract_patches(load_image(sample.image_path), sample.corners, width, height, height_factor)
+
+
+def load_own_set(root: Path) -> dict[str, list[Sample]]:
+    """root = data/own_set -> {"finetune", "val", "test"} from splits.json and raw/<game>/labels.json.
+
+    Photos marked skip are left out; a non-skipped photo without corners raises ValueError (label it first).
+    Corners in labels.json are already a1, h1, h8, a8 in full-res px.
+    """
+    from chess_solver.position import fen_to_labels  # local: keeps the module's top imports unchanged
+
+    root = Path(root)
+    splits = json.loads((root / "splits.json").read_text(encoding="utf-8"))
+    out = {}
+    for split in ("finetune", "val", "test"):
+        out[split] = []
+        for game in splits.get(split, []):
+            game_dir = root / "raw" / game
+            for e in json.loads((game_dir / "labels.json").read_text(encoding="utf-8")):
+                if e.get("skip"):
+                    continue
+                if e.get("corners") is None:
+                    raise ValueError(f"{game}/{e['file']}: no corners (not skipped)")
+                out[split].append(Sample(
+                    image_path=game_dir / e["file"],
+                    corners=np.array(e["corners"], np.float32),
+                    labels=fen_to_labels(e["fen"]),
+                    game_id=game,
+                    image_id=f"{game}/{e['file']}",
+                ))
+    return out
