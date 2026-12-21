@@ -50,7 +50,7 @@ patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow v
 - Trained on all 1,442 train photos (92,288 patches); grid over regularisation (alpha) and keeping only 30% of the
   many empty squares. Best: alpha 1e-5, empty-keep 0.3.
 - **Val: per-square accuracy 0.940 · macro-F1 0.771 · complete-board accuracy 0.085** (28 of 330 boards fully right;
-  3.9 wrong squares per board on average). ~91 ms per board on the CPU.
+  3.9 wrong squares per board on average). ~91 ms per board on the CPU (first run; the `metrics.json` holds the 1e-6 grid rerun on a busier machine, 175 ms/board: P3 phase file. *Corrected 2026-12-22 (story check): the source was named without this caveat.*)
 - Weakest classes: queens (F1 0.65 white / 0.59 black), bishops (0.68 / 0.75). Empty squares: 0.997.
 - *Slide line:* "94% of squares right sounds good, but only 8.5% of whole boards are right: one error spoils the position."
 - *Source: results/p3_hog_svm_val/.*
@@ -128,7 +128,7 @@ patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow v
 - **Where the CNN fails:** it still finds the pieces (98.6% of occupied squares found, 100% of empty squares kept
   empty) and their colour (97.8%), but **not the piece type**: it calls most pieces a king (predicted 285 white kings
   and 363 black kings; there are 31 of each). Ken's pieces seen from above look like ChessReD kings to it.
-- On the fine-tune games (g01–g04) the CNN's empty/occupied call agrees with the labels on 97.1% of squares; g01 is
+- On the fine-tune games (g01–g04) the CNN's empty/occupied call agrees with the labels on 97.1% of squares (7,744 squares; this number had no stored source and was recomputed in the P7 story check: 0.9707, confirmed); g01 is
   worst (white pieces shot straight down in bright light blend into white squares). Labels checked: correct.
 - *Slide line:* "98.5% → 0%: a model that is near-perfect on the benchmark fails on a new chess set. Occupancy and
   colour transfer; piece shape does not. This is why we fine-tune on our own photos."
