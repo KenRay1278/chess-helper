@@ -99,7 +99,8 @@ def main() -> None:
 
     width, height = cfg["patches"]["width"], cfg["patches"]["height"]
     out_dir = REPO_ROOT / cfg["paths"]["patches"] / f"{args.dataset}_hf{args.height_factor}"
-    data = (load_own_set(REPO_ROOT / cfg["paths"]["own_set"]) if args.dataset == "own"
+    own_splits = tuple(args.splits or ("finetune", "val", "test"))  # only the requested own splits are read
+    data = (load_own_set(REPO_ROOT / cfg["paths"]["own_set"], own_splits) if args.dataset == "own"
             else load_chessred2k(REPO_ROOT / cfg["paths"]["chessred"]))
     if args.splits is None:
         args.splits = list(data)

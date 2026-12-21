@@ -68,8 +68,9 @@ def sample_patches(sample: Sample, width: int, height: int, height_factor: float
     return extract_patches(load_image(sample.image_path), sample.corners, width, height, height_factor)
 
 
-def load_own_set(root: Path) -> dict[str, list[Sample]]:
-    """root = data/own_set -> {"finetune", "val", "test"} from splits.json and raw/<game>/labels.json.
+def load_own_set(root: Path, splits: tuple[str, ...] = ("finetune", "val", "test")) -> dict[str, list[Sample]]:
+    """root = data/own_set -> {split: samples} for the requested splits (finetune, val, test), from splits.json and
+    raw/<game>/labels.json. Splits not requested are not read at all.
 
     Photos marked skip are left out; a non-skipped photo without corners raises ValueError (label it first).
     Corners in labels.json are already a1, h1, h8, a8 in full-res px.
@@ -77,11 +78,11 @@ def load_own_set(root: Path) -> dict[str, list[Sample]]:
     from chess_solver.position import fen_to_labels  # local: keeps the module's top imports unchanged
 
     root = Path(root)
-    splits = json.loads((root / "splits.json").read_text(encoding="utf-8"))
+    games = json.loads((root / "splits.json").read_text(encoding="utf-8"))
     out = {}
-    for split in ("finetune", "val", "test"):
+    for split in splits:
         out[split] = []
-        for game in splits.get(split, []):
+        for game in games.get(split, []):
             game_dir = root / "raw" / game
             for e in json.loads((game_dir / "labels.json").read_text(encoding="utf-8")):
                 if e.get("skip"):

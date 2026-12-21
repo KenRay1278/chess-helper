@@ -52,8 +52,8 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - Models: `models/resnet18_finetuned.pt`, `models/hog_svm_finetuned.joblib`.
 
 - [x] **Step 1: Tests:** `test_load_own_set_tmp` (tiny synthetic own-set folder in `tmp_path` with 2 games → correct split sizes, labels from FEN, skipped photos excluded).
-- [ ] **Step 2:** Implement loader + patch building ✅ (2026-12-21); build own patches at the chosen height factor (waits for 6.3 `splits.json`).
-- [ ] **Step 3: "Before" numbers (val only):** P4 CNN and P3 HOG+SVM on own **val** → experiment `p6_before_val`.
+- [ ] **Step 2:** Implement loader + patch building ✅ (2026-12-21); own **val** patches built 2026-12-21 (`data/patches/own_hf0.5/`, 31 boards, 1,984 patches); finetune patches wait for g01–g04 labels.
+- [x] **Step 3: "Before" numbers (val only):** P4 CNN and P3 HOG+SVM on own **val** → experiment `p6_before_val`.
 - [ ] **Step 4:** `scripts/finetune.py --model cnn|hog_svm`: training data = ChessReD2K train + own finetune split. CNN starts from `models/resnet18_chessred.pt` with a lower learning rate (start 1e-4, ~5 epochs) and own-set patches oversampled (fraction per batch chosen on own val, try at most 2 values). Checkpoint selected by **own val** macro-F1. HOG+SVM retrained on the same mixture with P3's hyperparameters (C may be re-checked on own val). Both report own val and ChessReD2K val. Experiments `p6_finetune_cnn_val`, `p6_finetune_hog_val`.
 - [ ] **Step 5:** Set `classifier.cnn_path` / `hog_svm_path` in `config.yaml` to the fine-tuned models; check the app on the phone with the real board (Ken). Commit `exp: own-set fine-tuning`; push.
 
@@ -63,7 +63,7 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - Labelling tool on 3 ChessReD2K **train** images (fake game folder, FENs from the ChessReD labels), photos 1 and 3 on a 1024 px laptop viewport, photo 2 at 375×812 (phone): saved corners vs ChessReD corners, max error 0.21% / 0.40% / 0.23% of the board diagonal (≤ 10 px), mostly from click rounding.
 - Photos per game / split counts:
 - Test freeze hashes recorded: yes / no
-- Own val before → after fine-tuning (CNN, HOG+SVM): macro-F1 · complete-board acc:
+- Own val before → after fine-tuning (CNN, HOG+SVM): macro-F1 · complete-board acc: **before** (2026-12-21, g05 = 31 boards, `results/p6_before_val`, `scripts/eval_patches.py`): CNN square acc 0.612, macro-F1 0.258, complete boards 0/31, 24.8 errors/board; HOG+SVM acc 0.534, macro-F1 0.148, 0/31, 29.8 errors/board. CNN finds occupied squares (98.6% of pieces found, 100% of empties kept) and colour (97.8%) but not the piece type: it predicts K/k for most pieces (285 K, 363 k predicted vs 31 each true). → after:
 - ChessReD2K val after fine-tuning (forgetting check):
 - Labelling tool pre-fill (2026-12-21, Ken's request): "Pre-fill (detector)" suggests P5 detector corners for an unlabelled photo (oriented like the previous labelled photo, "Rotate 90°" to fix), saved only on Save; `corner_source` = `manual` | `prefill_confirmed` per photo; refused for `config.yaml` `own_set.test_games`. Own-board detection check: `results/p6_own_detection_check/` (g01 27/31 correct, detector accepted as is).
 - Task 6.4 Steps 1-2 code (2026-12-21): `datasets.load_own_set` (non-skipped photo without corners raises), `build_patches.py --dataset own` → `data/patches/own_hf{hf}/`. Tests on synthetic tmp_path data: `test_load_own_set_tmp` (in `tests/test_own_set.py`, since `test_datasets.py` is all `@data`), `test_build_split_own_set`; full suite 159 passed. Not yet run on real own photos.

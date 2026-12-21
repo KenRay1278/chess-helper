@@ -139,10 +139,12 @@ def test_load_own_set_tmp(tmp_path):
     assert np.array_equal(s.labels, fen_to_labels(e4)) and s.corners.dtype == np.float32
     assert s.corners.shape == (4, 2)
 
+    assert list(load_own_set(tmp_path, ("test",))) == ["test"]
     games["g01"][1]["skip"] = False  # unlabelled, not skipped -> error
     (tmp_path / "raw" / "g01" / "labels.json").write_text(json.dumps(games["g01"]))
     with pytest.raises(ValueError, match="b.jpg"):
         load_own_set(tmp_path)
+    assert len(load_own_set(tmp_path, ("test",))["test"]) == 1  # unrequested splits are not read
 
 
 TLBR = np.array([[60, 40], [340, 40], [340, 260], [60, 260]], np.float32)
