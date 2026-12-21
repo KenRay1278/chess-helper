@@ -104,6 +104,7 @@ def test_label_tool_saves_corners(tmp_path, monkeypatch):
     assert not at.exception
     saved = json.loads((game / "labels.json").read_text())
     assert saved[0]["corners"] == [[50.0, 250.0], [350.0, 250.0], [350.0, 50.0], [50.0, 50.0]]
+    assert saved[0]["corner_source"] == "manual"
     assert saved[1]["corners"] is None
     assert at.session_state["idx"] == 1  # moved on to the next unlabelled photo
     next(b for b in at.button if b.label == "Mark skip").click().run()
@@ -142,3 +143,55 @@ def test_load_own_set_tmp(tmp_path):
     (tmp_path / "raw" / "g01" / "labels.json").write_text(json.dumps(games["g01"]))
     with pytest.raises(ValueError, match="b.jpg"):
         load_own_set(tmp_path)
+
+
+TLBR = np.array([[60, 40], [340, 40], [340, 260], [60, 260]], np.float32)
+
+
+def _tool(tmp_path, monkeypatch, game_name, calls):
+    """Labelling tool on a 2-photo fake game with a fake detector that records its calls."""
+    from streamlit.testing.v1 import AppTest
+
+    import chess_solver.detect_board as db
+
+    def fake_detect(image, *a, **k):
+        calls.append(image.shape)
+        return db.Detection(TLBR.copy(), 1.0)
+
+    monkeypatch.setattr(db, "detect_board", fake_detect)
+    game = tmp_path / game_name
+    game.mkdir()
+    for f in ("a.jpg", "b.jpg"):
+        Image.new("RGB", (400, 300), (120, 120, 120)).save(game / f)
+    fens = photo_fens(PGN, 2)
+    (game / "labels.json").write_text(json.dumps(
+        [{"file": f, "ply": i, "fen": fens[i], "corners": None, "skip": False} for i, f in enumerate(["a.jpg", "b.jpg"])]))
+    monkeypatch.setattr(sys, "argv", ["label_own_set.py", "--game", str(game)])
+    return game, AppTest.from_file(str(ROOT / "scripts" / "label_own_set.py"), default_timeout=30).run()
+
+
+def test_label_tool_prefill_needs_save_and_records_source(tmp_path, monkeypatch):
+    from chess_solver.geometry import orient_corners
+
+    calls = []
+    game, at = _tool(tmp_path, monkeypatch, "g01", calls)
+    next(b for b in at.button if b.label == "Pre-fill (detector)").click().run()
+    assert not at.exception and len(calls) == 1
+    assert json.loads((game / "labels.json").read_text())[0]["corners"] is None  # suggestion only, not saved
+    next(b for b in at.button if b.label == "Save").click().run()
+    saved = json.loads((game / "labels.json").read_text())[0]
+    assert saved["corner_source"] == "prefill_confirmed"
+    assert np.allclose(saved["corners"], orient_corners(TLBR, 0), atol=0.05)
+
+
+def test_label_tool_refuses_prefill_for_test_game(tmp_path, monkeypatch):
+    from chess_solver.config import load_config
+
+    test_game = load_config()["own_set"]["test_games"][0]
+    calls = []
+    _, at = _tool(tmp_path, monkeypatch, test_game, calls)
+    btn = next(b for b in at.button if b.label == "Pre-fill (detector)")
+    assert btn.disabled
+    with pytest.raises(Exception, match="disabled"):  # a user cannot press it
+        btn.click()
+    assert not at.exception and calls == [] and not at.session_state["taps"]

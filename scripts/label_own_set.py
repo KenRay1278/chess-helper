@@ -4,6 +4,9 @@ Run: streamlit run scripts/label_own_set.py --server.address 0.0.0.0 -- --game d
 Per photo: tap a1, h1, h8, a8 (each corner is tapped twice: roughly on the photo, then exactly on a zoomed crop),
 check the outline and the expected piece letters, then Save. Corners are full-resolution pixels of the upright photo
 (after EXIF rotation, as chess_solver.imageio.load_image returns it), written to the game's labels.json.
+"Pre-fill (detector)" proposes the P5 detector's corners for an unlabelled photo; they are saved only when Ken checks
+and presses Save. Each saved photo records "corner_source": "manual" or "prefill_confirmed". Pre-fill is refused for
+the own test games (config.yaml own_set.test_games).
 """
 import argparse
 import json
@@ -20,6 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 import board_diagram  # noqa: E402
 
 from chess_solver import geometry, overlay  # noqa: E402
+from chess_solver.config import load_config  # noqa: E402
+from chess_solver.detect_board import detect_board  # noqa: E402
 from chess_solver.imageio import load_image  # noqa: E402
 from chess_solver.position import CLASSES, fen_to_labels  # noqa: E402
 
@@ -35,6 +40,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--game", type=Path, required=True)
 GAME = ap.parse_args(sys.argv[1:]).game
 LABELS = GAME / "labels.json"
+CFG = load_config()
+PREFILL_ALLOWED = GAME.name not in CFG["own_set"]["test_games"]
 
 st.set_page_config(page_title=f"Label {GAME.name}", page_icon="♞", layout="centered")
 ss = st.session_state
@@ -42,7 +49,7 @@ if ss.get("game") != str(GAME):
     ss.game = str(GAME)
     ss.labels = json.loads(LABELS.read_text(encoding="utf-8"))
     ss.idx = next((i for i, e in enumerate(ss.labels) if e["corners"] is None and not e["skip"]), 0)
-    ss.taps, ss.rough, ss.redo = [], None, False
+    ss.taps, ss.rough, ss.redo, ss.source, ss.note = [], None, False, "manual", None
 labels = ss.labels
 if not labels:
     st.error(f"{LABELS} has no photos. Run scripts/own_set_prepare.py first.")
@@ -66,7 +73,7 @@ def save() -> None:
 
 def goto(i: int) -> None:
     ss.idx = i % len(labels)
-    ss.taps, ss.rough, ss.redo = [], None, False
+    ss.taps, ss.rough, ss.redo, ss.source, ss.note = [], None, False, "manual", None
 
 
 def next_unlabelled() -> None:
@@ -82,6 +89,23 @@ def new_click(value: dict | None, key: str) -> dict | None:
         ss[f"_t_{key}"] = value.get("unix_time")
         return value
     return None
+
+
+def prefill(img: np.ndarray, prev_corners: list | None) -> None:
+    """Detector corners -> ss.taps as a suggestion (never saved here). Orientation: the one closest to the previous
+    labelled photo's corners (camera mostly unmoved), else White at the bottom; "Rotate" fixes the rest."""
+    if not PREFILL_ALLOWED:  # the button is disabled too; this guards any other path
+        ss.note = f"{GAME.name} is a test game: no pre-fill, tap the corners."
+        return
+    tlbr = detect_board(img, CFG["detection"]["max_side"], CFG["detection"]["min_confidence"]).corners_tlbr
+    if tlbr is None:
+        ss.note = "The detector found no board here: tap the corners."
+        return
+    ref = None if prev_corners is None else np.array(prev_corners, np.float32)
+    k = 0 if ref is None else min(
+        range(4), key=lambda k: np.linalg.norm(geometry.orient_corners(tlbr, k) - ref, axis=1).sum())
+    ss.taps = [tuple(map(float, p)) for p in geometry.orient_corners(tlbr, k)]
+    ss.rough, ss.source, ss.note = None, "prefill", None
 
 
 def check_view(prev: np.ndarray, corners_prev: np.ndarray, board: np.ndarray) -> np.ndarray:
@@ -140,6 +164,9 @@ with col_diag:
 
 with col_photo:
     if shown is not None:
+        if ss.source == "prefill" and ss.taps:
+            st.info("Detector suggestion, not saved. Check the grid and letters, then **Save** to confirm, "
+                    "**Rotate** if the letters are turned, or **Redo corners** to tap them yourself.")
         st.caption("Check: the grid must sit on the squares and every letter on its piece "
                    "(white disc = White piece, black disc = Black piece)." + ("" if ss.taps else " ✔ saved"))
         st.image(check_view(prev, shown / scale, board), width="stretch")
@@ -176,7 +203,18 @@ with col_photo:
             st.rerun()
 
 with col_photo:  # action buttons right under the photo, also on a phone
-    prev_corners = next((labels[j]["corners"] for j in range(ss.idx - 1, -1, -1) if labels[j]["corners"]), None)
+    prev_entry = next((labels[j] for j in range(ss.idx - 1, -1, -1) if labels[j]["corners"]), None)
+    prev_corners = prev_entry["corners"] if prev_entry else None
+    if ss.note:
+        st.warning(ss.note)
+    if entry["corners"] is None and not ss.taps:
+        st.button("Pre-fill (detector)", disabled=not PREFILL_ALLOWED, on_click=prefill, args=(img, prev_corners),
+                  width="stretch", help="Detector suggestion to check; never saved without Save." if PREFILL_ALLOWED
+                  else f"Refused: {GAME.name} is an own test game.")
+    if ss.source == "prefill" and len(ss.taps) == 4:
+        if st.button("Rotate 90°", width="stretch", help="Same outline, board labels turned by 90°."):
+            ss.taps = ss.taps[1:] + ss.taps[:1]  # orient_corners(tlbr, k + 1)
+            st.rerun()
     b1, b2 = st.columns(2)
     b3, b4 = st.columns(2)
     if b1.button("Save", type="primary", disabled=len(ss.taps) != 4, width="stretch"):
@@ -184,15 +222,17 @@ with col_photo:  # action buttons right under the photo, also on a phone
             st.error("These 4 taps don't form a board shape. Redo.")
         else:
             entry["corners"] = [[round(float(x), 1), round(float(y), 1)] for x, y in ss.taps]
+            entry["corner_source"] = "prefill_confirmed" if ss.source == "prefill" else "manual"
             save()
             next_unlabelled()
             st.rerun()
     if b2.button("Redo corners", disabled=not (ss.taps or entry["corners"] or ss.rough), width="stretch"):
-        ss.taps, ss.rough, ss.redo = [], None, True  # saved corners stay in labels.json until the new ones are saved
+        ss.taps, ss.rough, ss.redo, ss.source = [], None, True, "manual"  # saved corners stay in labels.json until the new ones are saved
         st.rerun()
     if b3.button("Copy previous", disabled=prev_corners is None, width="stretch",
                  help="Corners of the last labelled photo before this one (camera not moved). Check, then Save."):
         ss.taps, ss.rough = [tuple(p) for p in prev_corners], None
+        ss.source = "prefill" if prev_entry.get("corner_source") == "prefill_confirmed" else "manual"
         st.rerun()
     if b4.button("Mark skip", width="stretch", help="Bad photo (blurry, hand in frame, wrong position)."):
         entry["skip"] = True

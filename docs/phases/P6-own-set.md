@@ -65,4 +65,5 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - Test freeze hashes recorded: yes / no
 - Own val before → after fine-tuning (CNN, HOG+SVM): macro-F1 · complete-board acc:
 - ChessReD2K val after fine-tuning (forgetting check):
+- Labelling tool pre-fill (2026-12-21, Ken's request): "Pre-fill (detector)" suggests P5 detector corners for an unlabelled photo (oriented like the previous labelled photo, "Rotate 90°" to fix), saved only on Save; `corner_source` = `manual` | `prefill_confirmed` per photo; refused for `config.yaml` `own_set.test_games`. Own-board detection check: `results/p6_own_detection_check/` (g01 27/31 correct, detector accepted as is).
 - Task 6.4 Steps 1-2 code (2026-12-21): `datasets.load_own_set` (non-skipped photo without corners raises), `build_patches.py --dataset own` → `data/patches/own_hf{hf}/`. Tests on synthetic tmp_path data: `test_load_own_set_tmp` (in `tests/test_own_set.py`, since `test_datasets.py` is all `@data`), `test_build_split_own_set`; full suite 159 passed. Not yet run on real own photos.
