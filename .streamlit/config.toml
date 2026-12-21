@@ -1,0 +1,12 @@
+[theme]
+base = "light"
+primaryColor = "#2f6fb3"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f3f6"
+textColor = "#1b1f24"
+
+[client]
+toolbarMode = "viewer"  # hide the Deploy button and developer menu
+
+[server]
+maxUploadSize = 50  # MB: phone photos are 2-8 MB

@@ -40,7 +40,7 @@ def test_app_starts_on_scan_step():
     at = AppTest.from_file(APP, default_timeout=30).run()
     assert not at.exception
     assert at.title[0].value.endswith("AR Chess Assistant")
-    assert "**Scan**" in at.caption[0].value
+    assert "**1\\. Upload**" in at.caption[0].value
 
 
 def test_review_valid_position_enables_analyse():

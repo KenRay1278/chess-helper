@@ -30,11 +30,15 @@ PIECE_LABELS = {
     "empty": "Empty", "P": "♙ P", "N": "♘ N", "B": "♗ B", "R": "♖ R", "Q": "♕ Q", "K": "♔ K",
     "p": "♟ p", "n": "♞ n", "b": "♝ b", "r": "♜ r", "q": "♛ q", "k": "♚ k",
 }
-STEPS = ["Scan", "Corners", "Orientation", "Review", "Result"]
+# internal step -> header shown to the user (Corners and Orientation are both "Board")
+STEP_HEADERS = {"Scan": "Upload", "Corners": "Board", "Orientation": "Board", "Review": "Review", "Result": "Best move"}
+IMAGE_MAX_H = 470  # on-screen photo height (px): a portrait photo and its buttons fit one laptop screen
 CLASSIFIERS = {"cnn": "ResNet-18 (CNN)", "hog_svm": "HOG + SVM"}
 UNCERTAIN_BELOW = 0.6  # max class probability under this -> square tinted for checking
 
-st.set_page_config(page_title="AR Chess Assistant", page_icon="♞", layout="centered")
+st.set_page_config(page_title="AR Chess Assistant", page_icon="♞", layout="wide", initial_sidebar_state="collapsed")
+# wide layout for side-by-side columns on a laptop, capped so the page does not sprawl; columns stack on a phone
+st.html("<style>[data-testid='stMainBlockContainer']{max-width:1150px;padding-top:3rem}</style>")
 cfg = load_config()
 ss = st.session_state
 ss.setdefault("step", "Scan")
@@ -103,8 +107,9 @@ def recognise(k: int | None) -> int | None:
     ss.rec_key = (tuple(map(tuple, ss.taps)), rec.k, name)
     set_labels(rec.labels, reset_castling=True)
     ss.uncertain = set(np.flatnonzero(rec.proba.max(axis=1) < UNCERTAIN_BELOW).tolist())
-    ss.rec_info = (f"Recognised with {CLASSIFIERS[name]} in {rec.timings['total']:.2f} s. "
-                   f"{len(ss.uncertain)} uncertain square(s) are tinted red: check them.")
+    ss.rec_info = (f"Recognised with {CLASSIFIERS[name]} in {rec.timings['total']:.2f} s. " +
+                   (f"{len(ss.uncertain)} uncertain square{'s are' if len(ss.uncertain) > 1 else ' is'} tinted red: "
+                   "check them." if ss.uncertain else "No uncertain squares."))
     return rec.k
 
 
@@ -136,6 +141,11 @@ def corners_full() -> np.ndarray:
     return geometry.orient_corners(geometry.order_corners(np.array(ss.taps, np.float32)), ss.k)
 
 
+def shown_width(img: np.ndarray) -> int:
+    """Display width (px) that keeps the photo at most IMAGE_MAX_H tall (never wider than the image)."""
+    return min(img.shape[1], round(img.shape[1] * IMAGE_MAX_H / img.shape[0]))
+
+
 def new_click(value: dict | None, key: str) -> dict | None:
     """The component keeps returning its last click across reruns; only report a click once."""
     if value and value.get("unix_time") != ss.get(f"_t_{key}"):
@@ -146,12 +156,15 @@ def new_click(value: dict | None, key: str) -> dict | None:
 
 # ---------- page ----------
 st.title("♞ AR Chess Assistant")
-st.sidebar.radio("Classifier", list(CLASSIFIERS), format_func=CLASSIFIERS.get, key="clf_name",
+st.sidebar.radio("Piece classifier", list(CLASSIFIERS), format_func=CLASSIFIERS.get, key="clf_name",
                  index=list(CLASSIFIERS).index(cfg["classifier"]["default"]))
-st.caption(" → ".join(f"**{s}**" if s == ss.step else s for s in STEPS))
+st.caption("Photo of a real chessboard → recognised position → best move drawn on the board.  \n"
+           + "  →  ".join(f"**{i}\\. {h}**" if h == STEP_HEADERS[ss.step] else f"{i}\\. {h}"
+                          for i, h in enumerate(dict.fromkeys(STEP_HEADERS.values()), 1)))
 
 if ss.step == "Scan":
-    st.write("Take or choose a photo of the chessboard. The whole board should be visible.")
+    st.subheader("Upload a photo")
+    st.write("Take or choose a photo of the chessboard: the whole board in frame, no hands over it.")
     up = st.file_uploader("Board photo", type=["jpg", "jpeg", "png"])
     if up is not None:
         try:
@@ -173,20 +186,24 @@ if ss.step == "Scan":
             st.rerun()
 
 elif ss.step == "Corners" and ss.get("auto"):
-    st.write(f"Board found automatically ({ss.det_conf:.0%} of the grid lines matched). Check that the outline "
-             "and grid sit on the 8×8 squares.")
-    st.image(overlay.draw_board_outline(ss.preview, corners_full() / ss.scale), width="stretch")
-    c1, c2, c3 = st.columns(3)
-    c1.button("New photo", on_click=reset, width="stretch")
-    if c2.button("Adjust corners", width="stretch"):
-        ss.auto, ss.taps, ss.det_msg = False, [], None
-        st.rerun()
-    c3.button("Looks right", type="primary", on_click=go, args=("Orientation",), width="stretch")
+    left, right = st.columns([3, 2], gap="large")
+    left.image(overlay.draw_board_outline(ss.preview, corners_full() / ss.scale), width=shown_width(ss.preview))
+    with right:
+        st.subheader("Check the board")
+        st.write("Board found automatically. Check that the outline and grid sit on the 8×8 squares.")
+        st.button("Looks right", type="primary", on_click=go, args=("Orientation",), width="stretch")
+        if st.button("Adjust corners", width="stretch"):
+            ss.auto, ss.taps, ss.det_msg = False, [], None
+            st.rerun()
+        st.button("New photo", on_click=reset, width="stretch")
 
 elif ss.step == "Corners":
-    if ss.get("det_msg"):
-        st.warning(ss.det_msg)
-    st.write(f"Tap the **4 corners** of the playing area (any order). {len(ss.taps)}/4 tapped.")
+    left, right = st.columns([3, 2], gap="large")
+    with right:
+        st.subheader("Mark the board")
+        if ss.get("det_msg"):
+            st.warning(ss.det_msg)
+        st.write(f"Tap the **4 corners** of the playing area (any order). {len(ss.taps)}/4 tapped.")
     disp = ss.preview.copy()
     r = max(4, disp.shape[1] // 120)
     for i, (x, y) in enumerate(ss.taps):
@@ -197,13 +214,18 @@ elif ss.step == "Corners":
     if len(ss.taps) == 4:
         quad = (geometry.order_corners(np.array(ss.taps, np.float32)) / ss.scale).round().astype(np.int32)
         cv2.polylines(disp, [quad.reshape(-1, 1, 2)], True, (0, 200, 255), max(1, r // 3), cv2.LINE_AA)
-    click = new_click(streamlit_image_coordinates(disp, width="stretch", key="corner_img", image_format="JPEG"),
-                      "corner_img")
+    with left:
+        click = new_click(streamlit_image_coordinates(disp, width="stretch", key="corner_img", image_format="JPEG"),
+                          "corner_img")
     if click and len(ss.taps) < 4:
         f = ss.preview.shape[1] / click["width"] * ss.scale
         ss.taps.append((click["x"] * f, click["y"] * f))
         st.rerun()
-    c1, c2, c3, c4 = st.columns(4)
+    quad_ok = len(ss.taps) == 4 and geometry.is_valid_quad(np.array(ss.taps, np.float32))
+    right.button("Next", type="primary", disabled=not quad_ok, on_click=go, args=("Orientation",), width="stretch")
+    if len(ss.taps) == 4 and not quad_ok:
+        right.warning("These 4 points don't form a board shape (taps too close or in a line). Undo and re-tap.")
+    c1, c2, c3 = right.columns(3)
     if c1.button("Undo", disabled=not ss.taps, width="stretch"):
         ss.taps.pop()
         st.rerun()
@@ -211,71 +233,74 @@ elif ss.step == "Corners":
         ss.taps = []
         st.rerun()
     c3.button("New photo", on_click=reset, width="stretch")
-    quad_ok = len(ss.taps) == 4 and geometry.is_valid_quad(np.array(ss.taps, np.float32))
-    c4.button("Next", type="primary", disabled=not quad_ok, on_click=go, args=("Orientation",),
-              width="stretch")
-    if len(ss.taps) == 4 and not quad_ok:
-        st.warning("These 4 points don't form a board shape (taps too close or in a line). Undo and re-tap.")
 
 elif ss.step == "Orientation":
-    st.write("Where is **White's side** of the board in the photo? Check that the red **a1** mark sits on "
-             "White's left-hand corner.")
-    if "orient" not in ss:  # stable widget key: an `index=` that changes every run would drop clicks
-        ss.orient = ORIENTATIONS[ss.get("k", 0)]
-    if ss.get("k_guessed"):
-        st.caption("Preselected from the recognised pieces (White's pawns and pieces nearest to White's side).")
-    ss.k = ORIENTATIONS.index(st.radio("White's side", ORIENTATIONS, horizontal=True, key="orient"))
-    corners = corners_full()
-    st.image(overlay.draw_board_outline(ss.preview, corners / ss.scale), width="stretch")
-    with st.expander("Top-down view (White at the bottom)"):
-        st.image(geometry.rectify_board(ss.image, corners, square_px=60), width="stretch")
-    c1, c2 = st.columns(2)
-    c1.button("Back", on_click=go, args=("Corners",), width="stretch")
-    c2.button("Next", type="primary", on_click=to_review, width="stretch")
+    left, right = st.columns([3, 2], gap="large")
+    with right:
+        st.subheader("Which side is White?")
+        st.write("Check that the red **a1** mark sits on White's left-hand corner.")
+        if "orient" not in ss:  # stable widget key: an `index=` that changes every run would drop clicks
+            ss.orient = ORIENTATIONS[ss.get("k", 0)]
+        if ss.get("k_guessed"):
+            st.caption("Preselected from the recognised pieces (White's pawns and pieces nearest to White's side).")
+        ss.k = ORIENTATIONS.index(st.radio("White's side", ORIENTATIONS, key="orient"))
+        corners = corners_full()
+        c1, c2 = st.columns(2)
+        c1.button("Back", on_click=go, args=("Corners",), width="stretch")
+        c2.button("Next", type="primary", on_click=to_review, width="stretch")
+        with st.expander("Top-down view (White at the bottom)"):
+            st.image(geometry.rectify_board(ss.image, corners, square_px=60), width="stretch")
+    left.image(overlay.draw_board_outline(ss.preview, corners / ss.scale), width=shown_width(ss.preview))
 
 elif ss.step == "Review":
-    st.write("Check the position: pick a piece, then tap squares to fix them (White is at the bottom).")
+    st.subheader("Review the position")
+    st.write("Pick a piece, then tap squares to fix them (White is at the bottom).")
     if ss.get("rec_info"):
         st.caption(ss.rec_info)
-    piece = st.radio("Piece", CLASSES, format_func=PIECE_LABELS.get, horizontal=True, key="piece")
-    click = new_click(
-        streamlit_image_coordinates(board_diagram.render(ss.labels, DIAGRAM_PX, uncertain=ss.get("uncertain")),
-                                    width="stretch", key="diagram"),
-        "diagram",
-    )
-    if click:
-        sq = board_diagram.square_at(int(click["x"] * DIAGRAM_PX / click["width"]),
-                                     int(click["y"] * DIAGRAM_PX / click["height"]), DIAGRAM_PX)
-        if sq is not None:
-            labels = ss.labels.copy()
-            labels[sq] = CLASSES.index(piece)
-            ss.get("uncertain", set()).discard(sq)  # the user has checked this square
-            set_labels(labels)
-            st.rerun()
-    c1, c2 = st.columns(2)
-    c1.button("Empty board", on_click=set_labels, args=(np.zeros(64, np.int64), True), width="stretch")
-    c2.button("Starting position", on_click=set_labels, args=(fen_to_labels(chess.STARTING_FEN), True),
-              width="stretch")
-    st.text_input("FEN (piece placement)", key="fen_text", on_change=on_fen_edit,
-                  help="Only the piece placement is used; set side to move and castling below.")
-    if ss.get("fen_error"):
-        st.error(ss.fen_error)
-    white_to_move = st.radio("Side to move", ["White", "Black"], horizontal=True, key="side") == "White"
-    st.write("Castling rights")
-    cols = st.columns(4)
-    names = {"K": "White O-O", "Q": "White O-O-O", "k": "Black O-O", "q": "Black O-O-O"}
-    for col, r in zip(cols, "KQkq"):
-        col.checkbox(names[r], key=f"castle_{r}")
-    castling = "".join(r for r in "KQkq" if ss[f"castle_{r}"]) or "-"
-    board = build_board(ss.labels, white_to_move, castling)
-    problems = validate(board)
-    for p in problems:
-        st.error(p)
-    ss.fen = board.fen()
-    c1, c2 = st.columns(2)
-    c1.button("Back", on_click=go, args=("Orientation",), width="stretch")
-    c2.button("Analyse", type="primary", disabled=bool(problems), on_click=go, args=("Result",),
-              width="stretch")
+    # above the columns: on a phone the picker stays right above the diagram it is used with
+    piece = st.radio("Piece to place", CLASSES, format_func=PIECE_LABELS.get, horizontal=True, key="piece")
+    left, right = st.columns([3, 5], gap="large")
+    with left:
+        click = new_click(
+            streamlit_image_coordinates(board_diagram.render(ss.labels, DIAGRAM_PX, uncertain=ss.get("uncertain")),
+                                        width="stretch", key="diagram"),
+            "diagram",
+        )
+    with right:
+        if click:
+            sq = board_diagram.square_at(int(click["x"] * DIAGRAM_PX / click["width"]),
+                                         int(click["y"] * DIAGRAM_PX / click["height"]), DIAGRAM_PX)
+            if sq is not None:
+                labels = ss.labels.copy()
+                labels[sq] = CLASSES.index(piece)
+                ss.get("uncertain", set()).discard(sq)  # the user has checked this square
+                set_labels(labels)
+                st.rerun()
+        c1, c2 = st.columns(2)
+        c1.button("Empty board", on_click=set_labels, args=(np.zeros(64, np.int64), True), width="stretch")
+        c2.button("Starting position", on_click=set_labels, args=(fen_to_labels(chess.STARTING_FEN), True),
+                  width="stretch")
+        with st.expander("Edit as FEN", expanded=bool(ss.get("fen_error"))):
+            st.text_input("FEN (piece placement)", key="fen_text", on_change=on_fen_edit,
+                          help="Only the piece placement is used; set side to move and castling below.")
+            if ss.get("fen_error"):
+                st.error(ss.fen_error)
+        white_to_move = st.radio("Side to move", ["White", "Black"], horizontal=True, key="side") == "White"
+        st.write("Castling rights")
+        cols = st.columns(4)
+        names = {"K": "White O-O", "Q": "White O-O-O", "k": "Black O-O", "q": "Black O-O-O"}
+        for col, r in zip(cols, "KQkq"):
+            col.checkbox(names[r], key=f"castle_{r}")
+        castling = "".join(r for r in "KQkq" if ss[f"castle_{r}"]) or "-"
+        board = build_board(ss.labels, white_to_move, castling)
+        problems = validate(board)
+        for p in problems:
+            st.error(p)
+        ss.fen = board.fen()
+        c1, c2 = st.columns(2)
+        c1.button("Back", on_click=go, args=("Orientation",), width="stretch")
+        c2.button("Analyse", type="primary", disabled=bool(problems), on_click=go, args=("Result",),
+                  width="stretch")
 
 elif ss.step == "Result":
     # cache per FEN: reruns must not call the (rate-limited) API again
@@ -286,23 +311,28 @@ elif ss.step == "Result":
             except EngineError as e:
                 ss.result = (ss.fen, None, str(e))
     _, res, err = ss.result
+    left, right = st.columns([3, 2], gap="large")
+    with right:
+        st.subheader("Best move")
+        if err:
+            st.error(err)
+        else:
+            # only the local engine's sign convention is known (White's view); don't claim one for the API
+            view = " (White's view)" if res.source == "local" else ""
+            score = f"forced mate in {abs(res.mate)}" if res.mate is not None else (
+                f"{res.eval_cp / 100:+.2f}{view}" if res.eval_cp is not None else "n/a")
+            mover = "White" if chess.Board(ss.fen).turn == chess.WHITE else "Black"
+            st.success(f"**{mover} plays {res.san}** ({res.uci})")
+            st.caption(f"Evaluation: {score} · engine: {res.source} · {res.seconds:.1f} s")
+        st.button("New photo", type="primary", on_click=reset, width="stretch")
+        st.button("Edit position", on_click=go, args=("Review",), width="stretch")
+        if err and st.button("Retry", width="stretch"):
+            ss.pop("result", None)
+            st.rerun()
+        with st.expander("Position (FEN)"):
+            st.code(ss.fen, language=None)
     if err:
-        st.error(err)
-        st.image(overlay.draw_board_outline(ss.preview, corners_full() / ss.scale), width="stretch")
+        left.image(overlay.draw_board_outline(ss.preview, corners_full() / ss.scale), width=shown_width(ss.preview))
     else:
         H = geometry.plane_to_image_homography(corners_full() / ss.scale)
-        st.image(overlay.draw_move_arrow(ss.preview, H, res.uci), width="stretch")
-        # only the local engine's sign convention is known (White's view); don't claim one for the API
-        view = " (White's view)" if res.source == "local" else ""
-        score = f"forced mate in {abs(res.mate)}" if res.mate is not None else (
-            f"{res.eval_cp / 100:+.2f}{view}" if res.eval_cp is not None else "n/a")
-        mover = "White" if chess.Board(ss.fen).turn == chess.WHITE else "Black"
-        st.success(f"**{mover} plays {res.san}** ({res.uci})")
-        st.caption(f"Evaluation: {score} · engine: {res.source} · {res.seconds:.1f} s")
-        st.code(ss.fen, language=None)
-    c1, c2, c3 = st.columns(3)
-    if c1.button("Retry", disabled=not err, width="stretch"):
-        ss.pop("result", None)
-        st.rerun()
-    c2.button("Edit position", on_click=go, args=("Review",), width="stretch")
-    c3.button("Scan again", type="primary", on_click=reset, width="stretch")
+        left.image(overlay.draw_move_arrow(ss.preview, H, res.uci), width=shown_width(ss.preview))
