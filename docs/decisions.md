@@ -156,3 +156,9 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 - **Amended (Ken, 2026-12-22, later the same day):** P7 becomes the finalisation phase and absorbs P8. P8 = README + a small UI polish of `app/streamlit_app.py` only (layout, spacing, max width, title, step headers Upload → Board → Review → Best move, wording, hiding debug clutter, light theme in `.streamlit/config.toml`), done inside P7 for the demo screen recording on a laptop browser. No changes to recognition, detection, engine or anything that affects numbers; no new features; the phone flow must keep working. Order in P7: evaluation → story check → UI polish (before/after screenshots, Ken's OK before committing) → README → finish.
 - **P7 rule (Ken, 2026-12-22):** test splits are opened once; no tuning or reruns after seeing test numbers. Anything that looks wrong is reported, not fixed (this replaces the phase file's "fix the bug and rerun").
 - P6 closed 2026-12-22. Its last step, the phone check with the real board using the fine-tuned models, is done by Ken during P7 and does not block it.
+
+## P7 close (2026-12-22, Ken)
+- **Model weights released:** `resnet18_finetuned.pt` and `hog_svm_finetuned.joblib` attached to GitHub Release v1.0 (public repo), licensed CC BY-NC-SA 4.0 because they are trained on ChessReD; stated in the README and the release notes. The ChessReD-only models are not released (retrain with the scripts).
+- Own-test gallery images (`results/final/gallery/`) are built from own photos and stay local (gitignored), like the P6 contact sheets.
+- P7 and P8 closed: P8 merged into P7 (README + UI polish). The clean-clone check (P8 Task 8.3) was not done.
+
