@@ -162,3 +162,4 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 - Own-test gallery images (`results/final/gallery/`) are built from own photos and stay local (gitignored), like the P6 contact sheets.
 - P7 and P8 closed: P8 merged into P7 (README + UI polish). The clean-clone check (P8 Task 8.3) was not done.
 
+- **Repo cleanup before submission (Ken, 2026-12-22):** the 55 P5 detection gallery images (`results/p5_detection_val/gallery/`, ChessReD val photos with outlines) were removed from git (kept locally) and gitignored, so no ChessReD images are redistributed, as the README states. The only images left in git are charts (`results/final/figures/`, P4 training curves). The P6 Step 2 tick was committed with this cleanup.

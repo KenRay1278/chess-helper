@@ -10,3 +10,4 @@ tools/
 .claude/settings.local.json
 results/p6_own_detection_check/sheet_*.jpg
 results/final/gallery/
+results/p5_detection_val/gallery/
