@@ -100,7 +100,7 @@ patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow v
   was again "no board found", never a wrong board. Weakest game g04 (board turned 90°, oblique, clutter): 9/30 missed.
 - The hinge gap and the printed logos did not visibly break detection.
 - **Update 2026-12-22, all of g01–g05 labelled:** 136/152 correct (89.5%). Fairest number, from the two games
-  labelled fully by hand (g01, g05): **58/62 = 93.5%**, close to ChessReD val (92.4%). For the first time **one wrong
+  where every photo was tapped by hand, no pre-fill (g01, g05): **58/62 = 93.5%**, close to ChessReD val (92.4%). For the first time **one wrong
   board was accepted** (g02 IMG_1539, one rank off); all other failures are "no board found".
 - Decision (Ken): **keep the detector as is** (time); misses fall back to manual taps.
 - Used as a labelling aid: the tool pre-fills the detector's corners, Ken confirms or retaps (g02–g04: 74 of 90

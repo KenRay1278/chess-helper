@@ -43,7 +43,7 @@ Decision (Ken, 2026-12-21): detector accepted as is, no changes (see `docs/decis
 | g05 | 31 | 31 | 31 | all manual |
 | **All** | **152** | **137 (90.1%)** | **136 (89.5%)** | |
 
-- **Unbiased estimate: g01 + g05 (labelled by hand before pre-fill existed): 58/62 = 93.5%.** Pre-fill-confirmed
+- **Unbiased estimate: g01 + g05 (every photo tapped by hand, no pre-fill used): 58/62 = 93.5%.** Pre-fill-confirmed
   labels agree with the detector by construction (74/74), and the manual labels in g02–g04 are mostly photos where the
   detector had failed (62/78 = 79.5% on all manual labels), so neither of those rates is fair alone.
 - **One wrong board accepted** (first on any data so far): g02 IMG_1539, corners off by 9.1% of the diagonal (one rank),
