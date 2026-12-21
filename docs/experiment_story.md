@@ -87,11 +87,15 @@ patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow v
 
 ## 8. Our own chessboard: collecting data (P6, 2026-12-13 → 2026-12-21)
 - To test the real use case: Ken's own magnetic folding board. 8 well-known historical games replayed and
-  photographed **after every move** (~30 moves each), one game per session with different camera height, angle,
-  side of the board and lighting. Board quirks: a hinge gap between ranks 4 and 5, printed logos on d1/e1/d8/e8, text
+  photographed **after every move** (~30 moves each). **All 8 games were shot on the same day (2026-12-20/21).**
+  Between games only the camera angle, camera height, the side of the board and the spot (table, background)
+  changed; lighting and day were the same. Board quirks: a hinge gap between ranks 4 and 5, printed logos on d1/e1/d8/e8, text
   on a1/h8.
 - Split by game: **g01–g04 fine-tune (121 photos) · g05 val (31) · g06–g08 test (frozen before any fine-tuning).**
 - Labels: the position comes from the game's move list; Ken taps the 4 corners per photo in a labelling tool.
+- **Limitation:** the test games g06–g08 share the day and the lighting conditions with the training games g01–g05
+  (the protocol had planned other days and lighting for the test games). Own-test results therefore measure new
+  games, angles and spots, not new lighting; they are likely optimistic for a different room or time of day.
 - *Source: docs/own_set_protocol.md, docs/phases/P6-own-set.md.*
 
 ## 9. Does the board detector work on our board? (P6, 2026-12-21)
