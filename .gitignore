@@ -8,3 +8,4 @@ results/**/debug/
 app/static/
 tools/
 .claude/settings.local.json
+results/p6_own_detection_check/sheet_*.jpg
