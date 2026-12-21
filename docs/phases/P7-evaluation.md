@@ -50,6 +50,17 @@ and one paragraph explaining why macro-F1 0.85 and 60% complete-board can't both
 
 - [ ] **Step 1:** Implement. **Step 2:** Run; open every figure and check labels, legends and readability. **Step 3:** Commit `docs: final figures and summary`; push.
 
+### Task 7.3: README and model weights (moved from P8 Task 8.2, 2026-12-22)
+
+**Files:** Create `README.md`, `.streamlit/config.toml` (theme, `maxUploadSize` large enough for phone photos)
+
+- [ ] **Step 1:** README sections: what it does (one screenshot of the result screen + pipeline diagram as an image or Mermaid); results highlights (link `results/summary.md`); setup (conda env, PyTorch cu128 command, `pip install -e .`); data (ChessReD download + licence, own-set note); engine (local Stockfish is the primary engine and is not in the repo: where to download it and how to set `engine.local_path`; StockfishOnline API is the fallback); reproduce (commands per phase: build patches, train HOG+SVM, train CNN, fine-tune, evaluate, make figures); run the app (command, phone access, firewall rule); project structure; credits and citations (ChessReD dataset and paper, Wölflein & Arandjelović, Dalal & Triggs, He et al., Stockfish, local and via StockfishOnline API — engine not bundled); team members.
+  - **ChessReD licence (Ken, 2026-12-12):** ChessReD is **CC BY-NC-SA 4.0** and is used for coursework only. The README and the presentation slides credit it (dataset + paper, licence named). ChessReD images are never redistributed (not in the repo, `samples/` or a release). Any released model weights trained on it carry the same CC BY-NC-SA 4.0 licence, stated in the README and in the release notes.
+- [ ] **Step 2:** Model weights: `models/` is gitignored. Ask Ken whether to attach `resnet18_finetuned.pt` and `hog_svm_finetuned.joblib` to a GitHub Release (recommended); document the download step in the README. If released, the weights are licensed CC BY-NC-SA 4.0 (trained on ChessReD); say so in the release notes and the README.
+- [ ] **Step 3:** Commit `docs: README`; push.
+
+---
+
 ## Results
 - Headline (own test, CNN fine-tuned, gt corners): per-square acc · macro-F1 · complete-board acc:
 - Headline (own test, strict):

@@ -39,9 +39,9 @@ Inputs the design implies but nothing obviously exercises; each has a test in th
 | P3 | Metrics + HOG+SVM baseline (+ choose patch height factor) | `docs/phases/P3-baseline.md` | P2 | - [x] |
 | P4 | ResNet-18 classifier, recognition pipeline, plugged into app | `docs/phases/P4-cnn.md` | P3 | - [x] |
 | P5 | Classical board detection + orientation guess, plugged into app | `docs/phases/P5-board-detection.md` | P4 | - [x] |
-| P6 | Own chess set: protocol, labelling tool, collection, fine-tuning | `docs/phases/P6-own-set.md` | P4 (tools need P1–P2) | - [ ] |
-| P7 | Final evaluation on test splits, figures, summary, gallery | `docs/phases/P7-evaluation.md` | P5, P6 | - [ ] |
-| P8 | Polish: phone UX, speed, errors, README | `docs/phases/P8-polish.md` | P7 | - [ ] |
+| P6 | Own chess set: protocol, labelling tool, collection, fine-tuning | `docs/phases/P6-own-set.md` | P4 (tools need P1–P2) | - [x] |
+| P7 | Final evaluation on test splits, figures, summary, gallery, README (Task 7.3, from P8) | `docs/phases/P7-evaluation.md` | P5, P6 | - [ ] |
+| P8 | ~~Polish: phone UX, speed, errors, README~~ cut 2026-12-22: README moved to P7 Task 7.3 | `docs/phases/P8-polish.md` | — | cut |
 
 **Parallel track (Ken):** once the chess set arrives and P6 Tasks 6.1–6.2 are done, Ken collects and labels photos (P6 Task 6.3) while Claude Code continues P4–P5.
 

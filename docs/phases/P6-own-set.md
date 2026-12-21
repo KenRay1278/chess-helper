@@ -55,7 +55,7 @@ Run: `streamlit run scripts/label_own_set.py -- --game data/own_set/raw/g01`. Fo
 - [ ] **Step 2:** Implement loader + patch building ✅ (2026-12-21); own **val** patches built 2026-12-21 (`data/patches/own_hf0.5/`, 31 boards, 1,984 patches); finetune patches wait for g01–g04 labels.
 - [x] **Step 3: "Before" numbers (val only):** P4 CNN and P3 HOG+SVM on own **val** → experiment `p6_before_val`.
 - [x] **Step 4:** (run 2026-12-22, after the test freeze) `scripts/finetune.py --model cnn|hog_svm`: training data = ChessReD2K train + own finetune split. CNN starts from `models/resnet18_chessred.pt` with a lower learning rate (start 1e-4, ~5 epochs) and own-set patches oversampled (fraction per batch chosen on own val, try at most 2 values). Checkpoint selected by **own val** macro-F1. HOG+SVM retrained on the same mixture with P3's hyperparameters (C may be re-checked on own val). Both report own val and ChessReD2K val. Experiments `p6_finetune_cnn_val`, `p6_finetune_hog_val`.
-- [ ] **Step 5:** Set `classifier.cnn_path` / `hog_svm_path` in `config.yaml` to the fine-tuned models; check the app on the phone with the real board (Ken). Commit `exp: own-set fine-tuning`; push.
+- [ ] **Step 5:** (config done 2026-12-22; phone check with the real board: Ken, during P7, not a blocker) Set `classifier.cnn_path` / `hog_svm_path` in `config.yaml` to the fine-tuned models; check the app on the phone with the real board (Ken). Commit `exp: own-set fine-tuning`; push.
 
 ## Results
 - Tasks 6.1–6.2 done 2026-12-13, before P4 (Ken's decision, see decisions). `tests/test_own_set.py`: 8 tests (the 4 planned + `read_skip`, move sheet, prepare-script rerun keeps corners/skip, labelling tool saves corners and skip via AppTest); full suite 115 passed.

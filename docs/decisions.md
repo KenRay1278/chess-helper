@@ -150,3 +150,7 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 ## P6 fine-tuning (2026-12-22) — chosen on own val (g05) only
 - CNN: start `models/resnet18_chessred.pt`, lr 1e-4, 5 epochs, own patches repeated so they are ~50% of each batch (0.25 and 0.5 tried, the phase file's limit of 2) → `models/resnet18_finetuned.pt` (own-val macro-F1 0.981, best epoch 3). HOG+SVM: P3 settings (alpha 1e-5, empty-keep 0.3), own share 0.5 → `models/hog_svm_finetuned.joblib` (0.276). C/alpha not re-checked (optional in the phase file; the HOG gap is far beyond what alpha moves).
 - `config.yaml` classifier paths now point to the fine-tuned models (app and scripts); `finetune.py --init` is pinned to the P4 model so a rerun does not start from the fine-tuned one.
+
+## Scope change: P8 cut, README into P7 (Ken, 2026-12-22)
+- P8 is reduced to the README only; no UI polish (P8 Task 8.1 dropped). The README task (P8 Task 8.2, incl. the model-weights release question) moves to P7 as Task 7.3. The clean-clone check (P8 Task 8.3) is not planned unless Ken asks.
+- P6 closed 2026-12-22. Its last step, the phone check with the real board using the fine-tuned models, is done by Ken during P7 and does not block it.

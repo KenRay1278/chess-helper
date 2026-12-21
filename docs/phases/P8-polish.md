@@ -1,5 +1,7 @@
 # P8 — Polish for the demo video and for graders
 
+> **Cut (Ken, 2026-12-22):** P8 is reduced to the README, which moved to P7 as Task 7.3. Task 8.1 (phone UX polish) is dropped. Task 8.3 (clean-clone check) is open: not done unless Ken asks. Kept below for the record.
+
 **Goal:** the app feels smooth on a phone for the demo video, and a grader can set up and run the project from the README.
 
 ---
