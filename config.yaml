@@ -1,5 +1,6 @@
 seed: 42
 paths: {chessred: data/chessred, own_set: data/own_set, patches: data/patches, models: models, results: results}
+own_set: {test_games: [g06, g07, g08]}  # frozen own test split: no detector pre-fill, no tuning, only P7
 patches: {width: 64, height: 128, height_factor: 0.5}   # chosen in P3 on val (HOG+SVM sweep, docs/decisions.md)
 detection: {max_side: 1000, min_confidence: 0.5}  # min_confidence: share of the 81 lattice points supported
 engine: {api_url: "https://stockfish.online/api/s/v2.php", depth: 13, timeout_s: 10, local_path: tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe, local_time_s: 1.0}

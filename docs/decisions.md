@@ -129,3 +129,9 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
 - **App**: Scan runs detection and the orientation guess; the user sees outline + grid + a1 and chooses "Looks right" or "Adjust corners" (manual taps). On failure: a message and manual taps.
 - **Own board (Ken's notes: hinge gap, printed logos)**: not handled yet. Waiting for Ken's description and own-board photos (no own-set photos exist yet); the P5 own-board check is open.
 - **P5 closed without the own-board check (Ken, 2026-12-20).** The phone check and detection on Ken's board (hinge gap, printed logos) are done once own-set photos exist: P6 Step 5 (phone, real board) and P7 (evaluation). If detection fails there, the manual corner taps remain the fallback.
+
+## P6: detector on Ken's board (2026-12-21, Ken)
+- **No detector changes; the P5 detector is accepted as is on the own board. Reason: time.** Misses fall back to manual corner taps in the app.
+- Evidence (`results/p6_own_detection_check/`, `scripts/eval_own_detection.py`, games g01–g05 only): corners returned on 137/152 photos (90.1%); on g01, fully hand-labelled, 27/31 correct (87.1%), median corner error 0.96% of the diagonal. Every g01 failure is "no corners returned", none a wrong board. Weakest game g04 (90° turned, oblique): 9/30 missed. One visibly wrong box in unlabelled games (g02 IMG_1539, one rank off).
+- Test games g06–g08 were never loaded or run through the detector. The first report version named "IMG_1637" (a g06 file name) by misreading a blurry g02 thumbnail label; it was IMG_1539. Fixed in the summary. The only contact with g06–g08 was listing file names.
+- The own test games are listed once, in `config.yaml` `own_set.test_games` (g06, g07, g08). `eval_own_detection.py` and the labelling tool's detector pre-fill refuse them.

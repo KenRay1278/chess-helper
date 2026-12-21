@@ -1,8 +1,8 @@
 """Prepare one own-set game folder: write labels.json (one entry per photo, FEN from game.pgn), or print its move sheet.
 
 Folder: data/own_set/raw/<game_id>/ with game.pgn, the photos, optional notes.txt (missed ply numbers, one per line).
-labels.json = [{"file", "ply", "fen", "corners": null | [[x, y] x 4 as a1, h1, h8, a8], "skip": false}, ...] in
-shooting order (EXIF time). Rerunning keeps the corners and skip flags already set for each file.
+labels.json = [{"file", "ply", "fen", "corners": null | [[x, y] x 4 as a1, h1, h8, a8], "skip": false[, "corner_source": "manual" | "prefill_confirmed"]}, ...]
+in shooting order (EXIF time). Rerunning keeps the corners, skip flags and corner_source already set for each file.
 
 Usage: python scripts/own_set_prepare.py --game data/own_set/raw/g01 [--print-moves] [--plies 30]
 """
@@ -33,7 +33,8 @@ def main() -> None:
     old = {e["file"]: e for e in json.loads(out.read_text(encoding="utf-8"))} if out.exists() else {}
     labels = [
         {"file": p.name, "ply": ply, "fen": fen, "corners": old.get(p.name, {}).get("corners"),
-         "skip": old.get(p.name, {}).get("skip", False)}
+         "skip": old.get(p.name, {}).get("skip", False),
+         **{k: v for k, v in old.get(p.name, {}).items() if k == "corner_source"}}
         for p, (ply, fen) in zip(photos, photo_plies(pgn, len(photos), skip))
     ]
     out.write_text(json.dumps(labels, indent=1), encoding="utf-8")
