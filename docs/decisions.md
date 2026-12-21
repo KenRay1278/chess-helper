@@ -146,3 +146,7 @@ Course: COMP7116001 Computer Vision (BINUS), AOL final project. Team: Jericho Gl
   - g06: 31 photos · labels.json SHA-256 `3b4b4da1155365558002ac93bd73d2de4bc0e90d4acd4d43060b3a9198a1d667` · photos SHA-256 (sorted file hashes, newline-joined) `2716eca5ccb74e24371c7cb5391580544f81e87e42d28413de202f1c99d69780`
   - g07: 31 photos · labels.json SHA-256 `b11a5ae6517d9bcee3db441edc5f5b2b58f64454f263c1bbfa29943fe390f19e` · photos SHA-256 (sorted file hashes, newline-joined) `a695f9a5fbac38dbe82c138bf506f2be01f657aff75709bc7b58c58d9e620f7c`
   - g08: 31 photos · labels.json SHA-256 `fb4263aa7152318521f4916bdb9acfb5d28dcfd5268b0ec4b8b5701b76717dbe` · photos SHA-256 (sorted file hashes, newline-joined) `790b393f5fc73199b3ab5106e8cecf48eb58e2eba0c3cc0efdf8e2d7d9097d54`
+
+## P6 fine-tuning (2026-12-22) — chosen on own val (g05) only
+- CNN: start `models/resnet18_chessred.pt`, lr 1e-4, 5 epochs, own patches repeated so they are ~50% of each batch (0.25 and 0.5 tried, the phase file's limit of 2) → `models/resnet18_finetuned.pt` (own-val macro-F1 0.981, best epoch 3). HOG+SVM: P3 settings (alpha 1e-5, empty-keep 0.3), own share 0.5 → `models/hog_svm_finetuned.joblib` (0.276). C/alpha not re-checked (optional in the phase file; the HOG gap is far beyond what alpha moves).
+- `config.yaml` classifier paths now point to the fine-tuned models (app and scripts); `finetune.py --init` is pinned to the P4 model so a rerun does not start from the fine-tuned one.

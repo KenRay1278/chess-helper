@@ -4,4 +4,4 @@ own_set: {test_games: [g06, g07, g08]}  # frozen own test split: no detector pre
 patches: {width: 64, height: 128, height_factor: 0.5}   # chosen in P3 on val (HOG+SVM sweep, docs/decisions.md)
 detection: {max_side: 1000, min_confidence: 0.5}  # min_confidence: share of the 81 lattice points supported
 engine: {api_url: "https://stockfish.online/api/s/v2.php", depth: 13, timeout_s: 10, local_path: tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe, local_time_s: 1.0}
-classifier: {default: cnn, cnn_path: models/resnet18_chessred.pt, hog_svm_path: models/hog_svm.joblib}
+classifier: {default: cnn, cnn_path: models/resnet18_finetuned.pt, hog_svm_path: models/hog_svm_finetuned.joblib}  # P6 fine-tuned; ChessReD-only: resnet18_chessred.pt, hog_svm.joblib

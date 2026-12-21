@@ -134,5 +134,36 @@ patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow v
   colour transfer; piece shape does not. This is why we fine-tune on our own photos."
 - *Source: results/p6_before_val/.*
 
-<!-- Next chapters (append below): 11. Fine-tuning on own photos (P6 Step 4): own val before → after, ChessReD val
-after (forgetting check). 12. Final test results (P7). 13. App on the phone (P8). -->
+## 11. Fine-tuning on our own photos (P6 Task 6.4 Step 4, 2026-12-22)
+- Both models retrained on **ChessReD2K train (92,288 patches) + own fine-tune games g01–g04 (121 photos, 7,744
+  patches)**. The own patches are repeated so they make up a chosen share of every batch; two shares tried, chosen
+  on own val (g05) only. The test games stayed frozen and unused.
+- CNN: starts from the ChessReD model, learning rate 1e-4 (lower, to keep what it learned), 5 epochs, 18.5 min on the
+  laptop GPU for the chosen run. HOG+SVM: same settings as on ChessReD (P3), 66 s to fit.
+
+| own share of each batch | CNN own-val macro-F1 | HOG+SVM own-val macro-F1 |
+|---|---|---|
+| 25% | 0.954 | 0.264 |
+| **50% (chosen)** | **0.981** | **0.276** |
+
+- **Own val (g05, 31 photos): before → after fine-tuning**
+
+| | per-square acc | macro-F1 | complete boards | ≤ 1 wrong square | wrong squares / board |
+|---|---|---|---|---|---|
+| CNN before | 0.612 | 0.258 | 0 / 31 | 0% | 24.8 |
+| **CNN after** | **0.991** | **0.981** | **17 / 31 (54.8%)** | **90.3%** | **0.55** |
+| HOG+SVM before | 0.534 | 0.148 | 0 / 31 | 0% | 29.8 |
+| HOG+SVM after | 0.659 | 0.276 | 0 / 31 | 0% | 21.8 |
+
+- **Did the CNN forget ChessReD?** No: ChessReD val macro-F1 0.9983 → 0.9989, complete boards 98.5% → 97.9%
+  (325 → 323 of 330). HOG+SVM lost some: 0.771 → 0.721 macro-F1, 8.5% → 5.5% complete boards.
+- **What is left for the CNN:** 17 wrong squares in 31 photos, all on **Black** pieces: rook read as bishop (6),
+  pawn missed as empty (6), bishop read as king (3), king read as queen (2). White pieces are perfect, and no colour
+  errors at all. Black pieces on dark squares are the hard case.
+- *Slide line:* "121 own photos fix the CNN: 0 → 55% fully correct boards and 90% of boards with at most one wrong
+  square (one tap to fix in the app), without forgetting the benchmark. The classical HOG+SVM can't learn the new
+  set (0 boards), so the CNN is the model the app uses."
+- *Source: results/p6_finetune_cnn_val/, results/p6_finetune_hog_val/.*
+
+<!-- Next chapters (append below): 12. Final test results (P7): ChessReD2K test and own test (g06–g08, also on unseen
+configurations only), detection + recognition end to end. 13. App on the phone (P8). -->

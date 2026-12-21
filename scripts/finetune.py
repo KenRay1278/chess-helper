@@ -77,7 +77,7 @@ def main() -> None:
     ap.add_argument("--own-fraction", type=float, nargs="+", default=[0.25, 0.5])
     ap.add_argument("--chessred-patches", type=Path, default=Path("data/patches/chessred2k_hf0.5"))
     ap.add_argument("--own-patches", type=Path, default=Path("data/patches/own_hf0.5"))
-    ap.add_argument("--init", type=Path, default=Path(cfg["classifier"]["cnn_path"]), help="cnn start checkpoint")
+    ap.add_argument("--init", type=Path, default=Path("models/resnet18_chessred.pt"), help="cnn start checkpoint (P4)")
     ap.add_argument("--epochs", type=int, default=5)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--batch-size", type=int, default=256)
