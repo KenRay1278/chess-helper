@@ -165,5 +165,53 @@ patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow v
   set (0 boards), so the CNN is the model the app uses."
 - *Source: results/p6_finetune_cnn_val/, results/p6_finetune_hog_val/.*
 
-<!-- Next chapters (append below): 12. Final test results (P7): ChessReD2K test and own test (g06–g08, also on unseen
-configurations only), detection + recognition end to end. 13. App on the phone (P8). -->
+## 12. Final test results (P7, 2026-12-22)
+- The test splits were opened **once**: ChessReD2K test (306 photos, 4 games never used before) and own test (g06–g08,
+  93 photos, frozen 2026-12-22; SHA-256 checked before loading: match). Models frozen as they were after P6. No tuning
+  or rerun after the numbers were seen. Recognition measured before any manual correction. Run time 17 min.
+- **Recognition with labelled corners** (classifier only):
+
+| | ChessReD2K test: macro-F1 · complete boards | own test: per-square · macro-F1 · complete boards · wrong squares / board |
+|---|---|---|
+| HOG+SVM, ChessReD only | 0.802 · 8.8% | 0.534 · 0.130 · 0 / 93 · 29.8 |
+| CNN, ChessReD only | **0.999 · 98.0%** | 0.613 · 0.250 · 0 / 93 · 24.8 |
+| HOG+SVM fine-tuned | 0.756 · 4.9% | 0.620 · 0.218 · 0 / 93 · 24.3 |
+| **CNN fine-tuned (app)** | 0.998 · 96.7% | **0.932 · 0.802 · 2 / 93 (2.2%) · 4.3** |
+
+- **ChessReD2K test confirms val:** CNN 98.0% complete boards (val 98.5%), HOG+SVM 8.8% (val 8.5%). Fine-tuning on
+  our photos costs the CNN little on ChessReD (96.7%).
+- **Own test is far below own val.** CNN fine-tuned: macro-F1 0.802 (own val 0.981), complete boards 2.2% (own val
+  54.8%), ≤ 1 wrong square on 4.3% of boards (own val 90.3%). Errors are spread: most boards have 2–6 wrong squares.
+  Fine-tuning still helps a lot (macro-F1 0.250 → 0.802), but 4 fine-tune games + 1 val game did not cover the test
+  games' camera angles. Own val (g05) turned out to be an easy, unrepresentative game for choosing the model.
+- **Unseen configurations only** (87 of 93 photos; 6 dropped because their position also occurs in a fine-tune or
+  val photo): CNN fine-tuned macro-F1 0.801, complete boards 2.3% (2/87): the same as the full own test, so
+  memorised positions did not inflate the result.
+- **Board detection:** ChessReD2K test 92.5% correct (285/306 returned a board, 2 wrong boards accepted), median
+  corner error 0.39% of the diagonal. **Own test only 52.7%** (51/93 returned, 49 correct, 2 wrong): g07 29/31, but g06
+  13/31 and g08 9/31. On g01–g05 it was 89.5%: the test games' angles break the detector far more often.
+- **End to end** (detected corners, failures count as wrong): CNN fine-tuned 90.5% complete boards on ChessReD2K test,
+  1.1% on own test. With the guessed orientation (fully automatic): 88.6% and 1.1%. The orientation guess was right
+  on 97.9% (ChessReD) and 100% (own, 49 boards) of the correctly detected boards.
+- **Arrow** (own test, 51 photos with a detected board): both arrow ends in the right squares on **49/51 = 96.1%**;
+  the 2 misses are the 2 wrongly accepted boards. **Speed:** median 2.0 s per scan (detection + CNN + orientation)
+  on both GPU and CPU (detection dominates); Stockfish 1.0 s on top.
+- **Error analysis** (own test, CNN fine-tuned, labelled corners; `results/summary.md`):
+  - Hardest classes: White king (F1 0.22; read as queen 57 times), kings and bishops in general (B→K 41, b→k 30),
+    black rook read as king (35).
+  - **Logo squares d1/e1/d8/e8:** 21.5% of squares wrong vs 6.8% elsewhere. But that is where the kings and queens
+    stand: K/Q error is 24.2% on logo squares and 44.8% elsewhere, so **the logos are not the cause; the piece types are.**
+    Text squares a1/h8: 1.1% wrong.
+  - **Hinge (ranks 4–5):** 8.2% of occupied squares wrong vs 11.2% on other squares: **the hinge gap does not hurt.**
+  - **Dark squares double the error for both colours:** black pieces 13.2% on dark vs 6.8% on light; white pieces
+    18.0% vs 7.7%. So the P6 "black pieces on dark squares" problem is really a **dark-square** problem: on our
+    black-and-white board, black squares hide the outline of black pieces and the dark square edges confuse white
+    ones.
+- **Proposal criteria:** CNN beats HOG+SVM on both test sets (met); own-test macro-F1 ≥ 0.85 (0.802, **not met**) and
+  complete boards ≥ 60% (2.2%, **not met**); arrow ≥ 95% (96.1%, met); ≤ 5 s per scan (2.0 s, met).
+- *Slide line:* "On the benchmark the CNN is near-perfect (98% of boards). On our own board, in new games and angles,
+  it gets 93% of squares right but only 2% of whole boards. In the app, one photo means about 4 taps to fix the position.
+  More own games from more angles are the next step."
+- *Source: results/final/metrics.json, results/summary.md, results/final/figures/.*
+
+<!-- Next chapter (append below): 13. App polish and demo (P7, folded-in P8). -->

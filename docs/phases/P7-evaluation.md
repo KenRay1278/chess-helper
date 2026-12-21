@@ -1,7 +1,7 @@
 # P7 — Final evaluation on the test splits
 
 **Goal:** one reproducible script that evaluates everything on ChessReD2K **test** and the own-set **test** (the only place test splits are used), plus slide-ready figures, a summary table and an example gallery.
-No model or threshold changes are allowed in this phase. If a bug is found, fix it, note it in `docs/decisions.md`, and rerun the whole evaluation.
+No model or threshold changes are allowed in this phase. **Ken, 2026-12-22: no tuning or reruns after the test numbers are seen; anything that looks wrong is reported, not fixed** (replaces the earlier "fix and rerun").
 
 ---
 
@@ -23,10 +23,10 @@ Grid:
 - **Unseen configurations (own test, decision 2026-12-13):** some own-test photos repeat training positions (photo 0 is the starting position in every game; test games share opening moves such as 1.e4 / 1.d4 with finetune games). Also report every own-test cell on the subset `own_test_unseen`: drop test photos whose piece placement (FEN board part) appears in any finetune or val game photo. Report how many photos were dropped; the remaining count must be ≥ 50 (if not, stop and ask Ken).
 - **Freeze check:** recompute the own-set test hashes and abort if they differ from `docs/decisions.md`.
 
-- [ ] **Step 1: Test:** `test_evaluate_tiny` runs the evaluation core on a tiny synthetic dataset with fake classifiers and a fake engine and checks the output JSON has every `[test_set][model][setting]` key.
-- [ ] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
-- [ ] **Step 5:** Run `python scripts/evaluate.py --out results/final` (full). Expected: prints a compact table (test set × model × setting: per-square acc, macro-F1, complete-board acc) plus detection, orientation, arrow and timing lines.
-- [ ] **Step 6:** Commit `exp: final evaluation on test splits`; push.
+- [x] **Step 1: Test:** `test_evaluate_tiny` runs the evaluation core on a tiny synthetic dataset with fake classifiers and a fake engine and checks the output JSON has every `[test_set][model][setting]` key.
+- [x] **Step 2:** FAIL → **Step 3:** implement → **Step 4:** PASS.
+- [x] **Step 5:** Run `python scripts/evaluate.py --out results/final` (full). Expected: prints a compact table (test set × model × setting: per-square acc, macro-F1, complete-board acc) plus detection, orientation, arrow and timing lines.
+- [x] **Step 6:** Commit `exp: final evaluation on test splits`; push.
 
 ### Task 7.2: Figures, summary and gallery
 
@@ -48,7 +48,7 @@ Outputs in `results/final/figures/` (PNG, 200 dpi, readable at slide size, consi
 - Median processing time ≤ 5 s per scan
 and one paragraph explaining why macro-F1 0.85 and 60% complete-board can't both describe the same model (p⁶⁴ argument, with the measured numbers).
 
-- [ ] **Step 1:** Implement. **Step 2:** Run; open every figure and check labels, legends and readability. **Step 3:** Commit `docs: final figures and summary`; push.
+- [x] **Step 1:** Implement. **Step 2:** Run; open every figure and check labels, legends and readability. **Step 3:** Commit `docs: final figures and summary`; push.
 
 ### Task 7.3: README and model weights (moved from P8 Task 8.2, 2026-12-22)
 
@@ -62,7 +62,11 @@ and one paragraph explaining why macro-F1 0.85 and 60% complete-board can't both
 ---
 
 ## Results
-- Headline (own test, CNN fine-tuned, gt corners): per-square acc · macro-F1 · complete-board acc:
-- Headline (own test, strict):
-- Detection success (ChessReD2K test / own test):
-- Arrow hit rate · median scan time (GPU / CPU):
+Run 2026-12-22, once (17 min), `results/final/metrics.json`; tables in `results/summary.md`. Freeze check passed (g06–g08 labels and photos hashes match). Step 2 note: the test was written with the script, then run (no separate FAIL run recorded).
+- Headline (own test, CNN fine-tuned, gt corners): per-square acc **0.9325** · macro-F1 **0.802** · complete-board acc **2.2% (2/93)** (own val was 0.991 · 0.981 · 54.8%). Unseen configurations (87 photos, 6 dropped): 0.932 · 0.801 · 2.3%. CNN before fine-tuning: 0.613 · 0.250 · 0%. HOG+SVM fine-tuned: 0.620 · 0.218 · 0%.
+- ChessReD2K test, gt corners: CNN (ChessReD only) macro-F1 0.999, complete 98.0%; CNN fine-tuned 0.998, 96.7%; HOG+SVM 0.802, 8.8%; HOG+SVM fine-tuned 0.756, 4.9%.
+- Headline (own test, strict): CNN fine-tuned complete boards 1.1% (1/93), per-square 0.501 (detection misses count as 64 wrong). ChessReD2K test strict: 88.6%.
+- Detection success (ChessReD2K test / own test): **92.5% / 52.7%** (returned 285/306 and 51/93; 2 wrong boards accepted on each). Orientation guess on correct detections (CNN fine-tuned): 97.9% / 100%.
+- Arrow hit rate · median scan time (GPU / CPU): **49/51 = 96.1%** · **2.04 s / 2.04 s** (detection dominates); engine 1.00 s.
+- Error analysis: logos not the cause (K/Q wrong 24% on logo squares vs 45% elsewhere); hinge ranks no worse; pieces of both colours ~2× more errors on dark squares.
+- Gallery: only 2 own-test boards are fully right, so it has 2 correct + 6 failed boards (gitignored, built from own photos).

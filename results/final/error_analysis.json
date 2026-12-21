@@ -1,0 +1,206 @@
+{
+ "cnn_finetuned": {
+  "by_region_all": {
+   "logo squares d1 e1 d8 e8": {
+    "n": 372,
+    "errors": 80,
+    "rate": 0.21505376344086022
+   },
+   "text squares a1 h8": {
+    "n": 186,
+    "errors": 2,
+    "rate": 0.010752688172043012
+   },
+   "hinge ranks 4-5": {
+    "n": 1488,
+    "errors": 53,
+    "rate": 0.035618279569892476
+   },
+   "all other squares": {
+    "n": 3906,
+    "errors": 267,
+    "rate": 0.06835637480798772
+   }
+  },
+  "by_region_occupied": {
+   "logo squares d1 e1 d8 e8": {
+    "n": 299,
+    "errors": 69,
+    "rate": 0.23076923076923078
+   },
+   "text squares a1 h8": {
+    "n": 164,
+    "errors": 2,
+    "rate": 0.012195121951219513
+   },
+   "hinge ranks 4-5": {
+    "n": 245,
+    "errors": 20,
+    "rate": 0.08163265306122448
+   },
+   "all other squares": {
+    "n": 2004,
+    "errors": 224,
+    "rate": 0.11177644710578842
+   }
+  },
+  "by_piece_and_square_colour": {
+   "white piece on dark": {
+    "n": 756,
+    "errors": 136,
+    "rate": 0.17989417989417988
+   },
+   "white piece on light": {
+    "n": 608,
+    "errors": 47,
+    "rate": 0.07730263157894737
+   },
+   "black piece on dark": {
+    "n": 628,
+    "errors": 83,
+    "rate": 0.1321656050955414
+   },
+   "black piece on light": {
+    "n": 720,
+    "errors": 49,
+    "rate": 0.06805555555555555
+   },
+   "empty on dark": {
+    "n": 1592,
+    "errors": 52,
+    "rate": 0.032663316582914576
+   },
+   "empty on light": {
+    "n": 1648,
+    "errors": 35,
+    "rate": 0.021237864077669904
+   }
+  },
+  "kings_queens": {
+   "on logo squares": {
+    "n": 285,
+    "errors": 69,
+    "rate": 0.24210526315789474
+   },
+   "elsewhere": {
+    "n": 87,
+    "errors": 39,
+    "rate": 0.4482758620689655
+   }
+  },
+  "top_confusions": {
+   "K->Q": 57,
+   "B->K": 41,
+   "r->k": 35,
+   "b->k": 30,
+   "empty->p": 28,
+   "P->B": 22,
+   "empty->N": 22,
+   "P->R": 21,
+   "empty->n": 17,
+   "K->R": 14
+  }
+ },
+ "hog_svm_finetuned": {
+  "by_region_all": {
+   "logo squares d1 e1 d8 e8": {
+    "n": 372,
+    "errors": 241,
+    "rate": 0.6478494623655914
+   },
+   "text squares a1 h8": {
+    "n": 186,
+    "errors": 164,
+    "rate": 0.8817204301075269
+   },
+   "hinge ranks 4-5": {
+    "n": 1488,
+    "errors": 213,
+    "rate": 0.1431451612903226
+   },
+   "all other squares": {
+    "n": 3906,
+    "errors": 1642,
+    "rate": 0.420378904249872
+   }
+  },
+  "by_region_occupied": {
+   "logo squares d1 e1 d8 e8": {
+    "n": 299,
+    "errors": 229,
+    "rate": 0.7658862876254181
+   },
+   "text squares a1 h8": {
+    "n": 164,
+    "errors": 164,
+    "rate": 1.0
+   },
+   "hinge ranks 4-5": {
+    "n": 245,
+    "errors": 189,
+    "rate": 0.7714285714285715
+   },
+   "all other squares": {
+    "n": 2004,
+    "errors": 1574,
+    "rate": 0.7854291417165669
+   }
+  },
+  "by_piece_and_square_colour": {
+   "white piece on dark": {
+    "n": 756,
+    "errors": 584,
+    "rate": 0.7724867724867724
+   },
+   "white piece on light": {
+    "n": 608,
+    "errors": 465,
+    "rate": 0.7648026315789473
+   },
+   "black piece on dark": {
+    "n": 628,
+    "errors": 536,
+    "rate": 0.8535031847133758
+   },
+   "black piece on light": {
+    "n": 720,
+    "errors": 571,
+    "rate": 0.7930555555555555
+   },
+   "empty on dark": {
+    "n": 1592,
+    "errors": 44,
+    "rate": 0.02763819095477387
+   },
+   "empty on light": {
+    "n": 1648,
+    "errors": 60,
+    "rate": 0.03640776699029126
+   }
+  },
+  "kings_queens": {
+   "on logo squares": {
+    "n": 285,
+    "errors": 220,
+    "rate": 0.7719298245614035
+   },
+   "elsewhere": {
+    "n": 87,
+    "errors": 86,
+    "rate": 0.9885057471264368
+   }
+  },
+  "top_confusions": {
+   "P->p": 178,
+   "p->P": 113,
+   "p->empty": 83,
+   "p->k": 66,
+   "r->k": 61,
+   "P->N": 59,
+   "p->b": 50,
+   "p->r": 49,
+   "empty->p": 46,
+   "b->q": 45
+  }
+ }
+}
