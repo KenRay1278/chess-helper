@@ -32,3 +32,20 @@ Median detection time 1.7 s per photo (12 MP, laptop CPU). On the 27 correct g01
 - The app's manual-corner fallback covers the photos where no corners are returned.
 
 Decision (Ken, 2026-12-21): detector accepted as is, no changes (see `docs/decisions.md`).
+
+## Rerun 2026-12-22: g01–g05 all labelled (`metrics.json` now holds this run)
+| Game | Photos | Corners returned | Correct vs labels | Label source |
+|---|---|---|---|---|
+| g01 | 31 | 27 | 27 | all manual |
+| g02 | 30 | 29 | 28 | 27 pre-fill confirmed, 3 manual |
+| g03 | 30 | 29 | 29 | 28 pre-fill confirmed, 2 manual |
+| g04 | 30 | 21 | 21 | 19 pre-fill confirmed, 11 manual |
+| g05 | 31 | 31 | 31 | all manual |
+| **All** | **152** | **137 (90.1%)** | **136 (89.5%)** | |
+
+- **Unbiased estimate: g01 + g05 (labelled by hand before pre-fill existed): 58/62 = 93.5%.** Pre-fill-confirmed
+  labels agree with the detector by construction (74/74), and the manual labels in g02–g04 are mostly photos where the
+  detector had failed (62/78 = 79.5% on all manual labels), so neither of those rates is fair alone.
+- **One wrong board accepted** (first on any data so far): g02 IMG_1539, corners off by 9.1% of the diagonal (one rank),
+  confidence 0.93. Ken retapped it by hand. All other failures are "no corners returned".
+- Median corner error on hand-labelled successes: 0.82% of the diagonal.
