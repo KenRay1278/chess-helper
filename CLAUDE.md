@@ -14,6 +14,7 @@ Computer Vision final project (BINUS COMP7116001, AOL). A phone photo of a physi
 - Never commit `data/`, `models/`, raw photos, or anything larger than ~5 MB. `results/` figures, JSON and markdown are committed.
 - A task is done only when its verification command has actually been run and shows the expected output. Paste the key numbers into the phase file's "Results" section.
 - When a phase finishes: tick it in `ROADMAP.md`, append any decisions to `docs/decisions.md`, commit.
+- **Experiment story (for Ken's slides):** whenever a run produces a number (metrics, counts, timings, a before/after), append it to `docs/experiment_story.md` in the same commit: a new or extended chapter in chronological order, with what was tried, the numbers (a table when comparing), what they mean in one "Slide line", and the `results/` source. Never rewrite earlier numbers; if one was wrong, correct it there and say so.
 
 ## Environment (Windows laptop, RTX 5050)
 - Conda env `chess-solver`, Python 3.11: `conda activate chess-solver`.

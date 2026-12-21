@@ -1,0 +1,127 @@
+# Experiment story: AR Chess Assistant
+
+Source material for the presentation. Chronological: each chapter adds what was tried, the numbers, and what they mean.
+**Every session appends here** when it produces a number (see CLAUDE.md). Numbers come from `results/<experiment>/metrics.json`
+and the phase files' Results sections; the source is named in each chapter.
+
+Metric reminder: **per-square accuracy** = share of the 64 squares classified right; **macro-F1** = F1 averaged over all
+13 classes (empty + 12 pieces), so rare pieces (queens, kings) count as much as empty squares; **complete-board
+accuracy** = share of photos with all 64 squares right (what a user needs: one wrong square = wrong position).
+
+---
+
+## 1. The goal (2026-12-10)
+A phone photo of a real chessboard → the position → the best move from a chess engine → an arrow drawn on the real
+board in the photo. Pipeline: find the board (4 corners) → cut the photo into 64 square patches → classify each
+patch into 13 classes → user checks/corrects → FEN → Stockfish → arrow via the board's homography.
+
+**Two models compared throughout**, always on identical patches and splits:
+- **HOG + linear SVM**: classical computer vision baseline (hand-made gradient features).
+- **ResNet-18 CNN**: ImageNet-pretrained, fine-tuned (deep learning).
+
+## 2. Data: ChessReD2K (P0, 2026-12-11)
+- Public dataset ChessReD (10,800 photos of real games); its subset **ChessReD2K = 2,078 photos from 20 games** has
+  annotated board corners and piece positions. Three phones (Huawei P40 Pro, iPhone 12, Galaxy S8), square
+  3024–3072 px photos. Licence CC BY-NC-SA 4.0.
+- Official split **by game** (a game is never in two splits): **1,442 train / 330 val / 306 test** photos.
+- Cut into 64 patches each: **92,288 train · 21,120 val · 19,584 test patches** (64 × 128 px; the patch reaches half a
+  square upward so tall pieces fit).
+- Rule kept all project long: all choices on **val**; test is opened only once, in the final evaluation (P7).
+- *Source: docs/phases/P0-setup.md, P2-patches.md, P3-baseline.md.*
+
+## 3. Working app first, with manual input (P1, 2026-12-12)
+- Before any machine learning: the full app with **manual corner taps and manual piece entry** → FEN → engine → arrow.
+  Tested on a ChessReD photo and on Ken's phone over Wi-Fi (passed).
+- Engine: the online Stockfish API rate-limits hard (HTTP 429), so a **local Stockfish** is the main engine and the API
+  the fallback. Start position → e2e4 in 1.6 s.
+- *Slide line:* "End-to-end first, then replace each manual step with computer vision."
+
+## 4. How tall should a patch be? (P3, 2026-12-13)
+- A piece stands on its square but sticks up into the square above it. The patch therefore reaches upward by a
+  *height factor* (share of a square). Chosen with the HOG+SVM on val (300 train photos):
+
+| height factor | 0.25 | **0.5** | 1.0 | 1.5 |
+|---|---|---|---|---|
+| val macro-F1 | 0.677 | **0.694** | 0.687 | 0.667 |
+
+- **0.5 chosen** (best in both sweeps, an interior optimum). *Source: results/p3_hf_sweep_sgd/.*
+
+## 5. Baseline: HOG + SVM on ChessReD2K (P3, 2026-12-13)
+- Trained on all 1,442 train photos (92,288 patches); grid over regularisation (alpha) and keeping only 30% of the
+  many empty squares. Best: alpha 1e-5, empty-keep 0.3.
+- **Val: per-square accuracy 0.940 · macro-F1 0.771 · complete-board accuracy 0.085** (28 of 330 boards fully right;
+  3.9 wrong squares per board on average). ~91 ms per board on the CPU.
+- Weakest classes: queens (F1 0.65 white / 0.59 black), bishops (0.68 / 0.75). Empty squares: 0.997.
+- *Slide line:* "94% of squares right sounds good, but only 8.5% of whole boards are right: one error spoils the position."
+- *Source: results/p3_hog_svm_val/.*
+
+## 6. CNN: ResNet-18 on ChessReD2K (P4, 2026-12-14)
+- 10 epochs, AdamW + cosine schedule, ~19 min per run on the RTX 5050 laptop GPU. Three runs on val:
+
+| learning rate / loss | val macro-F1 | per-square acc | complete-board acc |
+|---|---|---|---|
+| **3e-4 / plain** | **0.9983** | 0.9998 | 0.985 |
+| 3e-4 / class-weighted | 0.9982 | 0.9997 | 0.979 |
+| 1e-4 / plain | 0.9972 | 0.9995 | 0.967 |
+
+- **Chosen CNN, val: per-square 0.9998 · macro-F1 0.998 · complete boards 0.985 (325 of 330).** All 5 errors are
+  piece-type mix-ups within one colour (knight→pawn, king→queen…); never empty vs occupied, never the wrong colour.
+- Speed: 18 ms per board on the GPU, 373 ms on the CPU.
+- **CNN vs HOG+SVM on val: complete boards 98.5% vs 8.5%.**
+- *Slide line:* "Deep learning wins clearly on the benchmark: 325/330 boards perfect vs 28/330."
+- *Source: results/p4_cnn_lr3e-4/, p4_cnn_lr3e-4_w/, p4_cnn_lr1e-4/.*
+
+## 7. Finding the board automatically (P5, 2026-12-14)
+- Classical CV, no learning: Canny edges → Hough lines → fit a 9×9 lattice of grid lines → pick the 8×8 window with
+  the strongest light/dark checker pattern → refine lines → 4 corners.
+- Developed step by step on a 60-photo val subset; success rate per iteration:
+  0.617 → 0.850 (checker contrast) → 0.900 (better lattice score) → 0.933 (line refinement) → **0.983** (several
+  candidate lattices, so a checkered carpet no longer wins).
+- **Full val (330 photos): 92.4% found (305/330)**, mean corner error 8.7 px (0.4% of the board diagonal). All 25
+  failures are "no board found" (the app then asks for 4 taps); **no wrong board was ever accepted.**
+- With detected corners + CNN: **91.5% of val photos fully right** (302/330, failures counted as wrong).
+- **Orientation guess** (which side is White?) from where the pieces stand: 84.9% right on detected boards; a rule
+  "pawns can't be on rank 1/8" raised it from 0.80 to 0.86 on ground truth.
+- Detection takes 1.15 s per photo on the laptop CPU.
+- *Source: results/p5_detection_val/, docs/phases/P5-board-detection.md.*
+
+## 8. Our own chessboard: collecting data (P6, 2026-12-13 → 2026-12-21)
+- To test the real use case: Ken's own magnetic folding board. 8 well-known historical games replayed and
+  photographed **after every move** (~30 moves each), one game per session with different camera height, angle,
+  side of the board and lighting. Board quirks: a hinge gap between ranks 4 and 5, printed logos on d1/e1/d8/e8, text
+  on a1/h8.
+- Split by game: **g01–g04 fine-tune (121 photos) · g05 val (31) · g06–g08 test (frozen before any fine-tuning).**
+- Labels: the position comes from the game's move list; Ken taps the 4 corners per photo in a labelling tool.
+- *Source: docs/own_set_protocol.md, docs/phases/P6-own-set.md.*
+
+## 9. Does the board detector work on our board? (P6, 2026-12-21)
+- P5 detector unchanged, run on g01–g05 (152 photos). It returned corners on **137/152 (90.1%)**.
+- On g01 (31 photos, hand-labelled): **27/31 correct (87.1%)**, corner error 0.96% of the diagonal. Every failure
+  was again "no board found", never a wrong board. Weakest game g04 (board turned 90°, oblique, clutter): 9/30 missed.
+- The hinge gap and the printed logos did not visibly break detection.
+- Decision (Ken): **keep the detector as is** (time); misses fall back to manual taps.
+- Used as a labelling aid: the tool pre-fills the detector's corners, Ken confirms or retaps (g02–g04: 74 of 90
+  photos confirmed from the detector, 16 tapped by hand).
+- *Source: results/p6_own_detection_check/.*
+
+## 10. Domain gap: the ChessReD models on our board (P6 Task 6.4 Step 3, 2026-12-21)
+- Both models trained only on ChessReD2K, tested on own val (g05: 31 photos, 1,984 squares), corners from labels:
+
+| | per-square acc | macro-F1 | complete boards | wrong squares / board |
+|---|---|---|---|---|
+| CNN, ChessReD val | 0.9998 | 0.998 | 98.5% | 0.02 |
+| **CNN, own val (g05)** | **0.612** | **0.258** | **0 / 31** | **24.8** |
+| HOG+SVM, ChessReD val | 0.940 | 0.771 | 8.5% | 3.9 |
+| **HOG+SVM, own val (g05)** | **0.534** | **0.148** | **0 / 31** | **29.8** |
+
+- **Where the CNN fails:** it still finds the pieces (98.6% of occupied squares found, 100% of empty squares kept
+  empty) and their colour (97.8%), but **not the piece type**: it calls most pieces a king (predicted 285 white kings
+  and 363 black kings; there are 31 of each). Ken's pieces seen from above look like ChessReD kings to it.
+- On the fine-tune games (g01–g04) the CNN's empty/occupied call agrees with the labels on 97.1% of squares; g01 is
+  worst (white pieces shot straight down in bright light blend into white squares). Labels checked: correct.
+- *Slide line:* "98.5% → 0%: a model that is near-perfect on the benchmark fails on a new chess set. Occupancy and
+  colour transfer; piece shape does not. This is why we fine-tune on our own photos."
+- *Source: results/p6_before_val/.*
+
+<!-- Next chapters (append below): 11. Fine-tuning on own photos (P6 Step 4): own val before → after, ChessReD val
+after (forgetting check). 12. Final test results (P7). 13. App on the phone (P8). -->
